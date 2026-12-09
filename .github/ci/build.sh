@@ -8,13 +8,22 @@ here="$(cd "$(dirname "$0")" && pwd)"
 
 if [ -f "$here/$folder.sh" ]; then
   exec bash "$here/$folder.sh"
-elif [ -x ./gradlew ]; then
-  exec ./gradlew --no-daemon build
-elif [ -x ./mvnw ]; then
-  exec ./mvnw -B verify
+fi
+
+# Gradle 과 Maven 설정이 함께 있으면 둘 다 실행해, 두 설정이 모두 동작하는지 확인한다.
+ran=0
+if [ -x ./gradlew ]; then
+  ./gradlew --no-daemon build
+  ran=1
+fi
+if [ -x ./mvnw ]; then
+  ./mvnw -B verify
+  ran=1
 elif [ -f pom.xml ]; then
-  exec mvn -B verify
-else
+  mvn -B verify
+  ran=1
+fi
+if [ "$ran" = 0 ]; then
   echo "빌드 파일이 없습니다. .github/ci/$folder.sh 를 만들어 명령을 적습니다." >&2
   exit 1
 fi

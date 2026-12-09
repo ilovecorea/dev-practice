@@ -12,6 +12,7 @@ import org.w3c.dom.NodeList;
  * 요구사항 추적표, JUnit 결과, 결함 관리대장, 커버리지 보고서를 읽어 완료 판정 결과를 Markdown으로 출력한다.
  * 실행: java tools/AcceptanceReport.java docs/requirements.csv build/test-results docs/defects.csv
  *       build/reports/jacoco/coverageReport/coverageReport.csv 2026-12-09
+ * Maven 으로 실행했으면 build/test-results 대신 target, 커버리지 파일은 target/site/jacoco-merged/jacoco.csv 를 넘긴다.
  */
 public class AcceptanceReport {
 
@@ -107,11 +108,14 @@ public class AcceptanceReport {
                 .toList();
     }
 
-    /** build/test-results 아래의 JUnit XML 파일을 모두 읽는다. */
+    /**
+     * 폴더 아래의 JUnit 결과 파일(TEST-*.xml)을 모두 읽는다.
+     * Gradle 은 build/test-results, Maven 은 target 을 넘긴다. Maven 의 target 에는 다른 XML 도 있어 이름으로 고른다.
+     */
     static List<TestCase> readJUnit(Path dir) throws Exception {
         List<TestCase> result = new ArrayList<>();
         try (Stream<Path> files = Files.walk(dir)) {
-            for (Path f : files.filter(p -> p.toString().endsWith(".xml")).toList()) {
+            for (Path f : files.filter(p -> p.getFileName().toString().matches("TEST-.*\\.xml")).toList()) {
                 NodeList list = DocumentBuilderFactory.newInstance().newDocumentBuilder()
                         .parse(f.toFile()).getElementsByTagName("testcase");
                 for (int i = 0; i < list.getLength(); i++) {

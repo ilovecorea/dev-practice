@@ -4,7 +4,7 @@
 
 ## 준비물
 
-- JDK 25. Gradle은 포함된 Wrapper(`./gradlew`)가 내려받는다.
+- JDK 25. 빌드 도구는 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받는다.
 - Docker. 통합 테스트와 업무 시나리오 테스트가 `gvenzl/oracle-free:23.26.4-slim-faststart` 이미지를 받는다.
 
 Docker 소켓이 `/var/run/docker.sock` 에 없는 환경(예: OrbStack)에서는 `DOCKER_HOST` 로 소켓 위치를 알려 준다.
@@ -15,30 +15,40 @@ export DOCKER_HOST=unix://$HOME/.orbstack/run/docker.sock
 
 ## 실행
 
-단위 테스트는 Docker 없이 실행된다.
+Gradle(`build.gradle`)과 Maven(`pom.xml`) 설정이 함께 들어 있고, 어느 쪽으로 실행해도 같은 테스트 50건이 실행된다. 둘 가운데 하나를 골라 쓴다.
 
-```bash
-./gradlew test
-```
+| 순번 | 하는 일 | Gradle | Maven |
+| --- | --- | --- | --- |
+| 1 | 단위 테스트(Docker 없이 실행) | `./gradlew test` | `./mvnw test` |
+| 2 | 통합 테스트 | `./gradlew integrationTest` | `./mvnw verify -Dit.groups=integration -Djacoco.skip=true` |
+| 3 | 업무 시나리오 테스트 | `./gradlew scenarioTest` | `./mvnw verify -Dit.groups=scenario -Djacoco.skip=true` |
+| 4 | 세 단계 모두와 커버리지 기준 확인 | `./gradlew clean test integrationTest scenarioTest coverageReport coverageCheck` | `./mvnw clean verify` |
 
-통합 테스트와 업무 시나리오 테스트는 Oracle 컨테이너를 띄운다.
+Maven의 2번과 3번은 단위 테스트를 먼저 실행한 뒤 그 태그의 테스트를 실행한다. 한 단계만 실행하면 커버리지가 기준보다 낮게 나오므로 `-Djacoco.skip=true` 로 커버리지 확인을 건너뛴다.
 
-```bash
-./gradlew integrationTest
-./gradlew scenarioTest
-```
+결과가 생기는 위치는 도구마다 다르다.
 
-세 단계를 모두 실행하고 커버리지 보고서를 만든 뒤, 커버리지 기준을 넘는지 확인한다.
+| 순번 | 결과 | Gradle | Maven |
+| --- | --- | --- | --- |
+| 1 | 테스트 결과(JUnit XML) | `build/test-results/` | `target/surefire-reports/`, `target/failsafe-reports/` |
+| 2 | 커버리지 보고서(CSV) | `build/reports/jacoco/coverageReport/coverageReport.csv` | `target/site/jacoco-merged/jacoco.csv` |
 
-```bash
-./gradlew clean test integrationTest scenarioTest coverageReport coverageCheck
-```
-
-결함 지표와 완료 판정 보고서는 테스트를 실행한 뒤에 출력한다. 마지막 인자는 기준일이다.
+결함 지표와 완료 판정 보고서는 테스트를 실행한 뒤에 출력한다. 마지막 인자는 기준일이다. `docs/defects.csv` 는 1차 판정 시점의 결함 관리대장이라 판정이 미충족으로 나오고(종료 코드 1), `docs/defects-r2.csv` 를 넘기면 충족으로 나온다.
 
 ```bash
 java tools/DefectReport.java docs/defects.csv 2026-12-09
+```
+
+Gradle로 실행했으면 아래 명령을 쓴다.
+
+```bash
 java tools/AcceptanceReport.java docs/requirements.csv build/test-results docs/defects.csv build/reports/jacoco/coverageReport/coverageReport.csv 2026-12-09
+```
+
+Maven으로 실행했으면 아래 명령을 쓴다.
+
+```bash
+java tools/AcceptanceReport.java docs/requirements.csv target docs/defects.csv target/site/jacoco-merged/jacoco.csv 2026-12-09
 ```
 
 ## 폴더
@@ -50,6 +60,6 @@ java tools/AcceptanceReport.java docs/requirements.csv build/test-results docs/d
 | 3 | `src/test/resources` | 테이블 생성 SQL, 가명 처리 SQL, 업무 시나리오 파일(CSV) |
 | 4 | `docs` | 요구사항 추적표, 결함 관리대장 |
 | 5 | `tools` | 결함 지표와 완료 판정 보고서를 출력하는 Java 프로그램 |
-| 6 | `ci`, `Jenkinsfile` | 폐쇄망용 Jenkins 이미지와 파이프라인. 사내 레지스트리 주소(`localhost:5050`)는 실습용 값이다 |
+| 6 | `ci`, `Jenkinsfile` | 폐쇄망용 Jenkins 이미지와 파이프라인(Gradle 기준). 사내 레지스트리 주소(`localhost:5050`)는 실습용 값이다 |
 
 Jenkins 실습에서는 관리자 비밀번호를 파일로 만들어 환경 변수 `JENKINS_ADMIN_PASSWORD` 로 넘긴다. 비밀번호 파일은 저장소에 넣지 않는다.

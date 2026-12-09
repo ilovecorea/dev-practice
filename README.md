@@ -10,12 +10,12 @@
 
 ## 사용 방법
 
-폴더로 들어가 그 폴더의 `README.md` 에 적힌 명령을 실행한다. 빌드 도구는 폴더마다 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받으므로 따로 설치하지 않는다.
+폴더로 들어가 그 폴더의 `README.md` 에 적힌 명령을 실행한다. Java 프로젝트 폴더에는 Gradle 설정(`build.gradle`)과 Maven 설정(`pom.xml`)이 함께 있고, 어느 쪽으로 실행해도 결과가 같다. 빌드 도구는 폴더마다 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받으므로 따로 설치하지 않는다.
 
 ```bash
 git clone https://github.com/ilovecorea/dev-practice.git
 cd dev-practice/test
-./gradlew test
+./gradlew test    # 또는 ./mvnw test
 ```
 
 폴더 하나만 받으려면 sparse checkout을 쓴다.
@@ -31,12 +31,13 @@ git sparse-checkout set test
 - 폴더 이름은 시리즈 이름이다(`test`, `java`, `java-mid`, `link`, `docker`).
 - 폴더마다 `README.md` 가 있고, 준비물과 실행 명령만 적는다. 설명은 블로그 글에 있다.
 - 폴더는 다른 폴더에 기대지 않는다. 빌드 설정과 Wrapper를 폴더 안에 둔다.
+- Java 프로젝트 폴더에는 Gradle과 Maven 설정을 함께 두고, 두 설정이 같은 테스트를 실행하게 맞춘다.
 - 비밀번호, 키, 인증서 파일은 저장소에 넣지 않는다. 필요한 폴더는 `*.example` 파일과 만드는 방법을 `README.md` 에 둔다.
 - 코드에 나오는 은행, 계좌, 고객은 모두 실습용으로 만든 것이다.
 
 ## 빌드 확인
 
-GitHub Actions가 바뀐 폴더만 JDK 25로 빌드하고 테스트한다(`.github/workflows/build.yml`). 폴더 목록은 `.github/filters.yml` 에 있고, 기본 빌드 명령과 다른 명령을 쓰는 폴더는 `.github/ci/<폴더>.sh` 에 적는다.
+GitHub Actions가 바뀐 폴더만 JDK 25로 빌드하고 테스트한다(`.github/workflows/build.yml`). 폴더 목록은 `.github/filters.yml` 에 있고, Gradle과 Maven 설정이 함께 있는 폴더는 두 도구로 한 번씩 실행한다. 기본 빌드 명령(`./gradlew build`, `./mvnw verify`)과 다른 명령을 쓰는 폴더는 `.github/ci/<폴더>.sh` 에 적는다.
 
 ## 이용 조건
 
