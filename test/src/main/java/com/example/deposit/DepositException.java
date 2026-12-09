@@ -1,0 +1,16 @@
+package com.example.deposit;
+
+/** 업무 규칙을 어긴 요청. 오류 코드로 원인을 구분한다. */
+public class DepositException extends RuntimeException {
+
+    private final String code;
+
+    public DepositException(String code, String message) {
+        super(message);
+        this.code = code;
+    }
+
+    public String code() {
+        return code;
+    }
+}

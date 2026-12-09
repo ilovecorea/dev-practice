@@ -1,0 +1,14 @@
+# 요구사항 추적표. 실습용 정기예금, 입출금 예금 요구사항과, 그 요구사항을 시험하는 테스트를 짝짓는다.
+# 테스트 열은 "테스트 클래스|테스트 이름 정규식"이고, 여러 개는 ; 로 나눈다.
+# ID, 요구사항, 테스트
+REQ-01, 정기예금 가입 금액은 100만 원 이상 5천만 원 이하이고 100만 원 단위다, TimeDepositTest|원이면 (true|false)$
+REQ-02, 만기일은 가입일에서 계약 기간만큼 지난 날이고 그 날짜가 없으면 그 달의 말일이다, TimeDepositTest|만기일
+REQ-03, 만기일이 영업일이 아니면 원리금은 다음 영업일에 지급한다, TimeDepositTest|지급일
+REQ-04, 이자는 원금 × 연이율 × 일수 ÷ 365로 계산하고 원 미만은 버린다, InterestBoundaryTest|.*; InterestCalculatorTest|.*
+REQ-05, 이자를 지급하면 잔액과 거래 내역이 함께 바뀐다, InterestPaymentIT|이자를_지급하면
+REQ-06, 잔액보다 많이 출금하면 E101 오류로 거절하고 잔액은 바뀌지 않는다, ScenarioTest|오류 E101$
+REQ-07, 해지한 계좌의 거래는 E102 오류로 거절한다, ScenarioTest|오류 E102$
+REQ-08, 없는 계좌의 거래는 E100 오류로 거절한다, DepositServiceIT|.*
+REQ-09, 정기예금을 만기에 해지하면 원금과 이자를 지급한다, ScenarioTest|지급 10350000$
+REQ-10, 테스트 데이터에는 고객의 원래 개인정보가 남지 않는다, MaskingIT|.*
+REQ-11, 정기예금을 중도 해지하면 중도 해지 이율로 이자를 계산한다, ScenarioTest|지급 10049589$

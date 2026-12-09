@@ -1,0 +1,26 @@
+# GitHub 러너에서 Oracle Database Free 이미지를 받을 수 있는지, 얼마나 걸리는지 확인한다.
+name: oracle-image-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - gvenzl/oracle-free:23.26.4-slim-faststart
+          - container-registry.oracle.com/database/free:23.26.4.0
+    steps:
+      - name: 이미지 받기
+        run: |
+          start=$(date +%s)
+          docker pull "${{ matrix.image }}"
+          echo "걸린 시간: $(( $(date +%s) - start ))초"
+          docker image ls "${{ matrix.image }}"

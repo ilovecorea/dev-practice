@@ -1,0 +1,72 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      folders: ${{ steps.pick.outputs.folders }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        if: github.event_name != 'workflow_dispatch'
+        with:
+          filters: .github/filters.yml
+      # 직접 실행하면 모든 폴더를, 그 밖에는 바뀐 폴더만 빌드한다.
+      - id: pick
+        env:
+          CHANGED: ${{ steps.filter.outputs.changes }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            folders="$(grep -oE '^[a-z0-9-]+' .github/filters.yml | jq -Rnc '[inputs]')"
+          else
+            folders="${CHANGED:-[]}"
+          fi
+          echo "folders=$folders" >> "$GITHUB_OUTPUT"
+          echo "빌드할 폴더: $folders"
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.folders != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ${{ fromJSON(needs.changes.outputs.folders) }}
+    name: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: 빌드와 테스트
+        working-directory: ${{ matrix.folder }}
+        run: ../.github/ci/build.sh "${{ matrix.folder }}"
+      - name: 테스트 결과 보관
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.folder }}
+          path: |
+            ${{ matrix.folder }}/**/build/reports/tests/
+            ${{ matrix.folder }}/**/target/surefire-reports/
+          if-no-files-found: ignore

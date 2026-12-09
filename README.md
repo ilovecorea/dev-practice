@@ -1,0 +1,43 @@
+# dev-practice
+
+[velog 블로그(@ilovecorea)](https://velog.io/@ilovecorea)의 실습 시리즈에서 만든 코드를 모아 둔 저장소다. 시리즈마다 폴더가 하나이고, 폴더 하나만 받아도 빌드하고 실행할 수 있다.
+
+## 폴더
+
+| 순번 | 폴더 | 시리즈 | 필요한 것 |
+| --- | --- | --- | --- |
+| 1 | [`test/`](test/) | 금융 시스템 테스트 실습 | JDK 25, Docker |
+
+## 사용 방법
+
+폴더로 들어가 그 폴더의 `README.md` 에 적힌 명령을 실행한다. 빌드 도구는 폴더마다 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받으므로 따로 설치하지 않는다.
+
+```bash
+git clone https://github.com/ilovecorea/dev-practice.git
+cd dev-practice/test
+./gradlew test
+```
+
+폴더 하나만 받으려면 sparse checkout을 쓴다.
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/ilovecorea/dev-practice.git
+cd dev-practice
+git sparse-checkout set test
+```
+
+## 폴더 규칙
+
+- 폴더 이름은 시리즈 이름이다(`test`, `java`, `java-mid`, `link`, `docker`).
+- 폴더마다 `README.md` 가 있고, 준비물과 실행 명령만 적는다. 설명은 블로그 글에 있다.
+- 폴더는 다른 폴더에 기대지 않는다. 빌드 설정과 Wrapper를 폴더 안에 둔다.
+- 비밀번호, 키, 인증서 파일은 저장소에 넣지 않는다. 필요한 폴더는 `*.example` 파일과 만드는 방법을 `README.md` 에 둔다.
+- 코드에 나오는 은행, 계좌, 고객은 모두 실습용으로 만든 것이다.
+
+## 빌드 확인
+
+GitHub Actions가 바뀐 폴더만 JDK 25로 빌드하고 테스트한다(`.github/workflows/build.yml`). 폴더 목록은 `.github/filters.yml` 에 있고, 기본 빌드 명령과 다른 명령을 쓰는 폴더는 `.github/ci/<폴더>.sh` 에 적는다.
+
+## 이용 조건
+
+[Apache License 2.0](LICENSE)을 따른다.

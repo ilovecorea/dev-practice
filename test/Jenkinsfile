@@ -1,0 +1,33 @@
+// 단위, 통합, 업무 시나리오 테스트를 단계별로 실행하고 결과를 모은다.
+pipeline {
+    agent any
+    environment {
+        // 폐쇄망: Testcontainers가 Docker Hub 대신 사내 레지스트리에서 이미지를 받게 한다.
+        TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX = 'localhost:5050/'
+    }
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+    }
+    stages {
+        stage('단위 테스트') {
+            steps {
+                sh './gradlew clean test --offline --no-daemon'
+            }
+        }
+        stage('통합 테스트') {
+            steps {
+                sh './gradlew integrationTest --offline --no-daemon'
+            }
+        }
+        stage('업무 시나리오 테스트') {
+            steps {
+                sh './gradlew scenarioTest --offline --no-daemon'
+            }
+        }
+    }
+    post {
+        always {
+            junit testResults: 'build/test-results/**/*.xml', allowEmptyResults: true
+        }
+    }
+}

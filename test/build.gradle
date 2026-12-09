@@ -1,0 +1,125 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.assertj:assertj-core:3.27.7'
+    testImplementation 'org.testcontainers:testcontainers-oracle-free:2.0.5'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter:2.0.5'
+}
+
+// 단위 테스트: 태그가 없는 테스트만 실행한다.
+tasks.named('test', Test) {
+    useJUnitPlatform {
+        excludeTags 'integration', 'scenario'
+    }
+}
+
+// 통합 테스트: integration 태그가 붙은 테스트만 실행한다.
+tasks.register('integrationTest', Test) {
+    description = 'DB를 띄워 통합 테스트를 실행합니다.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'integration'
+    }
+    shouldRunAfter tasks.named('test')
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('integrationTest')
+}
+
+// 테스트마다 결과를 한 줄씩 출력한다.
+tasks.withType(Test).configureEach {
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+}
+
+// 업무 시나리오 테스트: scenario 태그가 붙은 테스트만 실행한다.
+tasks.register('scenarioTest', Test) {
+    description = '업무 시나리오 테스트를 실행합니다.'
+    group = 'verification'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform {
+        includeTags 'scenario'
+    }
+    shouldRunAfter tasks.named('integrationTest')
+}
+
+// 커버리지: 세 단계 테스트의 실행 기록을 합쳐 보고서를 만든다.
+apply plugin: 'jacoco'
+
+jacoco {
+    toolVersion = '0.8.14'
+}
+
+tasks.register('coverageReport', JacocoReport) {
+    description = '단위, 통합, 업무 시나리오 테스트를 합친 커버리지 보고서를 만듭니다.'
+    group = 'verification'
+    // 테스트 작업마다 build/jacoco/<작업 이름>.exec 에 실행 기록을 남긴다.
+    executionData fileTree(layout.buildDirectory.dir('jacoco')).include('*.exec')
+    mustRunAfter tasks.named('test'), tasks.named('integrationTest'), tasks.named('scenarioTest')
+    sourceSets sourceSets.main
+    reports {
+        xml.required = true
+        html.required = true
+        csv.required = true
+    }
+}
+
+// 단위 테스트만의 커버리지 보고서(jacoco 플러그인이 만드는 기본 작업)
+tasks.named('jacocoTestReport', JacocoReport) {
+    reports {
+        csv.required = true
+    }
+}
+
+// 커버리지 기준: 업무 처리 클래스의 분기 커버리지가 기준보다 낮으면 빌드를 실패시킨다.
+tasks.register('coverageCheck', JacocoCoverageVerification) {
+    description = '커버리지가 품질 기준을 넘는지 확인합니다.'
+    group = 'verification'
+    executionData fileTree(layout.buildDirectory.dir('jacoco')).include('*.exec')
+    sourceSets sourceSets.main
+    mustRunAfter tasks.named('test'), tasks.named('integrationTest'), tasks.named('scenarioTest')
+    violationRules {
+        rule {
+            element = 'CLASS'
+            includes = ['com.example.deposit.DepositService']
+            limit {
+                counter = 'BRANCH'
+                value = 'COVEREDRATIO'
+                minimum = 0.85
+            }
+        }
+        rule {
+            element = 'BUNDLE'
+            limit {
+                counter = 'LINE'
+                value = 'COVEREDRATIO'
+                minimum = 0.90
+            }
+        }
+    }
+}
