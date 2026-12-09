@@ -20,19 +20,23 @@ public class DepositService {
 
     public DepositService(Connection conn) throws SQLException {
         this.conn = conn;
+        // 자동 커밋을 끄고, 메서드가 끝날 때 inTx 에서 커밋하거나 롤백한다.
         this.conn.setAutoCommit(false);
     }
 
     /** 계좌를 개설하고 계좌번호를 돌려준다. 정기예금은 개설할 때 가입 금액을 입금한다. */
     public String open(long custId, String product, long amount, BigDecimal rate, LocalDate date) throws SQLException {
         return inTx(() -> {
+            // 과목 코드: 정기예금(TDA)은 02, 입출금 예금(DDA)은 01
             String subject = "TDA".equals(product) ? "02" : "01";
+            // 계좌 일련번호는 시퀀스에서 받는다.
             long seq;
             try (PreparedStatement ps = conn.prepareStatement("SELECT acct_seq.NEXTVAL FROM dual");
                  ResultSet rs = ps.executeQuery()) {
                 rs.next();
                 seq = rs.getLong(1);
             }
+            // 계좌번호는 지점(101)-과목-일련번호 6자리다. 실습에서는 지점을 하나만 쓴다.
             String accountNo = "101-" + subject + "-" + String.format("%06d", seq);
             try (PreparedStatement ps = conn.prepareStatement(
                     "INSERT INTO account (account_no, cust_id, product_cd, open_date, rate, balance, status) "
@@ -45,6 +49,7 @@ public class DepositService {
                 ps.setLong(6, amount);
                 ps.executeUpdate();
             }
+            // 가입 금액이 있으면 개설 거래(OPN)를 거래 내역에 남긴다.
             if (amount > 0) {
                 history(accountNo, "OPN", amount, date);
             }
@@ -52,6 +57,7 @@ public class DepositService {
         });
     }
 
+    /** 입금한다. 해지된 계좌면 E102, 없는 계좌면 E100 오류를 던진다. */
     public void deposit(String accountNo, long amount, LocalDate date) throws SQLException {
         inTx(() -> {
             checkActive(accountNo);
@@ -61,9 +67,11 @@ public class DepositService {
         });
     }
 
+    /** 출금한다. 잔액이 모자라면 E101 오류를 던지고 잔액은 그대로 둔다. */
     public void withdraw(String accountNo, long amount, LocalDate date) throws SQLException {
         inTx(() -> {
             checkActive(accountNo);
+            // 잔액을 읽으면서 행을 잠가, 확인한 잔액이 출금할 때까지 바뀌지 않게 한다.
             if (lockBalance(accountNo) < amount) {
                 throw new DepositException("E101", "잔액이 부족합니다: " + accountNo);
             }
@@ -79,6 +87,7 @@ public class DepositService {
             checkActive(accountNo);
             long balance = lockBalance(accountNo);
             long interest = 0;
+            // 이자는 정기예금(TDA)에만 계산한다. 기간은 개설일부터 해지일 전날까지다.
             try (PreparedStatement ps = conn.prepareStatement(
                     "SELECT product_cd, rate, open_date FROM account WHERE account_no = ?")) {
                 ps.setString(1, accountNo);
@@ -92,6 +101,7 @@ public class DepositService {
                     }
                 }
             }
+            // 이자 지급(INT)과 해지(CLS)를 거래 내역에 따로 남긴다.
             if (interest > 0) {
                 history(accountNo, "INT", interest, date);
             }
@@ -107,10 +117,12 @@ public class DepositService {
         });
     }
 
+    /** 잔액을 읽는다. 잠그지 않는 조회다. */
     public long balance(String accountNo) throws SQLException {
         return queryLong("SELECT balance FROM account WHERE account_no = ?", accountNo);
     }
 
+    /** 계좌 상태를 읽는다. ACT 는 정상, CLS 는 해지다. */
     public String status(String accountNo) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement("SELECT status FROM account WHERE account_no = ?")) {
             ps.setString(1, accountNo);
@@ -137,10 +149,12 @@ public class DepositService {
         }
     }
 
+    /** 잔액을 읽으면서 행을 잠근다(SELECT ... FOR UPDATE). 잠금은 트랜잭션이 끝날 때 풀린다. */
     private long lockBalance(String accountNo) throws SQLException {
         return queryLong("SELECT balance FROM account WHERE account_no = ? FOR UPDATE", accountNo);
     }
 
+    /** 잔액에 delta 를 더한다. 출금은 음수로 넘긴다. */
     private void update(String accountNo, long delta) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "UPDATE account SET balance = balance + ? WHERE account_no = ?")) {
@@ -152,6 +166,7 @@ public class DepositService {
         }
     }
 
+    /** 거래 내역을 한 건 남긴다. type 은 OPN 개설, DEP 입금, WDR 출금, INT 이자, CLS 해지다. */
     private void history(String accountNo, String type, long amount, LocalDate date) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "INSERT INTO tx_history (account_no, tx_type, amount, tx_date) VALUES (?, ?, ?, ?)")) {
@@ -163,6 +178,7 @@ public class DepositService {
         }
     }
 
+    /** 계좌번호 하나를 조건으로 숫자 하나를 읽는다. 행이 없으면 E100 오류를 던진다. */
     private long queryLong(String sql, String accountNo) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, accountNo);
@@ -175,10 +191,12 @@ public class DepositService {
         }
     }
 
+    /** 트랜잭션 안에서 실행할 작업. SQLException 을 던질 수 있게 따로 정의했다. */
     private interface Work<T> {
         T run() throws SQLException;
     }
 
+    /** 작업이 끝나면 커밋하고, 예외가 나면 롤백한 뒤 그 예외를 다시 던진다. */
     private <T> T inTx(Work<T> work) throws SQLException {
         try {
             T result = work.run();

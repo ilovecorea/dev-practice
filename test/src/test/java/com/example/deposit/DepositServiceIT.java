@@ -19,6 +19,7 @@ class DepositServiceIT extends OracleTestSupport {
     static void createSchema() throws Exception {
         conn = connect();
         dropTables(conn, "tx_history", "account_map", "account", "customer");
+        // 시퀀스가 없을 때 나는 오류는 무시하고 지운다.
         try (var st = conn.createStatement()) {
             st.execute("BEGIN EXECUTE IMMEDIATE 'DROP SEQUENCE acct_seq'; EXCEPTION WHEN OTHERS THEN NULL; END;");
         }
@@ -28,6 +29,7 @@ class DepositServiceIT extends OracleTestSupport {
     @Test
     void 없는_계좌에_입금하면_E100() throws Exception {
         DepositService service = new DepositService(conn);
+        // 예외의 종류뿐 아니라 오류 코드까지 확인한다.
         DepositException e = catchThrowableOfType(DepositException.class,
                 () -> service.deposit("99999999999999", 10_000, LocalDate.of(2026, 12, 9)));
         assertThat(e.code()).isEqualTo("E100");

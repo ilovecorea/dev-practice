@@ -15,6 +15,7 @@ final class SqlScript {
     private SqlScript() {
     }
 
+    /** 세미콜론으로 나눈 문장을 차례로 실행한다. "--" 로 시작하는 줄은 주석이라 뺀다. */
     static void run(Connection conn, String resource, String maskKey) throws IOException, SQLException {
         String text;
         try (InputStream in = SqlScript.class.getResourceAsStream(resource)) {
@@ -23,6 +24,7 @@ final class SqlScript {
         List<String> lines = text.lines().filter(l -> !l.strip().startsWith("--")).toList();
         String[] statements = String.join("\n", lines).split(";");
         for (String sql : Arrays.stream(statements).map(String::strip).filter(s -> !s.isEmpty()).toList()) {
+            // 키를 SQL 글자에 이어 붙이지 않고 바인드 변수로 넘긴다.
             boolean hasKey = sql.contains(":mask_key");
             try (PreparedStatement ps = conn.prepareStatement(sql.replace(":mask_key", "?"))) {
                 if (hasKey) {

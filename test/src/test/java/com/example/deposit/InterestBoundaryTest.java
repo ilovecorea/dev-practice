@@ -7,10 +7,12 @@ import java.time.LocalDate;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+/** 이자 계산의 경곗값을 표로 시험한다. 한 줄이 테스트 하나다. */
 class InterestBoundaryTest {
 
     private final InterestCalculator calculator = new InterestCalculator();
 
+    // 열은 원금, 시작일, 종료일, 기대 이자다. 연이율은 3.5%로 고정한다.
     @ParameterizedTest(name = "{0}원, {1} ~ {2} 이면 이자 {3}원", quoteTextArguments = false)
     @CsvSource({
             // 기간의 경계: 같은 날, 하루, 1년(평년), 1년(윤년이 끼면 366일)

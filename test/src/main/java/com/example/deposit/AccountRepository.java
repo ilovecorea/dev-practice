@@ -14,6 +14,7 @@ public class AccountRepository {
         this.conn = conn;
     }
 
+    /** 계좌를 만들고 첫 잔액을 넣는다. */
     public void open(String accountNo, long balance) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "INSERT INTO account (account_no, balance) VALUES (?, ?)")) {
@@ -23,6 +24,7 @@ public class AccountRepository {
         }
     }
 
+    /** 계좌의 잔액을 읽는다. 계좌가 없으면 예외를 던진다. */
     public long balance(String accountNo) throws SQLException {
         try (PreparedStatement ps = conn.prepareStatement(
                 "SELECT balance FROM account WHERE account_no = ?")) {

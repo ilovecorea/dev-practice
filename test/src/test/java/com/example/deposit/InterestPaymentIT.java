@@ -17,6 +17,10 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
+/**
+ * 이자 지급 프로시저(pay_interest)를 시험한다.
+ * 앞 테스트의 변경이 되돌려졌는지 확인하려고 실행 순서를 고정했다.
+ */
 @Tag("integration")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class InterestPaymentIT extends OracleTestSupport {
@@ -27,6 +31,7 @@ class InterestPaymentIT extends OracleTestSupport {
     static void createSchema() throws Exception {
         try (Connection c = connect()) {
             dropTables(c, "tx_history", "account_map", "account", "customer");
+            // 테이블과 기준 데이터는 클래스에서 한 번만 만든다.
             SqlScript.run(c, "/db/schema.sql", null);
             SqlScript.run(c, "/db/sample.sql", null);
             SqlScript.runBlocks(c, "/db/interest.sql");
@@ -65,6 +70,7 @@ class InterestPaymentIT extends OracleTestSupport {
     @Test
     @Order(3)
     void 없는_계좌면_오류를_내고_아무것도_바꾸지_않는다() throws Exception {
+        // 프로시저가 RAISE_APPLICATION_ERROR(-20002)로 던진 오류는 JDBC 에서 오류 코드 20002 로 받는다.
         assertThatThrownBy(() -> call("999-01-000001", 958, "없는 계좌"))
                 .isInstanceOf(SQLException.class)
                 .satisfies(e -> System.out.println(e.getMessage().lines().findFirst().orElse("")))
@@ -75,11 +81,13 @@ class InterestPaymentIT extends OracleTestSupport {
     @Test
     @Order(4)
     void 빈_문자열은_NULL로_저장된다() throws Exception {
+        // Oracle 은 길이가 0인 문자열을 NULL 로 저장한다. 그래서 memo = '' 조건으로는 찾을 수 없다.
         call("101-01-000017", 958, "");
         assertThat(query("SELECT COUNT(*) FROM tx_history WHERE memo IS NULL")).isEqualTo(1);
         assertThat(query("SELECT COUNT(*) FROM tx_history WHERE memo = ''")).isZero();
     }
 
+    /** pay_interest 프로시저를 호출한다. */
     private void call(String accountNo, long amount, String memo) throws SQLException {
         try (CallableStatement cs = conn.prepareCall("{call pay_interest(?, ?, ?)}")) {
             cs.setString(1, accountNo);
@@ -89,6 +97,7 @@ class InterestPaymentIT extends OracleTestSupport {
         }
     }
 
+    /** 숫자 하나를 돌려주는 SQL 을 실행한다. */
     private long query(String sql) throws SQLException {
         try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(sql)) {
             rs.next();

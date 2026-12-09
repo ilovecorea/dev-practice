@@ -14,13 +14,16 @@ CREATE OR REPLACE PROCEDURE pay_interest (
     p_memo       IN VARCHAR2
 ) AS
 BEGIN
+    -- 금액이 없거나 0 이하이면 아무것도 바꾸지 않고 오류를 던진다.
     IF p_amount IS NULL OR p_amount <= 0 THEN
         RAISE_APPLICATION_ERROR(-20001, '이자 금액은 0보다 커야 합니다: ' || p_amount);
     END IF;
+    -- 잔액을 올린다. 바뀐 행이 없으면 계좌가 없는 것이다.
     UPDATE account SET balance = balance + p_amount WHERE account_no = p_account_no;
     IF SQL%ROWCOUNT = 0 THEN
         RAISE_APPLICATION_ERROR(-20002, '계좌가 없습니다: ' || p_account_no);
     END IF;
+    -- 이자 거래(INT)를 거래 내역에 남긴다. 커밋은 호출한 쪽에서 한다.
     INSERT INTO tx_history (account_no, tx_type, amount, memo) VALUES (p_account_no, 'INT', p_amount, p_memo);
 END;
 /

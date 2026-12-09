@@ -14,6 +14,7 @@ import java.util.Random;
  */
 final class TestDataGenerator {
 
+    /** 지점 코드와, 나이와 개설일을 계산하는 기준일. 기준일을 고정해야 실행한 날과 상관없이 같은 데이터가 나온다. */
     private static final String[] BRANCHES = {"101", "205", "310"};
     private static final LocalDate BASE_DATE = LocalDate.of(2026, 12, 9);
 
@@ -23,6 +24,7 @@ final class TestDataGenerator {
         this.random = new Random(seed);
     }
 
+    /** 고객을 customers 명 만들고 고객마다 계좌를 하나 또는 둘 만든다. 1,000명마다 묶어서 DB에 보낸다. */
     void generate(Connection conn, int customers) throws SQLException {
         conn.setAutoCommit(false);
         try (PreparedStatement pc = conn.prepareStatement("INSERT INTO customer VALUES (?, ?, ?, ?, ?)");
@@ -41,6 +43,7 @@ final class TestDataGenerator {
 
                 // 모든 고객은 입출금이 자유로운 예금 하나를 갖고, 일부는 정기예금이나 적금을 더 갖는다.
                 seq = addAccount(pa, ++seq, id, branch, "DDA");
+                // 25%는 정기예금(TDA), 10%는 적금(ISA)을 하나 더 갖는다.
                 int r = random.nextInt(100);
                 if (r < 25) {
                     seq = addAccount(pa, ++seq, id, branch, "TDA");
@@ -58,6 +61,7 @@ final class TestDataGenerator {
         conn.commit();
     }
 
+    /** 계좌 한 건을 배치에 더한다. 계좌번호는 지점-과목-일련번호 6자리다. */
     private int addAccount(PreparedStatement pa, int seq, long custId, String branch, String product)
             throws SQLException {
         String subject = switch (product) {
@@ -83,6 +87,7 @@ final class TestDataGenerator {
         return d;
     }
 
+    /** 상품의 업무 규칙에 맞는 잔액을 만든다. */
     private long balance(String product) {
         return switch (product) {
             // 정기예금: 100만 원 단위, 100만 원부터 5,000만 원까지
