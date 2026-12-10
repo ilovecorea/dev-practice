@@ -1,0 +1,2 @@
+error: unnamed classes are a preview feature and are disabled by default.
+(use --enable-preview to enable unnamed classes)

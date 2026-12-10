@@ -1,0 +1,2 @@
+# 10편 「switch의 패턴 매칭」. Java 17에서는 프리뷰 기능이고 21부터 정식이다.
+"$JAVAC" SwPat.java && "$JAVA" SwPat

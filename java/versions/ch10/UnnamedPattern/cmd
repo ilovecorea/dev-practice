@@ -1,0 +1,2 @@
+# 10편 「이름 없는 변수와 패턴」. Java 21에서는 프리뷰 기능이고 25에서 쓸 수 있다.
+"$JAVAC" Unnamed.java && "$JAVA" Unnamed

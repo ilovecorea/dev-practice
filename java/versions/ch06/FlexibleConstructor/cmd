@@ -1,0 +1,2 @@
+# 6편 「유연한 생성자 본문」. this(…) 앞의 문장은 Java 25부터 쓸 수 있다.
+"$JAVAC" Flex.java && "$JAVA" Flex

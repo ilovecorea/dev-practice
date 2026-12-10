@@ -1,0 +1,2 @@
+error: types Walker and Swimmer are incompatible;
+class Duck inherits unrelated defaults for move() from types Walker and Swimmer

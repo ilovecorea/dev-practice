@@ -1,0 +1,3 @@
+Bag[items=[Kim, Lee]]
+Team[name=A, members=[Kim, Lee]]
+UnsupportedOperationException

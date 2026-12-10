@@ -1,0 +1,3 @@
+# 10편 「버전별 실행 결과 비교」. 기본형 패턴은 Java 25에서도 프리뷰 기능이다.
+Prim.java:4: error: primitive patterns are a preview feature and are disabled by default.
+(use --enable-preview to enable primitive patterns)

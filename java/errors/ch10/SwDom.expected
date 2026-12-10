@@ -1,0 +1,2 @@
+# 10편 「when 조건과 case 순서」. 모든 Integer 가 첫 case 에 맞으므로 둘째 case 는 실행될 수 없다.
+SwDom.java:5: error: this case label is dominated by a preceding case label

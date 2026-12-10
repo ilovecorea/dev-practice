@@ -1,0 +1,3 @@
+# 10편 「패턴 변수의 범위」. || 의 오른쪽은 o 가 String 이 아닐 때 실행되므로 s 를 쓸 수 없다.
+InstOr.java:3: error: cannot find symbol
+symbol:   variable s

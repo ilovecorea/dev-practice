@@ -1,0 +1,3 @@
+Prog.java:7: error: cannot find symbol
+symbol:   variable Helper
+location: class Prog

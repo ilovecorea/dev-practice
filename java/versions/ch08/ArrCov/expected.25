@@ -1,0 +1,2 @@
+Exception in thread "main" java.lang.ArrayStoreException: java.lang.Integer
+at ArrCov.main(ArrCov.java:5)

@@ -1,0 +1,6 @@
+[b]
+    SELECT *
+      FROM users
+[c]
+SELECT *
+  FROM users|

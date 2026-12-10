@@ -1,0 +1,7 @@
+open A
+open B
+close B
+close A
+caught use B
+suppressed close B
+suppressed close A

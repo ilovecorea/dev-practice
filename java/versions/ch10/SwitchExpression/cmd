@@ -1,0 +1,2 @@
+# 10편 「화살표 case와 switch 표현식」. LTS 기준으로 Java 17부터 쓸 수 있다.
+"$JAVAC" SwExp.java && "$JAVA" SwExp

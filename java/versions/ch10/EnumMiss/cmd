@@ -1,0 +1,2 @@
+# 10편 「enum의 switch 표현식」. Java 17, 21, 25에서 같은 오류가 난다.
+cp "$ROOT/errors/ch10/EnumMiss.java" . && "$JAVAC" EnumMiss.java

@@ -1,0 +1,2 @@
+# 11편 「텍스트 블록」. LTS 기준으로 Java 17부터 쓸 수 있다.
+"$JAVAC" Tb.java && "$JAVA" Tb

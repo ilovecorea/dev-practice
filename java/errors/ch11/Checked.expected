@@ -1,0 +1,2 @@
+# 11편 「검사 예외와 비검사 예외」. 검사 예외를 처리하지 않은 호출은 컴파일 오류다.
+Checked.java:5: error: unreported exception IOException; must be caught or declared to be thrown

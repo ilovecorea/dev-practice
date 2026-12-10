@@ -1,0 +1,1 @@
+"$JAVAC" -g Box.java && "$JAVA" Box

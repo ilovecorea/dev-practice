@@ -1,0 +1,2 @@
+# 7편 「sealed 타입과 switch」. switch 의 타입 패턴은 Java 17에서 프리뷰이고 21부터 정식이다.
+"$JAVAC" Sw.java && "$JAVA" Sw

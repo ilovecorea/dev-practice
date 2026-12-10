@@ -1,0 +1,4 @@
+{apple=3, fig=1, kiwi=1, pear=2}
+{apple=3, fig=1, kiwi=1, pear=2}
+0
+{3=[fig], 4=[kiwi, pear], 5=[apple]}

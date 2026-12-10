@@ -1,0 +1,2 @@
+# 10편 「break 누락과 fall-through」. Java 8부터 25까지 오류 없이 컴파일되고 결과도 같다.
+"$JAVAC" Fall.java && "$JAVA" Fall

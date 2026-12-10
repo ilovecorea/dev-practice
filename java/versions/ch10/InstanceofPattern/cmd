@@ -1,0 +1,2 @@
+# 10편 「instanceof의 타입 패턴」. LTS 기준으로 Java 17부터 쓸 수 있다.
+"$JAVAC" InstPat.java && "$JAVA" InstPat

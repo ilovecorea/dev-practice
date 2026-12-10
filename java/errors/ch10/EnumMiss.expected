@@ -1,0 +1,2 @@
+# 10편 「enum의 switch 표현식」. case HIGH 를 지웠다.
+EnumMiss.java:5: error: the switch expression does not cover all possible input values

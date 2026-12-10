@@ -1,0 +1,2 @@
+error: incompatible types: int cannot be converted to CAP#1
+error: incompatible types: CAP#1 cannot be converted to Integer

@@ -1,0 +1,5 @@
+Integer 7
+big Integer 500
+String 5
+other Double
+null

@@ -1,0 +1,2 @@
+# 11편 「finally 사용 시 예외 유실」
+"$JAVAC" TwrFinally.java && "$JAVA" TwrFinally

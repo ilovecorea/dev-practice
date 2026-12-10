@@ -1,0 +1,2 @@
+# 11편 「기존 리소스 변수」. Java 11부터 된다.
+"$JAVAC" TwrVar.java && "$JAVA" TwrVar

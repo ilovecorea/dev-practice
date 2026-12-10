@@ -1,0 +1,1 @@
+cp "$ROOT/scripts/ch04/Names.java" . && "$JAVA" Names.java

@@ -1,0 +1,2 @@
+error: incompatible types: possible lossy conversion from int to byte
+error: incompatible types: possible lossy conversion from double to float

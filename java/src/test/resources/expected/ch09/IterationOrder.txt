@@ -1,0 +1,4 @@
+ArrayList     [pear, apple, fig, apple, kiwi]
+HashSet       [apple, pear, kiwi, fig]
+LinkedHashSet [pear, apple, fig, kiwi]
+TreeSet       [apple, fig, kiwi, pear]

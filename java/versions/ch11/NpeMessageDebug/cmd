@@ -1,0 +1,2 @@
+# 11편 「NullPointerException 메시지」. javac -g 로 컴파일하면 메시지에 변수 이름이 나온다.
+"$JAVAC" -g Npe2.java && "$JAVA" Npe2

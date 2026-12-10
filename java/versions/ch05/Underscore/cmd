@@ -1,0 +1,2 @@
+# 5편 「이름 없는 변수」. int _ = 1; 한 줄을 버전별로 컴파일한다.
+"$JAVAC" Under.java && echo compiled

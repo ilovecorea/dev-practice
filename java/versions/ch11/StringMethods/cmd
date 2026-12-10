@@ -1,0 +1,2 @@
+# 11편 「Java 11과 17의 String 메서드」. strip, isBlank, repeat, lines 는 Java 11에서 추가되었다.
+"$JAVAC" Str.java && "$JAVA" Str

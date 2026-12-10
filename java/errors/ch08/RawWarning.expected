@@ -1,0 +1,3 @@
+# options: -Xlint:unchecked
+# result: ok
+warning: [unchecked] unchecked call to add(E) as a member of the raw type List

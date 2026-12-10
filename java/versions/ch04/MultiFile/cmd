@@ -1,0 +1,1 @@
+cp "$ROOT/scripts/ch04/Prog.java" "$ROOT/scripts/ch04/Helper.java" . && "$JAVA" Prog.java

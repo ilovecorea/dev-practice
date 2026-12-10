@@ -1,0 +1,2 @@
+Exception in thread "main" java.util.ConcurrentModificationException
+at java.base/java.util.ArrayList$Itr.checkForComodification(ArrayList.java:

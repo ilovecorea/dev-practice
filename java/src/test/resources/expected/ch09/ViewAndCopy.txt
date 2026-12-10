@@ -1,0 +1,2 @@
+view [a, b, c]
+copy [a, b]

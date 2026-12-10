@@ -1,0 +1,2 @@
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "city" because "<local1>.address" is null
+at Npe2.main(Npe2.java:7)

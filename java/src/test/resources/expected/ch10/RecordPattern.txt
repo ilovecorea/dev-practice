@@ -1,0 +1,5 @@
+Circle at (1, 2) r=5
+Rect area 12
+Circle at (1, 2) r=5
+Rect area 12
+Point sum 7

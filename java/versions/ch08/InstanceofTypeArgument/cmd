@@ -1,0 +1,2 @@
+# 8편 「instanceof의 타입 인수」. Java 17부터 된다.
+"$JAVAC" Inst.java && "$JAVA" Inst

@@ -1,0 +1,2 @@
+# 7편 「sealed 타입과 switch」. case 를 빠뜨렸을 때의 오류는 Java 21과 25에서 같다.
+cp "$ROOT/errors/ch07/SwMissing.java" . && "$JAVAC" SwMissing.java

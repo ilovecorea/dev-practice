@@ -1,0 +1,2 @@
+weekend start weekday
+0 30

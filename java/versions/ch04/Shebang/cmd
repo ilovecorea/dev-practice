@@ -1,0 +1,1 @@
+cp "$ROOT/scripts/ch04/hello" . && "$JAVA" --source 25 hello a b

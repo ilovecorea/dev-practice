@@ -1,0 +1,2 @@
+# 5편 「var로 지역 변수 타입 추론하기」. var 는 Java 11부터 쓸 수 있다.
+"$JAVAC" VarDemo.java && "$JAVA" VarDemo

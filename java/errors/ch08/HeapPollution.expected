@@ -1,0 +1,3 @@
+# options: -Xlint:unchecked
+# result: ok
+warning: [unchecked] Possible heap pollution from parameterized vararg type T

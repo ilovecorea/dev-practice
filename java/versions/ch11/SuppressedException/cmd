@@ -1,0 +1,2 @@
+# 11편 「억제된 예외」. Java 8부터 25까지 같다.
+"$JAVAC" Twr.java && "$JAVA" Twr

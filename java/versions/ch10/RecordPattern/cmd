@@ -1,0 +1,2 @@
+# 10편 「record 패턴」. Java 21부터 쓸 수 있다.
+"$JAVAC" RecPat.java && "$JAVA" RecPat

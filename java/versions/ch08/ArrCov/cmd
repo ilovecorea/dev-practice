@@ -1,0 +1,2 @@
+# 8편 「배열과 제네릭의 차이」
+"$JAVAC" ArrCov.java && "$JAVA" ArrCov

@@ -1,0 +1,4 @@
+#!/Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home/bin/java --source 25
+void main(String[] args) {
+    IO.println("args: " + String.join(",", args));
+}

@@ -1,0 +1,2 @@
+# 11편 「NullPointerException 메시지」. -g 없이 컴파일하면 지역 변수 이름 대신 <local1> 이 나온다.
+"$JAVAC" Npe2.java && "$JAVA" Npe2

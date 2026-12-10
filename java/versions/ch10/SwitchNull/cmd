@@ -1,0 +1,2 @@
+# 10편 「null 처리」. Objects.java 의 줄 번호는 JDK 패치 버전에 따라 달라질 수 있어 비교하지 않는다.
+"$JAVAC" SwNull.java && "$JAVA" SwNull

@@ -1,0 +1,2 @@
+circle area=3.141592653589793
+[square area=4.0]

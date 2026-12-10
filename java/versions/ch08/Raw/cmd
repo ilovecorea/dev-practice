@@ -1,0 +1,2 @@
+# 8편 「raw 타입의 형 변환 예외」
+"$JAVAC" Raw.java; "$JAVA" Raw

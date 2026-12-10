@@ -1,0 +1,2 @@
+# 10편 「default와 완전성 검사」. Object 는 하위 타입이 정해져 있지 않으므로 default 가 필요하다.
+SwNoDef.java:3: error: the switch expression does not cover all possible input values

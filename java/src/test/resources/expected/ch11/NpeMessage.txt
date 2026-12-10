@@ -1,0 +1,1 @@
+Cannot read field "city" because "user.address" is null

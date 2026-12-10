@@ -1,0 +1,2 @@
+# 7편 「permits 생략과 하위 타입의 위치」. sealed 는 Java 17부터 쓸 수 있다.
+"$JAVAC" Permitted.java && "$JAVA" Permitted

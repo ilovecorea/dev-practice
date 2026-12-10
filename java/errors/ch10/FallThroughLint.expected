@@ -1,0 +1,3 @@
+# options: -Xlint:fallthrough
+# result: ok
+warning: [fallthrough] possible fall-through into case

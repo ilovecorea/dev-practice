@@ -1,0 +1,4 @@
+add: java.lang.UnsupportedOperationException
+null: java.lang.NullPointerException
+dup: java.lang.IllegalArgumentException: duplicate element: a
+dupkey: java.lang.IllegalArgumentException: duplicate key: a
