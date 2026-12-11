@@ -1,0 +1,2 @@
+FROM alpine:3.22
+RUN dd if=/dev/urandom of=/big bs=1M count=50 && rm /big

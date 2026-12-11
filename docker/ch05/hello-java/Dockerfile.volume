@@ -1,0 +1,12 @@
+FROM eclipse-temurin:25-jdk AS build
+WORKDIR /src
+COPY App.java .
+RUN javac -d /out App.java
+
+FROM eclipse-temurin:25-jre-alpine
+WORKDIR /app
+COPY --from=build /out/ .
+ENV MESSAGE=hello
+VOLUME /data
+EXPOSE 8080
+CMD ["java", "App"]

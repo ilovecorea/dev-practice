@@ -1,0 +1,31 @@
+name: hello-app
+
+services:
+  hello1:
+    build:
+      context: ./hello-java
+      dockerfile: Dockerfile.alpine
+    image: hello-java:3.0
+    volumes:
+      - hello1-data:/data
+
+  hello2:
+    image: hello-java:3.0
+    environment:
+      MESSAGE: hi
+    volumes:
+      - hello2-data:/data
+
+  proxy:
+    image: nginx:1.30
+    ports:
+      - "8090:80"
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - hello1
+      - hello2
+
+volumes:
+  hello1-data:
+  hello2-data:
