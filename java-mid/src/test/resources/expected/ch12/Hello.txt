@@ -1,0 +1,4 @@
+re:가상 스레드: VirtualThread\[#\d+,vt-1\]/runnable@ForkJoinPool-\d+-worker-\d+
+re:플랫폼 스레드: Thread\[#\d+,pt-1,5,.+\]
+isVirtual: true, false
+isDaemon: true, false

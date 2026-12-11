@@ -1,0 +1,4 @@
+synchronized: 1초 작업 20건 10.
+ReentrantLock: 1초 작업 20건 1.
+reason:MONITOR
+Pinning.lambda$main$0(Pinning.java:

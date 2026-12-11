@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out Gather.java && "$JAVA" -Dfile.encoding=UTF-8 -cp out Gather

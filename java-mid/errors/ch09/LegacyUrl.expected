@@ -1,0 +1,3 @@
+# options: -Xlint:deprecation
+# result: ok
+warning: [deprecation] URL(String) in URL has been deprecated

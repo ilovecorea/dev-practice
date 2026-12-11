@@ -1,0 +1,5 @@
+cp -R "$ROOT/scripts/ch08/jdeps/src" src
+"$JAVAC" -encoding UTF-8 --release 11 -d out src/com/example/app/Main.java
+"$JAVA_HOME/bin/jar" --create --file app.jar --main-class com.example.app.Main -C out .
+"$JAVA_HOME/bin/jdeps" --print-module-deps app.jar
+"$JAVA_HOME/bin/jdeps" -s app.jar

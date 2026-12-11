@@ -1,0 +1,1 @@
+cp "$ROOT/scripts/ch08/Words.java" . && "$JAVA" Words.java

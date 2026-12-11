@@ -1,0 +1,3 @@
+cp -R "$ROOT/scripts/ch08/modules/src" src
+cp module-info.java src/shop.app/module-info.java
+"$JAVAC" -encoding UTF-8 -d out --module-source-path src -m shop.app,shop.discount

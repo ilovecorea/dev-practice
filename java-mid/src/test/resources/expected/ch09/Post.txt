@@ -1,0 +1,2 @@
+POST /transfers {"from":"1001","to":"2002","amount":10000}
+201 {"result":"OK","request":{"from":"1001","to":"2002","amount":10000}}

@@ -1,0 +1,2 @@
+warning: [removal] suspend() in Thread has been deprecated and marked for removal
+컴파일 성공

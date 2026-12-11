@@ -1,0 +1,3 @@
+re:default=UTF-8 native=.+
+FileReader: true, length=5
+Files.readAllLines: true, length=5

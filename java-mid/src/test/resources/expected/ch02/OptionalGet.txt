@@ -1,0 +1,5 @@
+Kim
+guest
+guest-1
+get: java.util.NoSuchElementException: No value present
+orElseThrow: java.lang.IllegalArgumentException: 회원 없음

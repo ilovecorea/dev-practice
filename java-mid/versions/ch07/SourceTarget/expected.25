@@ -1,0 +1,6 @@
+warning: [options] bootstrap class path is not set in conjunction with -source 8
+--release 8 is recommended instead of -source 8 -target 8 because it sets the bootstrap class path automatically
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+4 warnings
+Exception in thread "main" java.lang.NoSuchMethodError: java.lang.String.isBlank()Z

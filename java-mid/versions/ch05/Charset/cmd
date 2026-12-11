@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out Cs.java && unset JAVA_TOOL_OPTIONS && LC_ALL=C "$JAVA" -cp out Cs

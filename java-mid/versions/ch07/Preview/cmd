@@ -1,0 +1,7 @@
+# 1) 프리뷰 설정 없이 컴파일하면 오류가 발생한다.
+"$JAVAC" -encoding UTF-8 -d out0 PriceBand.java PriceBandMain.java
+# 2) 컴파일에만 --enable-preview 를 넘기면 컴파일은 되지만 실행할 때 JVM이 클래스를 읽지 못한다.
+"$JAVAC" -encoding UTF-8 --enable-preview --release 25 -d out PriceBand.java PriceBandMain.java
+"$JAVA" -Dfile.encoding=UTF-8 -cp out PriceBandMain
+# 3) 실행에도 --enable-preview 를 넘기면 실행된다.
+"$JAVA" -Dfile.encoding=UTF-8 --enable-preview -cp out PriceBandMain

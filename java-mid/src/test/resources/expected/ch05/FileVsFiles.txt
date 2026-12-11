@@ -1,0 +1,2 @@
+File.delete: false
+Files.delete: NoSuchFileException work/none.txt

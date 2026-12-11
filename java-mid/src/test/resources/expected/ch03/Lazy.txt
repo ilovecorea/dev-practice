@@ -1,0 +1,7 @@
+최종 연산 전
+filter a
+filter bb
+map bb
+filter ccc
+map ccc
+[BB, CCC]

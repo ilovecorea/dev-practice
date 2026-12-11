@@ -1,0 +1,7 @@
+data/logs/app.log
+app.log | data/logs | 3
+false true
+data/logs/app.log
+data/logs/error.log
+data/logs/app.log
+logs/app.log

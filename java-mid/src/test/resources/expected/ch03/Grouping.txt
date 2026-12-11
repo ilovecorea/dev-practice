@@ -1,0 +1,3 @@
+{dev=2, ops=2, qa=1}
+{dev=Kim, Park, ops=Lee, Choi, qa=Seo}
+{false=[Lee, Park, Seo], true=[Kim, Choi]}

@@ -1,0 +1,1 @@
+"$JAVAC" -d out Lam.java && "$JAVA_HOME/bin/javap" -c -p -cp out Lam

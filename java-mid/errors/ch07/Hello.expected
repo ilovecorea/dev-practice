@@ -1,0 +1,4 @@
+# options: --release 8
+error: cannot find symbol
+symbol:   method isBlank()
+location: variable name of type String

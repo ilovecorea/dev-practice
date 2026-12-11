@@ -1,0 +1,2 @@
+CPU 1개, 공용 풀 병렬 수준 1
+ForkJoinPool.commonPool-worker-1

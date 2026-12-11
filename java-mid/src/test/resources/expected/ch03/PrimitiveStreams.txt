@@ -1,0 +1,4 @@
+5050
+OptionalDouble[5.0]
+IntSummaryStatistics{count=3, sum=15, min=3, average=5.000000, max=6}
+[3, 1, 2]

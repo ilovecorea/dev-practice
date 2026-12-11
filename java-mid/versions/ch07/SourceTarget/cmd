@@ -1,0 +1,4 @@
+# Java 8의 위치는 JAVA_HOME_8 환경 변수로 받고, 없으면 macOS 의 java_home 으로 찾는다.
+J8="${JAVA_HOME_8:-$(/usr/libexec/java_home -v 1.8)}"
+"$JAVAC" -encoding UTF-8 -source 8 -target 8 -d out Hello.java
+"$J8/bin/java" -cp out Hello

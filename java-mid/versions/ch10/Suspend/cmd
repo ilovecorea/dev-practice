@@ -1,0 +1,1 @@
+"$JAVAC" -d out Suspend.java && echo "컴파일 성공"

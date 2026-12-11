@@ -1,0 +1,3 @@
+[kim,25, lee,31, park,28] | 22 bytes
+[park,28]
+line 1; line 2; line 3;

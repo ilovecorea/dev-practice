@@ -1,0 +1,12 @@
+.gradle/
+build/
+target/
+work/
+out/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+app.jar
+runtime/
+runtime-base/
+shop-runtime/

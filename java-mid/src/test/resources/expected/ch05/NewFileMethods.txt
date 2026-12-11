@@ -1,0 +1,4 @@
+2줄, 9자, 19 bytes
+6 -1
+work/data/logs/app.log
+[a, b, c]

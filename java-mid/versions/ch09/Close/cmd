@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out Close.java && echo "컴파일 성공"

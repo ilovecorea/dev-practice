@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out Scoped.java && "$JAVA" -Dfile.encoding=UTF-8 -cp out Scoped

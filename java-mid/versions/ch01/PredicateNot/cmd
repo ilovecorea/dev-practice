@@ -1,0 +1,1 @@
+"$JAVAC" -d out PredicateNot.java && "$JAVA" -cp out PredicateNot

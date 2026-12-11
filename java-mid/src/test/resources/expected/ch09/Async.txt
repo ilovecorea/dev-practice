@@ -1,0 +1,4 @@
+1: 200 {"result":"late"}
+2: 200 {"result":"late"}
+3: 200 {"result":"late"}
+re:비동기 3건: 3\.\d초

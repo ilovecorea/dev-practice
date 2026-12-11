@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out Optional11.java && "$JAVA" -Dfile.encoding=UTF-8 -cp out Optional11

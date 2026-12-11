@@ -1,0 +1,4 @@
+"$JAVAC" -encoding UTF-8 --release 8 -nowarn -d old OldLib.java
+"$JAVA_HOME/bin/jar" cf oldlib.jar -C old .
+"$JAVA_HOME/bin/jdeprscan" --for-removal oldlib.jar
+"$JAVA" -Dfile.encoding=UTF-8 -cp oldlib.jar OldLib

@@ -1,0 +1,1 @@
+re:synchronized: 1초 작업 20건 1\.\d초

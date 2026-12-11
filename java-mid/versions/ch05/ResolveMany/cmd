@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out ResolveMany.java && "$JAVA" -Dfile.encoding=UTF-8 -cp out ResolveMany

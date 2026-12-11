@@ -1,0 +1,2 @@
+error: package com.example.discount.internal is not visible
+(package com.example.discount.internal is declared in module shop.discount, which does not export it)

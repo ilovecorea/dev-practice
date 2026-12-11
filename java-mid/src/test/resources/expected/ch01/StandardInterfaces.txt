@@ -1,0 +1,7 @@
+6
+0
+hello Kim
+true
+5
+JAVA
+true

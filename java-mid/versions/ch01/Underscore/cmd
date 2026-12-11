@@ -1,0 +1,1 @@
+"$JAVAC" -d out Underscore.java && "$JAVA" -cp out Underscore

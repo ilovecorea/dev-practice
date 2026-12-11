@@ -1,0 +1,3 @@
+Optional[Kim] Optional.empty Optional.empty
+true false
+Optional.of(null): java.lang.NullPointerException

@@ -1,0 +1,3 @@
+200 HTTP_1_1
+application/json; charset=UTF-8
+{"id":"1001","owner":"홍길동","balance":50000}

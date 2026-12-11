@@ -1,0 +1,2 @@
+anonymous: com.example.javamid.ch01.LambdaThis$1
+lambda: This(outer)

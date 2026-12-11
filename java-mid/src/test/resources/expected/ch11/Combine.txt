@@ -1,0 +1,4 @@
+고객 홍길동, 잔액 50000원
+re:thenCombine: 1\.\d초
+계좌 1001 한도 300만원
+re:thenCompose: 1\.\d초

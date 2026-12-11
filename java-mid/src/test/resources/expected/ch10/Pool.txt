@@ -1,0 +1,11 @@
+re:작업 1 완료: pool-\d+-thread-\d+
+re:작업 2 완료: pool-\d+-thread-\d+
+re:작업 3 완료: pool-\d+-thread-\d+
+re:작업 4 완료: pool-\d+-thread-\d+
+re:작업 5 완료: pool-\d+-thread-\d+
+re:작업 6 완료: pool-\d+-thread-\d+
+re:작업 7 완료: pool-\d+-thread-\d+
+re:작업 8 완료: pool-\d+-thread-\d+
+re:작업 9 완료: pool-\d+-thread-\d+
+re:작업 10 완료: pool-\d+-thread-\d+
+re:스레드 4개: 3\.\d초

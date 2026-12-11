@@ -1,0 +1,4 @@
+[x, y, z]
+toList: java.lang.UnsupportedOperationException
+[x, null]
+toUnmodifiableList: java.lang.NullPointerException

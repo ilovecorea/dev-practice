@@ -1,0 +1,5 @@
+OPTS="-Djdk.virtualThreadScheduler.parallelism=2 -Djdk.virtualThreadScheduler.maxPoolSize=2"
+"$JAVAC" -encoding UTF-8 -d out Pinning.java
+"$JAVA" -Dfile.encoding=UTF-8 $OPTS -cp out Pinning
+"$JAVA" -Dfile.encoding=UTF-8 $OPTS -cp out Pinning lock
+"$JAVA" -Dfile.encoding=UTF-8 -Djdk.tracePinnedThreads=short $OPTS -cp out Pinning

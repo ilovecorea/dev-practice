@@ -1,0 +1,1 @@
+"$JAVAC" -d out This.java && "$JAVA" -cp out This

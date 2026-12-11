@@ -1,0 +1,2 @@
+synchronized = 2000000
+AtomicInteger = 2000000

@@ -1,0 +1,3 @@
+# 컴파일은 되고 경고만 나온다.
+# result: ok
+warning: [identity] attempt to synchronize on an instance of a value-based class

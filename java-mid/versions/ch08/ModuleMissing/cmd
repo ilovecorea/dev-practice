@@ -1,0 +1,11 @@
+# 중급 8편 "실행 시점의 의존성 확인" 절.
+cp -R "$ROOT/scripts/ch08/modules/src" src
+"$JAVAC" -encoding UTF-8 -d out --module-source-path src -m shop.app,shop.discount
+# 1) 모듈 경로: shop.discount 를 지우고 실행하면 main 을 호출하기 전에 JVM이 멈춘다.
+rm -rf out/shop.discount
+"$JAVA" -p out -m shop.app/com.example.app.Main
+# 2) 클래스 경로: module-info 없이 컴파일하고 Discount 클래스를 지우면, Discount 를 처음 쓰는 줄에서 오류가 발생한다.
+"$JAVAC" -encoding UTF-8 -d cp src/shop.discount/com/example/discount/Discount.java \
+    src/shop.discount/com/example/discount/internal/Rate.java src/shop.app/com/example/app/Main.java
+rm cp/com/example/discount/Discount.class
+"$JAVA" -cp cp com.example.app.Main

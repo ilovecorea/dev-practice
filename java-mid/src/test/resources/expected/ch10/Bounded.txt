@@ -1,0 +1,6 @@
+작업 1 접수, 대기열 0건
+작업 2 접수, 대기열 0건
+작업 3 접수, 대기열 1건
+작업 4 접수, 대기열 2건
+작업 5 거부: RejectedExecutionException
+작업 6 거부: RejectedExecutionException

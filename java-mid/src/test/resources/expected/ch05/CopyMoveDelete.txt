@@ -1,0 +1,9 @@
+readAllLines: NoSuchFileException work/none.txt
+createDirectory: OK
+write a: OK
+write b: OK
+copy: FileAlreadyExistsException work/b.txt
+copy REPLACE_EXISTING: OK
+move: OK
+delete dir: DirectoryNotEmptyException work
+deleteIfExists: false

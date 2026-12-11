@@ -1,0 +1,3 @@
+default=US-ASCII native=US-ASCII
+FileReader: false, length=15
+Files.readAllLines: true, length=5

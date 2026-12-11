@@ -1,0 +1,1 @@
+"$JAVAC" -encoding UTF-8 -d out OneCpu.java && "$JAVA" -Dfile.encoding=UTF-8 -XX:ActiveProcessorCount=1 -cp out OneCpu

@@ -1,0 +1,1 @@
+cp "$ROOT/scripts/ch08/Peek.java" . && "$JAVAC" -d out Peek.java && "$JAVA" -cp out Peek

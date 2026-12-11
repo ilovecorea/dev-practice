@@ -1,0 +1,5 @@
+#unordered
+re:작업 1: pool-\d+-thread-\d
+re:작업 2: pool-\d+-thread-\d
+re:작업 3: pool-\d+-thread-\d
+모든 작업 종료

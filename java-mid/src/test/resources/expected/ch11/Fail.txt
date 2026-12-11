@@ -1,0 +1,6 @@
+join: java.util.concurrent.CompletionException: java.lang.IllegalStateException: 잔액 조회 실패
+get: java.util.concurrent.ExecutionException: java.lang.IllegalStateException: 잔액 조회 실패
+exceptionally가 받은 예외: java.util.concurrent.CompletionException: java.lang.IllegalStateException: 잔액 조회 실패
+복구한 값: 0
+handle: 조회 실패
+결과를 기다리지 않은 작업의 예외는 출력되지 않음

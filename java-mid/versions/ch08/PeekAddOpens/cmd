@@ -1,0 +1,5 @@
+cp "$ROOT/scripts/ch08/Peek.java" . && "$JAVAC" -d out Peek.java
+# --illegal-access=permit 은 Java 17부터 효력이 없다. 경고만 출력하고 무시한다.
+"$JAVA" --illegal-access=permit -cp out Peek
+# --add-opens 로 java.lang 패키지를 클래스 경로의 코드에 열면 실행된다.
+"$JAVA" --add-opens java.base/java.lang=ALL-UNNAMED -cp out Peek

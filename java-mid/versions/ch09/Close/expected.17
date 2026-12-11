@@ -1,0 +1,2 @@
+error: incompatible types: try-with-resources not applicable to variable type
+(HttpClient cannot be converted to AutoCloseable)

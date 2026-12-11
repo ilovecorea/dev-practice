@@ -1,0 +1,2 @@
+KIMCHI
+NullPointerException: Cannot invoke "String.toUpperCase()" because the return value of "com.example.javamid.ch02.NullReturn.findNickname(String)" is null

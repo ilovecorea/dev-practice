@@ -1,0 +1,6 @@
+INFO: VIP 10000원 -> 9000원
+java.base@25
+java.logging@25
+Exception in thread "main" java.lang.NoClassDefFoundError: java/util/logging/Logger
+at com.example.app.Main.<clinit>(Main.java:
+VIP 10000원 -> 9000원

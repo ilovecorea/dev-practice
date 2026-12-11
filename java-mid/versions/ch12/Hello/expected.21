@@ -1,0 +1,5 @@
+가상 스레드: VirtualThread[#
+,vt-1]/runnable@ForkJoinPool-1-worker-1
+,pt-1,5,main]
+isVirtual: true, false
+isDaemon: true, false

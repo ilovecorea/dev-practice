@@ -1,0 +1,3 @@
+cp -R "$ROOT/scripts/ch08/modules/src" src
+"$JAVAC" -encoding UTF-8 -d out --module-source-path src -m shop.app,shop.discount
+"$JAVA" -Dfile.encoding=UTF-8 -p out -m shop.app/com.example.app.Main

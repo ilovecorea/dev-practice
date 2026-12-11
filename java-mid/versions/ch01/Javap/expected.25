@@ -1,0 +1,2 @@
+InvokeDynamic #0:compare:()Ljava/util/Comparator;
+private static int lambda$main$0(java.lang.String, java.lang.String);

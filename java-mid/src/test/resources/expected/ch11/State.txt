@@ -1,0 +1,4 @@
+SUCCESS 정상
+FAILED java.lang.IllegalStateException: 실패
+RUNNING
+resultNow: java.lang.IllegalStateException

@@ -1,0 +1,2 @@
+42 -1
+OptionalInt[42] OptionalInt.empty

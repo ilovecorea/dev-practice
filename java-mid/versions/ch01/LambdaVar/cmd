@@ -1,0 +1,1 @@
+"$JAVAC" -d out LambdaVar.java && "$JAVA" -cp out LambdaVar
