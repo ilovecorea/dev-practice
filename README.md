@@ -11,6 +11,7 @@
 | 3 | [`java-mid/`](java-mid/) | Java 실습 중급 | JDK 25(버전 비교 예제는 JDK 8, 11, 17, 21도 사용) |
 | 4 | [`link/`](link/) | 코어뱅킹 대외 연계 실습 | JDK 25 |
 | 5 | [`rule/`](rule/) | 금융 업무 규정 실습 | JDK 25, Docker |
+| 6 | [`docker/`](docker/) | Docker 실습 | Docker, Docker Compose |
 
 ## 사용 방법
 
