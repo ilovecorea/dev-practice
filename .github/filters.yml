@@ -2,3 +2,4 @@
 # build 워크플로가 이 목록에서 바뀐 폴더만 골라 빌드한다.
 test: 'test/**'
 java: 'java/**'
+link: 'link/**'
