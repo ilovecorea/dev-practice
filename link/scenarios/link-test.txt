@@ -1,0 +1,8 @@
+# 거래 고유번호  동작        값     기대 결과
+901             OK          -      NORMAL
+902             CODE        0101   CODE_0101
+903             DELAY       2500   TIMEOUT
+904             DROP        -      TIMEOUT
+905             CLOSE       -      CLOSED
+906             BAD_FIELD   -      FORMAT_ERROR
+907             BAD_LENGTH  -      TIMEOUT
