@@ -8,8 +8,9 @@
 | --- | --- | --- | --- |
 | 1 | [`test/`](test/) | 금융 시스템 테스트 실습 | JDK 25, Docker |
 | 2 | [`java/`](java/) | Java 실습 초급 | JDK 25(버전 비교 예제는 JDK 8, 11, 17, 21도 사용) |
-| 3 | [`link/`](link/) | 코어뱅킹 대외 연계 실습 | JDK 25 |
-| 4 | [`rule/`](rule/) | 금융 업무 규정 실습 | JDK 25, Docker |
+| 3 | [`java-mid/`](java-mid/) | Java 실습 중급 | JDK 25(버전 비교 예제는 JDK 8, 11, 17, 21도 사용) |
+| 4 | [`link/`](link/) | 코어뱅킹 대외 연계 실습 | JDK 25 |
+| 5 | [`rule/`](rule/) | 금융 업무 규정 실습 | JDK 25, Docker |
 
 ## 사용 방법
 
