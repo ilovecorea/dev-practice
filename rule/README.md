@@ -1,0 +1,105 @@
+# 금융 업무 규정 실습
+
+실명확인, 고객확인, 고액현금거래 보고, 의심거래 탐지, 계좌 제한, 상속, 예금 보호, 휴면예금 같은 규정을 Oracle 테이블과 Java 25 코드로 구현해 보는 프로젝트입니다.
+
+| 순번 | 편 | 주제 | SQL(`db/`) | 실행 작업 |
+| --- | --- | --- | --- | --- |
+| 1 | 1편 | 규정 근거 테이블 | `01`~`03` | `run` |
+| 2 | 2편 | 실명확인 | `04`~`07` | `realName` |
+| 3 | 3편 | 고객확인 | `08`~`11` | `cdd` |
+| 4 | 4편 | 고액현금거래 보고 | `12`~`16` | `ctr` |
+| 5 | 5편 | 의심거래 탐지 | `17`~`22` | `str` |
+| 6 | 6편 | 계좌 제한 | `23`~`27` | `restriction` |
+| 7 | 7편 | 상속 | `28`~`31` | `inheritance` |
+| 8 | 8편 | 예금 보호와 휴면예금 | `32`~`35` | `dormant` |
+| 9 | 9편 | 감독과 보고 | `36`~`39` | `reserve` |
+
+## 준비물
+
+- JDK 25
+- Docker(Oracle AI Database 26ai Free 이미지를 받습니다)
+
+## DB 준비
+
+관리자 비밀번호 파일을 만든 뒤 컨테이너를 시작합니다. 비밀번호 파일은 저장소에 넣지 않습니다. `<관리자 비밀번호>` 자리에 쓸 비밀번호를 적습니다.
+
+```bash
+(umask 077; printf '%s' '<관리자 비밀번호>' > oracle_pwd.txt)
+```
+
+```bash
+docker compose up -d
+```
+
+로그에 `READY` 가 나오면 준비가 끝난 것입니다.
+
+```bash
+docker compose logs oracle | grep READY
+```
+
+실습 사용자 `rulebook` 을 만듭니다. 처음 한 번만 실행합니다.
+
+```bash
+docker exec -i rule-oracle sqlplus -s / as sysdba < db/01_create_user.sql
+```
+
+나머지 SQL 파일은 번호 순서대로 `rulebook` 계정으로 실행합니다. `19`, `22`, `23` 번만 `01` 번처럼 `/ as sysdba` 로 실행합니다. 파일마다 맨 위 주석에 쓰는 편과 실행 계정이 적혀 있습니다.
+
+```bash
+docker exec -i rule-oracle sqlplus -s rulebook/rulebook123@localhost:1521/FREEPDB1 < db/02_reg_tables.sql
+```
+
+`rulebook123` 은 `db/01_create_user.sql` 에서 정한 실습용 비밀번호입니다.
+
+## 실행
+
+Gradle과 Maven 설정이 함께 들어 있습니다. 둘 가운데 하나만 쓰면 됩니다.
+
+| 순번 | 하는 일 | Gradle | Maven |
+| --- | --- | --- | --- |
+| 1 | 빌드 | `./gradlew build` | `./mvnw verify` |
+| 2 | 기준 금액 조회(1편) | `./gradlew -q run` | `./mvnw -q compile exec:java` |
+| 3 | 실명확인(2편) | `./gradlew -q realName` | `./mvnw -q compile exec:java -Dmain=com.example.rule.RealNameDemo` |
+| 4 | 고객확인(3편) | `./gradlew -q cdd` | `./mvnw -q compile exec:java -Dmain=com.example.rule.CddDemo` |
+| 5 | 고액현금거래 보고(4편) | `./gradlew -q ctr -PtxDate=2026-12-04` | `./mvnw -q compile exec:java -Dmain=com.example.rule.CtrBatch -Dexec.args=2026-12-04` |
+| 6 | 의심거래 탐지(5편) | `./gradlew -q str` | `./mvnw -q compile exec:java -Dmain=com.example.rule.StrDemo` |
+| 7 | 계좌 제한(6편) | `./gradlew -q restriction` | `./mvnw -q compile exec:java -Dmain=com.example.rule.RestrictionDemo` |
+| 8 | 상속(7편) | `./gradlew -q inheritance` | `./mvnw -q compile exec:java -Dmain=com.example.rule.InheritanceDemo` |
+| 9 | 휴면예금(8편) | `./gradlew -q dormant` | `./mvnw -q compile exec:java -Dmain=com.example.rule.DormantDemo` |
+| 10 | 지급준비자산(9편) | `./gradlew -q reserve` | `./mvnw -q compile exec:java -Dmain=com.example.rule.ReserveDemo` |
+
+5번에서 날짜를 빼면 2026년 12월 8일 거래를 처리합니다.
+
+## 환경 변수
+
+| 순번 | 이름 | 뜻 | 기본값 |
+| --- | --- | --- | --- |
+| 1 | `DB_URL` | JDBC 주소 | `jdbc:oracle:thin:@//localhost:1521/FREEPDB1` |
+| 2 | `DB_USER` | DB 사용자 | `rulebook` |
+| 3 | `DB_PASSWORD` | DB 비밀번호 | `rulebook123` |
+| 4 | `RN_ENC_KEY` | 실명번호를 암호화하는 키(2편, 3편) | 없음 |
+| 5 | `RN_HASH_KEY` | 실명번호의 검색용 해시를 만드는 키(2편, 3편) | 없음 |
+
+`realName` 과 `cdd` 작업은 두 키가 있어야 실행됩니다. 실습용 키는 아래처럼 만들고, 같은 터미널에서 두 작업을 실행합니다.
+
+```bash
+export RN_ENC_KEY=$(openssl rand -base64 32)
+```
+
+```bash
+export RN_HASH_KEY=$(openssl rand -base64 32)
+```
+
+1521 포트를 다른 프로그램이 쓰고 있으면 `compose.yaml` 의 `"1521:1521"` 에서 앞의 숫자만 바꾸고, `DB_URL` 의 포트를 그 숫자로 맞춥니다.
+
+## 정리
+
+```bash
+docker compose down
+```
+
+데이터까지 지우려면 `-v` 를 붙입니다.
+
+```bash
+docker compose down -v
+```

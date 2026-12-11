@@ -1,0 +1,73 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+}
+
+application {
+    mainClass = 'com.example.rule.CtrThresholdCheck'
+}
+
+tasks.register('realName', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.RealNameDemo'
+}
+
+tasks.register('cdd', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.CddDemo'
+}
+
+tasks.register('ctr', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.CtrBatch'
+    args = project.findProperty('txDate') ? [project.findProperty('txDate')] : []
+}
+
+tasks.register('str', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.StrDemo'
+}
+
+tasks.register('restriction', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.RestrictionDemo'
+}
+
+tasks.register('inheritance', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.InheritanceDemo'
+}
+
+tasks.register('dormant', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.DormantDemo'
+}
+
+tasks.register('reserve', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.rule.ReserveDemo'
+}
