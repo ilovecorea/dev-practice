@@ -12,6 +12,7 @@
 | 4 | [`link/`](link/) | 코어뱅킹 대외 연계 실습 | JDK 25 |
 | 5 | [`rule/`](rule/) | 금융 업무 규정 실습 | JDK 25, Docker |
 | 6 | [`docker/`](docker/) | Docker 실습 | Docker, Docker Compose |
+| 7 | [`sec/`](sec/) | 금융 서비스 보안 실습 | JDK 25 |
 
 ## 사용 방법
 
