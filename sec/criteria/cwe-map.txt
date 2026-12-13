@@ -1,0 +1,21 @@
+# CWE|행정안전부 구현단계 보안약점(유형 번호. 항목)|OWASP Top 10:2025
+22|입력데이터 검증 및 표현 3. 경로 조작 및 자원 삽입|A01 Broken Access Control
+89|입력데이터 검증 및 표현 1. SQL 삽입|A05 Injection
+79|입력데이터 검증 및 표현 4. 크로스사이트 스크립트|A05 Injection
+285|보안기능 2. 부적절한 인가|A01 Broken Access Control
+312|보안기능 5. 암호화되지 않은 중요정보|A06 Insecure Design
+260|보안기능 6. 하드코드된 중요정보|A02 Security Misconfiguration
+307|보안기능 16. 반복된 인증시도 제한 기능 부재|A07 Authentication Failures
+209|에러처리 1. 오류 메시지 정보노출|A10 Mishandling of Exceptional Conditions
+117|해당 없음|A09 Security Logging & Alerting Failures
+532|해당 없음|A09 Security Logging & Alerting Failures
+374|해당 없음|해당 없음
+352|입력데이터 검증 및 표현 11. 크로스사이트 요청 위조|A01 Broken Access Control
+807|입력데이터 검증 및 표현 15. 보안기능 결정에 사용되는 부적절한 입력값|A06 Insecure Design
+384|해당 없음|A07 Authentication Failures
+327|보안기능 4. 취약한 암호화 알고리즘 사용|A04 Cryptographic Failures
+326|보안기능 7. 충분하지 않은 키 길이 사용|A04 Cryptographic Failures
+330|보안기능 8. 적절하지 않은 난수 값 사용|A04 Cryptographic Failures
+259|보안기능 6. 하드코드된 중요정보|A07 Authentication Failures
+321|보안기능 6. 하드코드된 중요정보|A04 Cryptographic Failures
+798|보안기능 6. 하드코드된 중요정보|A07 Authentication Failures

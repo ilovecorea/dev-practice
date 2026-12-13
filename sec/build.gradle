@@ -1,0 +1,104 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+    id 'com.github.spotbugs' version '6.5.15'
+    id 'org.owasp.dependencycheck' version '13.0.0'
+    id 'org.cyclonedx.bom' version '3.6.1'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    runtimeOnly 'com.h2database:h2'
+    // 5편: ARIA와 SEED를 제공하는 암호 라이브러리. JDK에는 두 알고리즘이 없다.
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
+    // 9편: 안내 문구의 변수를 채우는 라이브러리. 1.9의 알려진 취약점(CVE-2022-42889)을 고친 버전으로 올렸다.
+    implementation 'org.apache.commons:commons-text:1.15.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // 정적 분석: SpotBugs에 보안 규칙(FindSecBugs)을 더한다.
+    spotbugsPlugins 'com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0'
+}
+
+spotbugs {
+    toolVersion = '4.10.5'
+    // 8편: 소명한 항목은 제외 필터로 빼고, 남은 발견 항목이 하나라도 있으면 빌드를 멈춘다.
+    // -PfullReport 를 붙이면 필터 없이 전체 결과를 만들고, 빌드를 멈추지 않는다.
+    def fullReport = project.hasProperty('fullReport')
+    ignoreFailures = fullReport
+    if (!fullReport) {
+        excludeFilter = file('criteria/spotbugs-exclude.xml')
+    }
+    effort = com.github.spotbugs.snom.Effort.valueOf('MAX')         // 가장 깊게 분석한다.
+    reportLevel = com.github.spotbugs.snom.Confidence.valueOf('LOW')  // 신뢰도가 낮은 항목까지 보고한다.
+}
+
+tasks.named('spotbugsMain') {
+    reports {
+        html { required = true }
+        xml { required = true }
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed' } // 테스트 결과를 화면에 보여 준다.
+}
+
+tasks.named('spotbugsTest') {
+    enabled = false
+}
+
+// 9편: 라이브러리의 알려진 취약점(CVE)을 점검한다.
+dependencyCheck {
+    nvd {
+        // NVD API 키 없이, NVD가 공개하는 JSON 2.0 데이터 피드로 취약점 DB를 만든다.
+        datafeedUrl = 'https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz'
+    }
+    analyzers {
+        ossIndex { enabled = false } // Sonatype 계정이 필요한 분석기는 쓰지 않는다.
+    }
+    scanConfigurations = ['runtimeClasspath'] // 운영 jar에 들어가는 라이브러리만 점검한다.
+    // Spring Boot가 runtimeClasspath에 testAndDevelopmentOnly를 이어 붙이므로,
+    // 기본값(true)에서는 Dependency-Check가 runtimeClasspath를 테스트용으로 보고 건너뛴다.
+    skipTestGroups = false
+    formats = ['HTML', 'JSON']
+    failBuildOnCVSS = 7 // CVSS 7.0 이상(높음, 심각)인 취약점이 있으면 빌드를 멈춘다.
+    suppressionFile = 'criteria/dependency-suppression.xml' // 소명한 취약점만 뺀다.
+
+    // 폐쇄망: -PodcData=<반입한 DB 폴더> 를 붙이면 그 DB만 쓰고 인터넷에 접속하지 않는다.
+    if (project.hasProperty('odcData')) {
+        autoUpdate = false
+        hostedSuppressions { enabled = false }
+        analyzers {
+            retirejs { enabled = false }
+        }
+    }
+}
+
+// 9편 폐쇄망: dependencyCheck 블록의 data.directory는 13.0.0에서 점검 작업에 전달되지 않아, 작업에 직접 지정한다.
+if (project.hasProperty('odcData')) {
+    tasks.named('dependencyCheckAnalyze') {
+        data.directory = file(project.property('odcData')).absolutePath
+    }
+}
+
+// 9편: 운영 jar에 들어가는 라이브러리 목록(SBOM)을 CycloneDX 형식으로 만든다.
+tasks.named('cyclonedxDirectBom') {
+    includeConfigs = ['runtimeClasspath']
+}

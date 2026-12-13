@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 9편: Dependency-Check 결과 가운데 소명한 취약점만 뺀다. 항목마다 소명 번호, 근거, 만료일을 적는다.
+     라이브러리를 올려 취약점을 없앴으므로 2026-12-09 기준으로 뺄 항목이 없다. -->
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
+</suppressions>

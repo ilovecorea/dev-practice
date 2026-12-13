@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 8편: 소명서(criteria/justification.md)에서 오탐 또는 해당 없음으로 판정한 항목만 뺀다.
+     항목마다 조건(클래스, 메서드, 종류, 우선순위)을 되도록 좁게 적어, 조건이 다른 새 항목은 빼지 않는다. -->
+<FindBugsFilter>
+    <!-- 소명 1: ARIAWrap(RFC 3394)은 무결성 확인을 포함한다. -->
+    <Match>
+        <Class name="com.example.bank.AccountCrypto"/>
+        <Method name="unwrap"/>
+        <Bug pattern="CIPHER_INTEGRITY"/>
+        <Confidence value="1"/>
+    </Match>
+    <!-- 소명 2: CSRF 헤더 값은 세션에 저장한 토큰과 비교하는 데만 쓴다. -->
+    <Match>
+        <Class name="com.example.bank.CsrfInterceptor"/>
+        <Method name="preHandle"/>
+        <Bug pattern="SERVLET_HEADER"/>
+        <Confidence value="3"/>
+    </Match>
+    <!-- 소명 3~5: 로그에 남기는 값이 외부 입력이 아니다. -->
+    <Match>
+        <Or>
+            <And><Class name="com.example.bank.AccountController"/><Method name="accounts"/></And>
+            <And><Class name="com.example.bank.ErrorAdvice"/><Method name="handle"/></And>
+            <And><Class name="com.example.bank.KeyRotationRunner"/><Method name="run"/></And>
+        </Or>
+        <Bug pattern="CRLF_INJECTION_LOGS"/>
+        <Confidence value="3"/>
+    </Match>
+    <!-- 소명 6: Spring이 생성자로 주입하는 빈을 필드에 저장한다. -->
+    <Match>
+        <Package name="com.example.bank"/>
+        <Method name="&lt;init&gt;"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- 소명 7: 외부에서 호출할 수 있는 메서드를 알리는 항목이며, 요청 주소마다 3~7편에서 점검했다. -->
+    <Match>
+        <Bug pattern="SPRING_ENDPOINT"/>
+    </Match>
+</FindBugsFilter>

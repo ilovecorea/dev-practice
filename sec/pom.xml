@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- build.gradle 과 같은 구성을 Maven 으로 적은 파일이다. 두 도구 가운데 하나만 골라 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>sec-practice</artifactId>
+    <version>0.1.0</version>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spotbugs.exclude>criteria/spotbugs-exclude.xml</spotbugs.exclude>
+        <spotbugs.failOnError>true</spotbugs.failOnError>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!-- 5편: ARIA와 SEED를 제공하는 암호 라이브러리. JDK에는 두 알고리즘이 없다. -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.87</version>
+        </dependency>
+        <!-- 9편: 안내 문구의 변수를 채우는 라이브러리. 1.9의 알려진 취약점(CVE-2022-42889)을 고친 버전으로 올렸다. -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-text</artifactId>
+            <version>1.15.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 실행할 수 있는 jar(target/sec-practice-0.1.0.jar)를 만든다. -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- 정적 분석: SpotBugs에 보안 규칙(FindSecBugs)을 더하고, verify 단계에서 결과를 확인한다. -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>4.10.5.0</version>
+                <configuration>
+                    <effort>Max</effort>          <!-- 가장 깊게 분석한다. -->
+                    <threshold>Low</threshold>    <!-- 신뢰도가 낮은 항목까지 보고한다. -->
+                    <!-- 8편: 소명한 항목은 제외 필터로 빼고, 남은 발견 항목이 하나라도 있으면 빌드를 멈춘다. -->
+                    <excludeFilterFile>${spotbugs.exclude}</excludeFilterFile>
+                    <failOnError>${spotbugs.failOnError}</failOnError>
+                    <xmlOutput>true</xmlOutput>
+                    <htmlOutput>true</htmlOutput>
+                    <plugins>
+                        <plugin>
+                            <groupId>com.h3xstream.findsecbugs</groupId>
+                            <artifactId>findsecbugs-plugin</artifactId>
+                            <version>1.14.0</version>
+                        </plugin>
+                    </plugins>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 9편: 라이브러리의 알려진 취약점(CVE)을 점검한다. 빌드에 묶지 않고 ./mvnw dependency-check:check 로 따로 실행한다. -->
+            <plugin>
+                <groupId>org.owasp</groupId>
+                <artifactId>dependency-check-maven</artifactId>
+                <version>13.0.0</version>
+                <configuration>
+                    <!-- NVD API 키 없이, NVD가 공개하는 JSON 2.0 데이터 피드로 취약점 DB를 만든다. -->
+                    <nvdDatafeedUrl>https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz</nvdDatafeedUrl>
+                    <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled> <!-- Sonatype 계정이 필요한 분석기는 쓰지 않는다. -->
+                    <skipTestScope>true</skipTestScope>   <!-- 운영 jar에 들어가는 라이브러리만 점검한다. -->
+                    <formats>
+                        <format>HTML</format>
+                        <format>JSON</format>
+                    </formats>
+                    <failBuildOnCVSS>7</failBuildOnCVSS>  <!-- CVSS 7.0 이상(높음, 심각)인 취약점이 있으면 빌드를 멈춘다. -->
+                    <suppressionFile>criteria/dependency-suppression.xml</suppressionFile> <!-- 소명한 취약점만 뺀다. -->
+                </configuration>
+            </plugin>
+
+            <!-- 9편: 운영 jar에 들어가는 라이브러리 목록(SBOM)을 CycloneDX 형식으로 만든다. ./mvnw cyclonedx:makeBom -->
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <version>2.9.3</version>
+                <configuration>
+                    <includeTestScope>false</includeTestScope>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- -DfullReport 를 붙이면 필터 없이 전체 결과를 만들고, 빌드를 멈추지 않는다. -->
+        <profile>
+            <id>full-report</id>
+            <activation>
+                <property>
+                    <name>fullReport</name>
+                </property>
+            </activation>
+            <properties>
+                <spotbugs.exclude></spotbugs.exclude>
+                <spotbugs.failOnError>false</spotbugs.failOnError>
+            </properties>
+        </profile>
+        <!-- 폐쇄망: -DodcData=<반입한 DB 폴더> 를 붙이면 그 DB만 쓰고 인터넷에 접속하지 않는다. -->
+        <profile>
+            <id>offline-odc</id>
+            <activation>
+                <property>
+                    <name>odcData</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.owasp</groupId>
+                        <artifactId>dependency-check-maven</artifactId>
+                        <configuration>
+                            <dataDirectory>${odcData}</dataDirectory>
+                            <autoUpdate>false</autoUpdate>
+                            <hostedSuppressionsEnabled>false</hostedSuppressionsEnabled>
+                            <retireJsAnalyzerEnabled>false</retireJsAnalyzerEnabled>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
