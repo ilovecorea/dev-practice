@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      SPRING_HTTP_CLIENTS_CONNECT_TIMEOUT: 3s

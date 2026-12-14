@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      JDK_JAVA_OPTIONS: -Djdk.httpclient.keepalive.timeout=5

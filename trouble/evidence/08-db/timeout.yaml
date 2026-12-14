@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      SPRING_JDBC_TEMPLATE_QUERY_TIMEOUT: 3s

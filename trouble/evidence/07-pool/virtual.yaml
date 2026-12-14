@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      SPRING_THREADS_VIRTUAL_ENABLED: "true"

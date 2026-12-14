@@ -3,4 +3,10 @@ build/
 target/
 logs/
 dumps/
-evidence/
+gc-test/
+# evidence/ 에는 편마다 재현 스크립트와 실행 결과가 함께 있다. 스크립트와 설정만 저장소에 둔다.
+evidence/**
+!evidence/*/
+!evidence/*/*.sh
+!evidence/*/*.py
+!evidence/*/*.yaml
