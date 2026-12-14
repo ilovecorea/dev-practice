@@ -1,0 +1,31 @@
+# 중간 인증기관이 서버 인증서를 발급하고 폐기할 때 쓰는 openssl ca 설정입니다.
+# make-ca.sh 가 만든 inter 폴더 안에서 사용합니다.
+[ ca ]
+default_ca = lab_inter
+
+[ lab_inter ]
+dir              = .
+database         = $dir/index.txt     # 발급하고 폐기한 인증서 목록
+new_certs_dir    = $dir/newcerts      # 발급한 인증서 사본을 일련번호 이름으로 저장
+serial           = $dir/serial        # 다음 인증서 일련번호(16진수)
+crlnumber        = $dir/crlnumber     # 다음 폐기 목록 번호(16진수)
+certificate      = $dir/inter.pem
+private_key      = $dir/inter.key
+default_md       = sha256
+default_days     = 90
+default_crl_days = 7
+policy           = policy_any
+copy_extensions  = copy               # CSR의 SAN을 가져온다. 이미 정한 확장 필드는 덮어쓰지 않는다
+unique_subject   = no
+
+[ policy_any ]
+countryName      = optional
+organizationName = optional
+commonName       = supplied
+
+[ server_cert ]
+basicConstraints       = critical, CA:FALSE
+keyUsage               = critical, digitalSignature
+extendedKeyUsage       = serverAuth
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid
