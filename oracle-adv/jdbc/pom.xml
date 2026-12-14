@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example</groupId>
+  <artifactId>oracle-adv-jdbc</artifactId>
+  <version>0.1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- 실행할 클래스는 -Dmain=클래스이름 으로 고른다. 예: ./mvnw -q compile exec:java -Dmain=ConnectInfo -->
+    <main>ConnectInfo</main>
+  </properties>
+
+  <dependencies>
+    <!-- Java 17 이상용 Oracle JDBC 드라이버. 버전 번호는 데이터베이스 릴리스(23.26.4)와 맞춘다. -->
+    <dependency>
+      <groupId>com.oracle.database.jdbc</groupId>
+      <artifactId>ojdbc17</artifactId>
+      <version>23.26.4.0.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.8.0</version>
+        <configuration>
+          <mainClass>com.example.oracle.${main}</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

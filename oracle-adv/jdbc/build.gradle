@@ -1,0 +1,27 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Java 17 이상용 Oracle JDBC 드라이버. 버전 번호는 데이터베이스 릴리스(23.26.4)와 맞춘다.
+    implementation 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+}
+
+// 실행할 클래스는 -Pmain=클래스이름 으로 고른다. 예: ./gradlew run -Pmain=ConnectInfo
+application {
+    mainClass = 'com.example.oracle.' + (project.findProperty('main') ?: 'ConnectInfo')
+}

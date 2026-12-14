@@ -1,0 +1,18 @@
+services:
+  oracle-adv:
+    image: container-registry.oracle.com/database/free:23.26.4.0
+    container_name: oracle-adv
+    ports:
+      - "1523:1521"
+    secrets:
+      - oracle_pwd
+    volumes:
+      - oracle-adv-data:/opt/oracle/oradata
+
+secrets:
+  oracle_pwd:
+    file: ./oracle_pwd
+
+volumes:
+  oracle-adv-data:
+    name: oracle-adv-data
