@@ -16,6 +16,7 @@
 | 8 | [`trouble/`](trouble/) | Java 서비스 트러블슈팅 실습 | JDK 25, Docker |
 | 9 | [`crypto/`](crypto/) | 암호화와 인증서 실습 | OpenSSL 4.1 이상, JDK 25, Python 3 |
 | 10 | [`oracle/`](oracle/) | Oracle SQL 실습 | Docker, SQLcl |
+| 11 | [`oracle-adv/`](oracle-adv/) | Oracle 실습 심화 | Docker, JDK 25 |
 
 ## 사용 방법
 
