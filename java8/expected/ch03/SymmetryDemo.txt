@@ -1,0 +1,2 @@
+account.equals(vip): true
+vip.equals(account): false

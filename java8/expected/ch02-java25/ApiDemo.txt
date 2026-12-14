@@ -1,0 +1,7 @@
+[D, W, T] 입금
+isBlank = true
+repeat = ==========
+strip = [kim]
+isEmpty = true
+lengths = [1, 1, 1]
+readString = 16

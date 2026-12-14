@@ -1,0 +1,5 @@
+a.equals(b)     : true
+해시 코드 같음  : false
+list.contains(b): true
+set.contains(b) : false
+set.size()      : 2

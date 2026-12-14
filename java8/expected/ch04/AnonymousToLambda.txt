@@ -1,0 +1,4 @@
+익명 클래스 : [kim, lee, park, choi]
+람다        : [choi, kim, lee, park]
+줄인 람다   : [park, lee, kim, choi]
+메서드 참조 : [choi, kim, lee, park]

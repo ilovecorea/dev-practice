@@ -1,0 +1,5 @@
+java.version = 1.8.0_514
+업데이트 번호 = 514
+8u191 이상(컨테이너 메모리 인식) = true
+8u262 이상(JFR) = true
+8u372 이상(cgroup v2 인식) = true

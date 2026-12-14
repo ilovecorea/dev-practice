@@ -1,0 +1,4 @@
+Customer{name=kim, residentNo=900101********, phone=010********}
+문자열 연결: Customer{name=kim, residentNo=900101********, phone=010********}
+format: Customer{name=kim, residentNo=900101********, phone=010********}
+Customer{name=lee, residentNo=910202********, phone=null}

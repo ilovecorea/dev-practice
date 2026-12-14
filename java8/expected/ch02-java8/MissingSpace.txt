@@ -1,0 +1,1 @@
+SELECT account_no, balanceFROM accountWHERE owner = ?

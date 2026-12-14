@@ -1,0 +1,5 @@
+1. 재사용      : stream has already been operated upon or closed
+2. 키 중복     : Duplicate key 30000
+3. null 값     : NullPointerException
+4. 원본 변경   : ConcurrentModificationException
+5. toList 결과 : [D, W, X, T] ArrayList

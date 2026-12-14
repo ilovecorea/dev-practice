@@ -1,0 +1,6 @@
+a == b          : false
+a.equals(b)     : false
+list.contains(b): false
+set.size()      : 2
+balances.get(b) : null
+toString 형식   : MissingDemo$Account@<해시 코드 16진수>

@@ -1,0 +1,4 @@
+orTimeout          : TimeoutException
+completeOnTimeout  : -1
+failedFuture       : true
+get(300ms)         : TimeoutException

@@ -1,0 +1,5 @@
+SELECT account_no, balance
+  FROM account
+ WHERE owner = ?
+   AND status = 'OPEN'
+길이 = 82

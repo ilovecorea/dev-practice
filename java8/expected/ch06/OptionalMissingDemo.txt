@@ -1,0 +1,6 @@
+isEmpty          : true
+orElseThrow      : kim
+ifPresentOrElse  : 값 없음
+or               : 기본 예금주
+stream           : [kim, lee]
+Serializable     : false

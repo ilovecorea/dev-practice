@@ -1,0 +1,4 @@
+Account[no=110-001, owner=kim, balance=50000]
+a.equals(b) = true
+해시 같음 = true
+owner = kim

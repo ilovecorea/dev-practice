@@ -1,0 +1,12 @@
+Arrays.asList        : add 는 UnsupportedOperationException
+Arrays.asList.set    : [Z, W, T]
+unmodifiableList     : add 는 UnsupportedOperationException
+unmodifiableList.set : UnsupportedOperationException
+emptyList            : [] add 는 UnsupportedOperationException
+singletonList        : [D]
+unmodifiableSet      : true 2
+unmodifiableMap      : 입금
+unmodifiableMap.put  : UnsupportedOperationException
+원본 변경 뒤 뷰      : [D, W, T]
+원본 변경 뒤 복사본  : [D, W]
+asList(null 포함)    : [D, null]
