@@ -14,6 +14,7 @@
 | 6 | [`docker/`](docker/) | Docker 실습 | Docker, Docker Compose |
 | 7 | [`sec/`](sec/) | 금융 서비스 보안 실습 | JDK 25 |
 | 8 | [`trouble/`](trouble/) | Java 서비스 트러블슈팅 실습 | JDK 25, Docker |
+| 9 | [`crypto/`](crypto/) | 암호화와 인증서 실습 | OpenSSL 4.1 이상, JDK 25, Python 3 |
 
 ## 사용 방법
 
