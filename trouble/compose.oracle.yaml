@@ -1,0 +1,9 @@
+# 8편: 앱이 H2 대신 Oracle을 쓰게 한다.
+# docker compose -f compose.yaml -f compose.oracle.yaml --profile oracle up -d
+services:
+  app:
+    environment:
+      SPRING_PROFILES_ACTIVE: oracle
+    depends_on:
+      - price-server
+      - oracle

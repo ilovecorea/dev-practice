@@ -1,0 +1,6 @@
+build/
+.gradle/
+target/
+logs/
+dumps/
+evidence/

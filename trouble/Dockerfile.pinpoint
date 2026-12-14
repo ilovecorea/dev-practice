@@ -1,0 +1,8 @@
+# 트러블슈팅 10편: Pinpoint 에이전트를 붙일 때 쓰는 이미지.
+# 실행 가능한 jar를 그대로 실행하면 Spring Boot의 LaunchedClassLoader 때문에 Pinpoint의 Spring, HikariCP 계측이
+# 적용되지 않으므로(성능 5편에서 확인), jar를 풀어 일반 클래스패스로 실행한다.
+FROM eclipse-temurin:25-jdk
+WORKDIR /app
+COPY build/libs/trouble-practice-0.1.0.jar app.jar
+RUN java -Djarmode=tools -jar app.jar extract --destination extracted && rm app.jar
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar extracted/app.jar"]

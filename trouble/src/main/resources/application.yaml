@@ -1,0 +1,19 @@
+server:
+  tomcat:
+    mbeanregistry:
+      enabled: true
+    threads:
+      max: 20
+spring:
+  datasource:
+    url: jdbc:h2:mem:bank;DB_CLOSE_DELAY=-1
+    hikari:
+      maximum-pool-size: 5
+logging:
+  file:
+    name: /app/logs/app.log
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

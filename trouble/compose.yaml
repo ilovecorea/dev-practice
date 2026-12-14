@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: trouble-app
+    ports:
+      - "8090:8080"
+    environment:
+      TZ: Asia/Seoul
+      JAVA_OPTS: >-
+        -Xms256m -Xmx256m -XX:+UseG1GC
+        -Xlog:gc*:file=/app/logs/gc.log:time,uptime,level,tags:filecount=5,filesize=10m
+        -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/app/dumps
+        -XX:ErrorFile=/app/logs/hs_err_pid%p.log
+    volumes:
+      - ./logs:/app/logs
+      - ./dumps:/app/dumps
+    mem_limit: 1g
+    cpus: 2
+    depends_on:
+      - price-server
+  price-server:
+    image: eclipse-temurin:25-jdk
+    container_name: trouble-price
+    working_dir: /src
+    command: ["java", "PriceServer.java"]
+    environment:
+      TZ: Asia/Seoul
+    volumes:
+      - ./price-server:/src
+    ports:
+      - "9090:9090"
+  oracle:
+    image: gvenzl/oracle-free:23.26.4-slim-faststart
+    container_name: trouble-oracle
+    profiles: ["oracle"]
+    environment:
+      TZ: Asia/Seoul
+      ORACLE_PASSWORD: oracle
+      APP_USER: bank
+      APP_USER_PASSWORD: bank
+    ports:
+      - "1531:1521"
+    volumes:
+      - ./db:/db
+    mem_limit: 2g

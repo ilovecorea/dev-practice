@@ -1,0 +1,32 @@
+# 트러블슈팅 10편: 실습 앱에 Pinpoint 에이전트를 붙이는 설정.
+# 먼저 pinpoint/compose.yaml로 Pinpoint를 띄운 뒤, 이 파일을 겹쳐서 앱을 다시 만든다.
+#   docker compose -f compose.yaml -f compose.pinpoint.yaml up -d --build app
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.pinpoint
+    image: trouble-practice-app-pinpoint
+    environment:
+      # compose.yaml의 JAVA_OPTS는 그대로 두고, 에이전트 옵션만 java 명령이 읽는 JDK_JAVA_OPTIONS로 더한다
+      JDK_JAVA_OPTIONS: >-
+        -javaagent:/pinpoint-agent/pinpoint-bootstrap.jar
+        -Dpinpoint.serviceName=trouble-practice
+        -Dpinpoint.applicationName=trouble-app
+        -Dpinpoint.agentName=trouble-app-1
+        -Dpinpoint.profiler.profiles.active=release
+    volumes:
+      - pinpoint-agent:/pinpoint-agent:ro
+    networks:
+      - default
+      - pinpoint
+
+volumes:
+  pinpoint-agent:
+    external: true
+    name: trouble-pinpoint-agent
+
+networks:
+  pinpoint:
+    external: true
+    name: trouble-pinpoint
