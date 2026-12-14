@@ -1,0 +1,5 @@
+   LV GROUP_CODE    GROUP_NAME
+_____ _____________ _____________
+    1 TERM          정기예금
+    2 FIXED         기간 예치
+    3 DEP           수신 상품

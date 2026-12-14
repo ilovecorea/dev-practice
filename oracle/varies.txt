@@ -1,0 +1,9 @@
+# 실행할 때마다 값이 바뀌어 글의 출력과 같을 수 없는 단계. verify.sh는 이 단계를 비교하지 않는다.
+ch03 01-create_bank 비밀번호 만료일(실행일 기준)
+ch03 20-create_profile 비밀번호 만료일(실행일 기준)
+ch04 06-date SYSDATE, SYSTIMESTAMP
+ch04 08-tz 셸 date 명령과 SYSTIMESTAMP
+ch04 13-identity ID 열 시퀀스 이름(ISEQ$$_ 번호)
+ch04 14-data 기본값 SYSDATE로 들어간 개설일
+ch05 14-nofrom SYSDATE
+ch10 19-merge_dup 오류 메시지의 rowid

@@ -1,0 +1,9 @@
+명령 -
+SELECT * FROM account
+오류 보고 -
+SQL 오류: ORA-00942: 테이블 또는 뷰  "BANK_APP"."ACCOUNT"이(가) 존재하지 않습니다.
+
+명령 -
+SELECT * FROM bank.account
+오류 보고 -
+SQL 오류: ORA-00942: 테이블 또는 뷰  "BANK"."ACCOUNT"이(가) 존재하지 않습니다.

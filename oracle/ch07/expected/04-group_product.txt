@@ -1,0 +1,8 @@
+PRODUCT_CODE       CNT    TOTAL_BALANCE
+_______________ ______ ________________
+CHECKING             1           550010
+SAVING               4          5120000
+TERM                 2          5000000
+
+...
+SQL 오류: ORA-00979: "STATUS"은(는) GROUP BY 절에 나타나거나 집계 함수에서 사용되어야 합니다.

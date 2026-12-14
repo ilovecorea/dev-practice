@@ -1,0 +1,13 @@
+PRODUCT_CODE    STATUS        CNT    TOTAL_BALANCE
+_______________ __________ ______ ________________
+CHECKING        ACTIVE          1           550010
+CHECKING                        1           550010
+SAVING          ACTIVE          3          5090000
+SAVING          DORMANT         1            30000
+SAVING                          4          5120000
+TERM            ACTIVE          1          5000000
+TERM            CLOSED          1                0
+TERM                            2          5000000
+                                7         10670010
+
+9개 행이 선택되었습니다.

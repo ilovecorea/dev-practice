@@ -1,0 +1,12 @@
+   TXN_ID CUSTOMER_NAME    ACCOUNT_NO           AMOUNT 
+_________ ________________ ________________ __________ 
+       18 김하나              110-01-000001       2500000 
+       19 이두리              110-01-000002         75000 
+       20 최다온              110-01-000006       1200000 
+
+
+SQL 오류: ORA-18640: JOIN TO ONE이 "T"에 조인하는 여러 행에 접근해서 비고유 조인이 발생합니다.
+Help: https://docs.oracle.com/error-help/db/ora-18640/
+
+SQL 오류: ORA-18640: JOIN TO ONE이 "A"에 조인하는 여러 행에 접근해서 비고유 조인이 발생합니다.
+Help: https://docs.oracle.com/error-help/db/ora-18640/

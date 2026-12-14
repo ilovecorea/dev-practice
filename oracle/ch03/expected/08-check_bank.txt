@@ -1,0 +1,12 @@
+1 행 이(가) 삽입되었습니다.
+
+커밋 완료.
+
+TABLESPACE_NAME       BYTES    MAX_BYTES
+__________________ ________ ____________
+USERS                 65536    524288000
+
+PRIVILEGE
+_________________
+CREATE SESSION
+CREATE TABLE

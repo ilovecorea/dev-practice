@@ -1,0 +1,35 @@
+step system/Oracle_123 create_bank.sql 01-create_bank
+echo "show user" > show_user.sql
+step bank/Bank_123 show_user.sql 02-show_user
+echo "GRANT CREATE SESSION TO bank;" > grant_session.sql
+step system/Oracle_123 grant_session.sql 03-grant_session
+step bank/Bank_123 create_account.sql 04-create_account
+echo "GRANT CREATE TABLE TO bank;" > grant_table.sql
+step system/Oracle_123 grant_table.sql -
+step bank/Bank_123 insert_account.sql 06-insert_account
+echo "ALTER USER bank QUOTA 500M ON users;" > grant_quota.sql
+step system/Oracle_123 grant_quota.sql -
+step bank/Bank_123 check_bank.sql 08-check_bank
+step system/Oracle_123 create_app.sql -
+step bank_app/App_123 app_select.sql 10-app_select
+echo "GRANT SELECT, UPDATE ON account TO bank_app;" > grant_obj.sql
+step bank/Bank_123 grant_obj.sql -
+step bank_app/App_123 app_dml.sql 12-app_dml
+step system/Oracle_123 create_role.sql -
+step bank_app/App_123 app_role.sql 14-app_role
+step system/Oracle_123 create_read.sql -
+step bank/Bank_123 create_txn.sql -
+step bank_read/Read_123 read_txn.sql 17-read_txn
+echo "SELECT * FROM bank.txn;" > app_txn.sql
+step bank_app/App_123 app_txn.sql 18-app_txn
+step system/Oracle_123 q01.sql 19-q01
+step system/Oracle_123 create_profile.sql 20-create_profile
+echo "ALTER USER bank ACCOUNT LOCK;" > lock_bank.sql
+step+ system/Oracle_123 lock_bank.sql -
+step+ bank/Bank_123 show_user.sql -
+echo "SELECT COUNT(*) FROM bank.account;" > app_count.sql
+step bank_app/App_123 app_count.sql 23-app_count
+echo "ALTER USER bank ACCOUNT UNLOCK;" > unlock_bank.sql
+step system/Oracle_123 unlock_bank.sql -
+printf 'DROP TABLE txn PURGE;\nDROP TABLE account PURGE;\n' > drop_test.sql
+step bank/Bank_123 drop_test.sql 25-drop_test

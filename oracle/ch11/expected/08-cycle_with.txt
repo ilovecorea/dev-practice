@@ -1,0 +1,16 @@
+1 행 이(가) 업데이트되었습니다.
+
+   LV GROUP_CODE    IS_CYCLE
+_____ _____________ ___________
+    1 DEP           N
+    2 FREE          N
+    2 FIXED         N
+    3 SAVING        N
+    3 CHECKING      N
+    3 TERM          N
+    3 INSTALL       N
+    4 DEP           Y
+
+8개 행이 선택되었습니다.
+
+롤백 완료.

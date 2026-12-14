@@ -1,0 +1,15 @@
+ACCOUNT_NO       PRODUCT_CODE    STATUS     
+________________ _______________ __________ 
+110-01-000001    SAVING          ACTIVE     
+110-01-000002    SAVING          ACTIVE     
+110-01-000003    TERM            ACTIVE     
+110-01-000004    SAVING          DORMANT    
+110-01-000007    SAVING          ACTIVE     
+
+
+ACCOUNT_NO       PRODUCT_CODE    STATUS    
+________________ _______________ _________ 
+110-01-000001    SAVING          ACTIVE    
+110-01-000002    SAVING          ACTIVE    
+110-01-000003    TERM            ACTIVE    
+110-01-000007    SAVING          ACTIVE    

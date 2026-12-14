@@ -1,0 +1,12 @@
+명령 -
+MERGE INTO daily_balance d
+USING (SELECT DATE '2026-12-10' AS base_date, account_no, balance_after AS balance
+         FROM txn
+        WHERE txn_at < DATE '2026-12-11') s
+   ON (d.base_date = s.base_date AND d.account_no = s.account_no)
+ WHEN MATCHED THEN
+   UPDATE SET d.balance = s.balance
+오류 보고 -
+SQL 오류: ORA-30926: 작업에서 동일한 행(rowid: 'AAAR8/AAAAAAAM+AAB')을 두 번 업데이트하려고 시도했습니다.
+
+롤백 완료.

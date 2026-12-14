@@ -1,0 +1,8 @@
+명령 -
+UPDATE account
+   SET interest_rate = CASE product_code WHEN 'SAVING' THEN 2.3 WHEN 'TERM' THEN 3.3 END
+ WHERE status = 'ACTIVE'
+오류 보고 -
+SQL 오류: ORA-01407: NULL로 ("BANK"."ACCOUNT"."INTEREST_RATE")을 업데이트할 수 없습니다
+
+롤백 완료.

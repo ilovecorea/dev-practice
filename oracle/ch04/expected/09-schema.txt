@@ -1,0 +1,11 @@
+명령 -
+CREATE TABLE IF NOT EXISTS customer (
+…
+오류 보고 -
+ORA-01031: 권한이 불충분합니다
+
+명령 -
+CREATE TABLE IF NOT EXISTS account (
+…
+오류 보고 -
+ORA-00942: 테이블 또는 뷰  "PUBLIC"."CUSTOMER"이(가) 존재하지 않습니다.

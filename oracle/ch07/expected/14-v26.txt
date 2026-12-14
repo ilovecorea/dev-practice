@@ -1,0 +1,30 @@
+TXN_DAY        CNT
+___________ ______
+26/12/01         2
+26/12/09         2
+
+...
+SQL 오류: ORA-03162: 'group_by_position_enabled'가 FALSE이므로 "PRODUCT_CODE"은(는) GROUP BY 절에
+나타나거나 집계 함수에서 사용되어야 합니다.
+
+Session이(가) 변경되었습니다.
+
+
+PRODUCT_CODE       CNT
+_______________ ______
+CHECKING             1
+SAVING               4
+TERM                 2
+
+
+PRODUCT_CODE    STATUS        CNT
+_______________ __________ ______
+CHECKING        ACTIVE          1
+SAVING          ACTIVE          3
+SAVING          DORMANT         1
+TERM            ACTIVE          1
+TERM            CLOSED          1
+
+...
+SQL 오류: ORA-03048: SQL 예약어 ','은(는) '...(*) FROM account GROUP BY ALL' 다음에 구문적으로 유효하지
+않습니다.

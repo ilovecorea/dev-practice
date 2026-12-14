@@ -1,0 +1,6 @@
+USER이(가) "BANK"입니다.
+
+명령 -
+CREATE TABLE account (account_no VARCHAR2(20), balance NUMBER(15))
+오류 보고 -
+ORA-01031: 권한이 불충분합니다

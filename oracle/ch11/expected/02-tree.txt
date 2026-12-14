@@ -1,0 +1,7 @@
+Table PRODUCT_GROUP이(가) 삭제되었습니다.
+
+Table PRODUCT_GROUP이(가) 생성되었습니다.
+
+7개 행 이(가) 삽입되었습니다.
+
+커밋 완료.

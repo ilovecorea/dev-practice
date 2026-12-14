@@ -1,0 +1,15 @@
+ROLE
+________________
+BANK_APP_ROLE
+
+ROLE             OWNER    TABLE_NAME    PRIVILEGE
+________________ ________ _____________ ____________
+BANK_APP_ROLE    BANK     ACCOUNT       INSERT
+BANK_APP_ROLE    BANK     ACCOUNT       SELECT
+BANK_APP_ROLE    BANK     ACCOUNT       UPDATE
+
+Session이(가) 변경되었습니다.
+
+ACCOUNT_NO          BALANCE
+________________ __________
+110-01-000001        100000

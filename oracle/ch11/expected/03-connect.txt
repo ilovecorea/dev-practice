@@ -1,0 +1,11 @@
+   LV TREE          GROUP_CODE       IS_LEAF PATH
+_____ _____________ _____________ __________ _____________________
+    1 수신 상품         DEP                    0 /DEP
+    2   자유 입출금      FREE                   0 /DEP/FREE
+    3     저축예금      SAVING                 1 /DEP/FREE/SAVING
+    3     입출금 계좌    CHECKING               1 /DEP/FREE/CHECKING
+    2   기간 예치       FIXED                  0 /DEP/FIXED
+    3     정기예금      TERM                   1 /DEP/FIXED/TERM
+    3     정기적금      INSTALL                1 /DEP/FIXED/INSTALL
+
+7개 행이 선택되었습니다.

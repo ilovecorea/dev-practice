@@ -1,0 +1,11 @@
+   LV TREE          PATH
+_____ _____________ ____________________
+    1 수신 상품         DEP
+    2   자유 입출금      DEP/FREE
+    3     저축예금      DEP/FREE/SAVING
+    3     입출금 계좌    DEP/FREE/CHECKING
+    2   기간 예치       DEP/FIXED
+    3     정기예금      DEP/FIXED/TERM
+    3     정기적금      DEP/FIXED/INSTALL
+
+7개 행이 선택되었습니다.

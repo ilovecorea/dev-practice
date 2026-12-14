@@ -1,0 +1,2 @@
+CREATE TABLE account (account_no VARCHAR2(20), balance NUMBER(15));
+INSERT INTO account VALUES ('110-01-000001', 100000);

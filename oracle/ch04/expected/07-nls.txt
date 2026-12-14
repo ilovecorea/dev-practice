@@ -1,0 +1,14 @@
+PARAMETER          VALUE
+__________________ ___________
+NLS_LANGUAGE       KOREAN
+NLS_TERRITORY      KOREA
+NLS_DATE_FORMAT    RR/MM/DD
+
+OK
+___________
+26/12/09
+
+명령 -
+SELECT TO_DATE('09-DEC-26') AS ng FROM dual
+오류 보고 -
+SQL 오류: ORA-01858: 숫자 문자 대신 숫자가 아닌 문자가 발견되었습니다.

@@ -1,0 +1,29 @@
+PRODUCT_CODE    STATUS        CNT    GID
+_______________ __________ ______ ______
+CHECKING        ACTIVE          1      0
+SAVING          ACTIVE          3      0
+SAVING          DORMANT         1      0
+TERM            ACTIVE          1      0
+TERM            CLOSED          1      0
+CHECKING                        1      1
+SAVING                          4      1
+TERM                            2      1
+                ACTIVE          5      2
+                CLOSED          1      2
+                DORMANT         1      2
+                                7      3
+
+12개 행이 선택되었습니다.
+
+
+PRODUCT_CODE    STATUS        CNT
+_______________ __________ ______
+CHECKING                        1
+SAVING                          4
+TERM                            2
+                ACTIVE          5
+                CLOSED          1
+                DORMANT         1
+                                7
+
+7개 행이 선택되었습니다.

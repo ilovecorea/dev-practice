@@ -1,0 +1,16 @@
+5개 행 이(가) 업데이트되었습니다.
+
+ACCOUNT_NO       PRODUCT_CODE    STATUS        INTEREST_RATE
+________________ _______________ __________ ________________
+110-01-000001    SAVING          ACTIVE                  2.3
+110-01-000002    SAVING          ACTIVE                  2.3
+110-01-000003    TERM            ACTIVE                  3.3
+110-01-000004    SAVING          DORMANT                 2.5
+110-01-000005    TERM            CLOSED                  3.2
+110-01-000006    CHECKING        ACTIVE                  0.1
+110-01-000007    SAVING          ACTIVE                  2.3
+110-01-000010    SAVING          ACTIVE                  2.3
+
+8개 행이 선택되었습니다.
+
+롤백 완료.

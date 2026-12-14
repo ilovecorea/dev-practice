@@ -1,0 +1,5 @@
+USERNAME     PROFILE        ACCOUNT_STATUS    EXPIRY_DATE
+____________ ______________ _________________ ______________
+BANK         DEFAULT        OPEN              27/06/07
+BANK_APP     APP_PROFILE    OPEN
+BANK_READ    DEFAULT        OPEN              27/06/07

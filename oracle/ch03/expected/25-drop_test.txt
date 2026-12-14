@@ -1,0 +1,3 @@
+Table TXN이(가) 삭제되었습니다.
+
+Table ACCOUNT이(가) 삭제되었습니다.

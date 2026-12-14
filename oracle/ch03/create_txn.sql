@@ -1,0 +1,3 @@
+CREATE TABLE txn (txn_id NUMBER, account_no VARCHAR2(20), amount NUMBER(15));
+INSERT INTO txn VALUES (1, '110-01-000001', 100000);
+COMMIT;

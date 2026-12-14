@@ -1,0 +1,11 @@
+CODE        NAME_KO       CNT
+___________ __________ ______
+CHECKING    입출금             1
+INSTALL     적금              0
+SAVING      저축예금            4
+TERM        정기예금            2
+
+
+CUSTOMER_NAME       TOTAL_BALANCE
+________________ ________________
+김하나                       9580000

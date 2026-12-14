@@ -1,0 +1,22 @@
+Sequence ACCOUNT_NO_SEQ이(가) 삭제되었습니다.
+
+Sequence ACCOUNT_NO_SEQ이(가) 생성되었습니다.
+
+명령 -
+SELECT account_no_seq.CURRVAL FROM dual
+오류 보고 -
+SQL 오류: ORA-08002: 시퀀스 ACCOUNT_NO_SEQ.CURRVAL은 아직 이 세션에서 정의되어 있지 않습니다.
+
+NEW_ACCOUNT_NO
+_________________
+110-01-000008
+
+   CURRVAL
+__________
+         8
+
+롤백 완료.
+
+NEW_ACCOUNT_NO
+_________________
+110-01-000009

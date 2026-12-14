@@ -1,0 +1,2 @@
+SQL 오류: ORA-02000: 누락된 ON or USING 키워드
+Help: https://docs.oracle.com/error-help/db/ora-02000/

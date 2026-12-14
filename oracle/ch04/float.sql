@@ -1,0 +1,7 @@
+SELECT 0.1 + 0.2 AS num_sum,
+       CAST(0.1 AS BINARY_DOUBLE) + CAST(0.2 AS BINARY_DOUBLE) AS dbl_sum
+  FROM dual;
+SELECT CASE WHEN 0.1 + 0.2 = 0.3 THEN 'Y' ELSE 'N' END AS num_eq,
+       CASE WHEN CAST(0.1 AS BINARY_DOUBLE) + CAST(0.2 AS BINARY_DOUBLE)
+                 = CAST(0.3 AS BINARY_DOUBLE) THEN 'Y' ELSE 'N' END AS dbl_eq
+  FROM dual;

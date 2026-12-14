@@ -1,0 +1,23 @@
+1 행 이(가) 업데이트되었습니다.
+
+명령 -
+SELECT LEVEL AS lv, group_code
+  FROM product_group
+ START WITH group_code = 'DEP'
+CONNECT BY PRIOR group_code = parent_code
+오류 보고 -
+SQL 오류: ORA-01436: CONNECT BY의 루프가 발생되었습니다
+
+   LV GROUP_CODE       IS_CYCLE
+_____ _____________ ___________
+    1 DEP                     0
+    2 FIXED                   0
+    3 INSTALL                 0
+    3 TERM                    0
+    2 FREE                    0
+    3 CHECKING                0
+    3 SAVING                  1
+
+7개 행이 선택되었습니다.
+
+롤백 완료.

@@ -1,0 +1,8 @@
+   TXN_ID ACCOUNT_NO       TXN_TYPE       AMOUNT    BALANCE_AFTER MEMO
+_________ ________________ ___________ _________ ________________ ________
+        2 110-01-000001    DEPOSIT        100000           600000 급여 입금
+
+명령 -
+DELETE FROM account WHERE account_no = '110-01-000001'
+오류 보고 -
+ORA-02292: 무결성 제약조건(BANK.TXN_ACCOUNT_FK)이 위배되었습니다- 자식 레코드가 발견되었습니다

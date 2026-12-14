@@ -1,0 +1,6 @@
+Table ACCOUNT이(가) 생성되었습니다.
+
+명령 -
+INSERT INTO account VALUES ('110-01-000001', 100000)
+오류 보고 -
+SQL 오류: ORA-01950: 사용자 BANK에게는 USERS 테이블스페이스에 대한 할당량이 부족합니다.

@@ -1,0 +1,15 @@
+명령 -
+INSERT INTO flag_test (id, sms_19c) VALUES (4, 'y')
+오류 보고 -
+ORA-02290: 체크 제약조건(BANK.FLAG_SMS_CK)이 위배되었습니다
+
+   ID SMS_YN    SMS_19C
+_____ _________ __________
+    1 true      Y
+    2 true      N
+    3 false     N
+
+   ID
+_____
+    1
+    2

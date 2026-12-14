@@ -1,0 +1,14 @@
+명령 -
+INSERT INTO str_test (b) VALUES ('가나다라')
+오류 보고 -
+SQL 오류: ORA-12899: "BANK"."STR_TEST"."B" 열에 대한 값이 너무 큼(실제: 12, 최대값: 10)
+
+B         LENGTH(B)    LENGTHB(B) C                LENGTH(C)    LENGTHB(C)
+______ ____________ _____________ _____________ ____________ _____________
+가나다               3             9
+                                  가나다라마바사아자차              10            30
+
+명령 -
+CREATE TABLE big_test (v VARCHAR2(4001))
+오류 보고 -
+ORA-00910: 데이터형에 지정된 길이가 너무 깁니다

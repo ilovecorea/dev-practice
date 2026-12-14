@@ -1,0 +1,8 @@
+Table FLAG_TEST이(가) 삭제되었습니다.
+
+Table FLAG_TEST이(가) 삭제되었습니다.
+
+명령 -
+DROP TABLE flag_test PURGE
+오류 보고 -
+ORA-00942: 테이블 또는 뷰  "BANK"."FLAG_TEST"이(가) 존재하지 않습니다.

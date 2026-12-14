@@ -1,0 +1,10 @@
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
+
+명령 -
+CREATE TABLE flag_test (id NUMBER)
+오류 보고 -
+ORA-00955: 기존의 객체가 이름을 사용하고 있습니다.
+
+Table FLAG_TEST이(가) 삭제되었습니다.

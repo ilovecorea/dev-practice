@@ -1,0 +1,10 @@
+SELECT DATE '2026-12-01' + LEVEL - 1 AS cal_date,
+       TO_CHAR(DATE '2026-12-01' + LEVEL - 1, 'DY') AS dy,
+       TO_CHAR(DATE '2026-12-01' + LEVEL - 1, 'D') AS d,
+       DATE '2026-12-01' + LEVEL - 1 - TRUNC(DATE '2026-12-01' + LEVEL - 1, 'IW') AS iw_no
+  FROM dual
+CONNECT BY LEVEL <= 7;
+ALTER SESSION SET NLS_TERRITORY = GERMANY;
+SELECT TO_CHAR(DATE '2026-12-06', 'D') AS sunday_d,
+       DATE '2026-12-06' - TRUNC(DATE '2026-12-06', 'IW') AS sunday_iw_no
+  FROM dual;
