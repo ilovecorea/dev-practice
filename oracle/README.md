@@ -22,7 +22,7 @@ until docker logs oracle-free 2>&1 | grep -q 'DATABASE IS READY TO USE!'; do sle
 
 ## 실습 파일
 
-`chNN/` 폴더가 편 번호이고, 폴더 안의 `steps.txt` 가 실행 순서입니다. `step 계정 파일 기대출력` 줄은 그 계정으로 SQL 파일을 실행하는 단계이고, `echo … > 파일` 줄은 SQL 파일을 만드는 명령입니다. `expected/` 에는 글에 실린 출력이 있습니다. 5편 이후 편은 5편의 `seed.sql` 로 데이터를 처음 상태로 되돌린 뒤 시작합니다.
+`chNN/` 폴더가 편 번호이고, 폴더 안의 `steps.txt` 가 실행 순서입니다. `step 계정 파일 기대출력` 줄은 그 계정으로 SQL 파일을 실행하는 단계이고, `echo … > 파일` 줄은 SQL 파일을 만드는 명령입니다. `expected/` 에는 글에 실린 출력이 있습니다. 5편 이후 편은 데이터를 처음 상태로 되돌리는 `seed.sql` 로 시작하고, 이 파일은 그 편 폴더에 함께 있습니다.
 
 SQL 파일 하나를 직접 실행하려면 셸 함수 `run` 을 만들어 씁니다.
 
