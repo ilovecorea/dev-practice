@@ -1,0 +1,7 @@
+#!/bin/sh
+# 컨테이너의 cgroup이 N초(기본 10초) 동안 쓴 CPU 시간을 CPU 개수로 출력한다
+s=${1:-10}
+a=$(awk '/^usage_usec/{print $2}' /sys/fs/cgroup/cpu.stat)
+sleep "$s"
+b=$(awk '/^usage_usec/{print $2}' /sys/fs/cgroup/cpu.stat)
+awk -v a="$a" -v b="$b" -v s="$s" -v h="$(hostname)" 'BEGIN{printf "%s %.2f\n", h, (b-a)/1e6/s}'
