@@ -30,6 +30,7 @@
 | 22 | [`aa/`](aa/) | AA 산출물 실습 | JDK 25. 9편의 동기 복제 검증은 Docker가 필요하다 |
 | 23 | [`infra/`](infra/) | 금융 시스템 인프라 실습 | Docker, Docker Compose. Java 코드도 컨테이너 안에서 실행한다. 3편 RAID 실습은 Lima 가상 머신이 필요하다 |
 | 24 | [`legacy/`](legacy/) | 레거시 소스 전환 실습 | JDK 8, JDK 25, Docker. Maven으로 만든 레거시 프로젝트를 옮기는 실습이라 Maven 설정만 둔다 |
+| 25 | [`deposit/`](deposit/) | 코어뱅킹 수신 업무 실습 | JDK 25, Docker(Oracle Database Free) |
 
 ## 사용 방법
 
