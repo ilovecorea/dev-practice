@@ -1,0 +1,4 @@
+target/
+*.pw
+settings-nexus.xml
+settings-offline.xml

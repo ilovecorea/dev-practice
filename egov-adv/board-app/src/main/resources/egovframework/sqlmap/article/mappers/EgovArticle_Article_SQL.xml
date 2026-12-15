@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovframework.example.article.service.impl.ArticleMapper">
+
+	<resultMap id="article" type="egovframework.example.article.service.ArticleVO">
+		<result property="articleId" column="ARTICLE_ID"/>
+		<result property="boardId" column="BOARD_ID"/>
+		<result property="subject" column="SUBJECT"/>
+	</resultMap>
+
+	<insert id="insertArticle" parameterType="articleVO">
+			INSERT INTO ARTICLE
+				( ARTICLE_ID, BOARD_ID, SUBJECT )
+			VALUES ( #{articleId}, #{boardId}, #{subject} )
+	</insert>
+
+	<update id="updateArticle">
+			UPDATE ARTICLE
+			SET BOARD_ID=#{boardId}, SUBJECT=#{subject}
+			WHERE ARTICLE_ID=#{articleId}
+	</update>
+
+	<delete id="deleteArticle">
+			DELETE FROM ARTICLE
+			WHERE ARTICLE_ID=#{articleId}
+	</delete>
+
+	<select id="selectArticle" resultMap="article">
+			SELECT ARTICLE_ID, BOARD_ID, SUBJECT
+			FROM ARTICLE
+			WHERE ARTICLE_ID=#{articleId}
+	</select>
+
+	<select id="selectArticleList" parameterType="articleDefaultVO" resultType="egovMap">
+			SELECT t.ARTICLE_ID, t.BOARD_ID, t.SUBJECT
+				, (fk_boardId.title) AS board_id_display_name
+			FROM ARTICLE t
+			LEFT JOIN BOARD fk_boardId ON t.BOARD_ID = fk_boardId.board_id
+			WHERE 1=1
+			<!--
+				LIKE 검색 portability — CONCAT 3-arg 는 HSQL/MySQL/MariaDB/PostgreSQL/CUBRID/GOLDILOCKS 에서 동작.
+				Oracle/Tibero/Altibase 에서는 CONCAT 가 2-arg only 라 ORA-00909 발생.
+				해당 vendor 로 전환 시: CONCAT('%', #{searchKeyword}, '%')  →  '%' || #{searchKeyword} || '%'
+			-->
+			<if test="searchKeyword != null and searchKeyword != ''">
+		        <choose>
+		            <when test="searchCondition == 0">
+						AND	(fk_boardId.title) LIKE CONCAT('%', #{searchKeyword}, '%')
+					</when>
+		            <when test="searchCondition == 1">
+						AND	t.SUBJECT LIKE CONCAT('%', #{searchKeyword}, '%')
+					</when>
+				</choose>
+			</if>
+			ORDER BY t.ARTICLE_ID DESC
+			<!--
+				페이징 portability — 기본은 HSQL/MySQL/MariaDB/PostgreSQL/CUBRID/GOLDILOCKS 호환 LIMIT/OFFSET.
+				운영 DB 변경 시 아래 라인을 교체하세요.
+
+				Oracle 12c+ / Tibero 7+ / Altibase 7+:
+				    OFFSET #{firstIndex} ROWS FETCH NEXT #{recordCountPerPage} ROWS ONLY
+				Oracle 11g 이하:
+				    위 SELECT 를 ROWNUM 서브쿼리로 감싸야 함 — 가이드 참고
+			-->
+			LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
+	</select>
+
+	<!-- FK lookup combo list for Board — alias 는 FkComboVO 필드명에 맞춤 -->
+	<select id="selectBoardComboList" resultType="egovframework.example.cmm.vo.FkComboVO">
+			SELECT p.board_id AS value,
+				(p.title) AS label
+			FROM BOARD p
+			ORDER BY p.board_id
+	</select>
+
+	<select id="selectArticleListTotCnt" parameterType="articleDefaultVO" resultType="int">
+			SELECT COUNT(*) totcnt
+			FROM ARTICLE t
+			LEFT JOIN BOARD fk_boardId ON t.BOARD_ID = fk_boardId.board_id
+			WHERE 1=1
+			<if test="searchKeyword != null and searchKeyword != ''">
+		        <choose>
+		            <when test="searchCondition == 0">
+						AND (fk_boardId.title) LIKE CONCAT('%', #{searchKeyword}, '%')
+					</when>
+		            <when test="searchCondition == 1">
+						AND t.SUBJECT LIKE CONCAT('%', #{searchKeyword}, '%')
+					</when>
+				</choose>
+			</if>
+	</select>
+
+</mapper>
