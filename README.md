@@ -19,6 +19,7 @@
 | 11 | [`oracle-adv/`](oracle-adv/) | Oracle 실습 심화 | Docker, JDK 25 |
 | 12 | [`java8/`](java8/) | Java 8 실습 | JDK 8(비교 예제는 JDK 25도 사용). 빌드 도구 없이 `javac` 로 컴파일한다 |
 | 13 | [`perf/`](perf/) | 성능 테스트와 튜닝 실습 | JDK 25, Docker(메모리 6GB 이상) |
+| 14 | [`egov/`](egov/) | 전자정부 표준프레임워크 실습 | JDK 17 이상. 표준프레임워크 예제를 따라 Maven 설정만 둔다 |
 
 ## 사용 방법
 
