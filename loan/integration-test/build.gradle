@@ -1,0 +1,39 @@
+// 수신, 여신, 고객 원장 앱을 한 JVM에서 실행하고 연동 시나리오를 확인하는 통합 테스트.
+// Oracle은 Testcontainers로 띄우므로 Docker가 필요하다.
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.springframework.boot:spring-boot-dependencies:4.2.0')
+    testImplementation project(':deposit-app')
+    testImplementation project(':loan-app')
+    testImplementation project(':customer-app')
+    testImplementation rootProject
+    testImplementation 'org.springframework.boot:spring-boot'
+    testImplementation 'org.springframework:spring-jdbc'
+    testImplementation 'tools.jackson.core:jackson-databind'
+    testImplementation 'com.oracle.database.jdbc:ojdbc17'
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.assertj:assertj-core'
+    testImplementation 'org.testcontainers:testcontainers-oracle-free:2.0.5'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}

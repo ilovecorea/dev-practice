@@ -1,0 +1,19 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: loan-app
+  http:
+    clients:
+      connect-timeout: 2s
+      read-timeout: 5s
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1561/FREEPDB1}
+    username: ${DB_USER:loan}
+    password: ${DB_PASSWORD:loan123}
+deposit:
+  base-url: ${DEPOSIT_URL:http://localhost:8081}
+customer:
+  base-url: ${CUSTOMER_URL:http://localhost:8083}
+closing:
+  check-predecessors: true

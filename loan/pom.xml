@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- settings.gradle, build.gradle 과 같은 구성을 Maven 으로 적은 파일이다. 두 도구 가운데 하나만 골라 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>loan-practice</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+
+    <!-- Gradle 의 루트 프로젝트(src/)는 Maven 에서 loan-jdbc 모듈이 빌드한다. 묶음 프로젝트(packaging pom)에는 소스를 둘 수 없기 때문이다. -->
+    <modules>
+        <module>loan-jdbc</module>
+        <module>deposit-app</module>
+        <module>loan-app</module>
+        <module>customer-app</module>
+        <module>integration-test</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <ojdbc.version>23.26.4.0.0</ojdbc.version>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.16.0</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.6.1</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-failsafe-plugin</artifactId>
+                    <version>3.6.1</version>
+                </plugin>
+                <!-- 실행용 jar 는 -exec 이름으로 따로 만든다. 기본 jar 를 그대로 두어야 integration-test 모듈이 앱의 클래스를 쓸 수 있다. -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <classifier>exec</classifier>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

@@ -1,0 +1,3 @@
+rootProject.name = 'loan-practice'
+
+include 'deposit-app', 'loan-app', 'customer-app', 'integration-test'

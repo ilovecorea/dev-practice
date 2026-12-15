@@ -1,0 +1,36 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+}
+
+application {
+    mainClass = 'com.example.loan.ScheduleDemo'
+}
+
+tasks.register('openLoans', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.loan.LoanOpenDemo'
+}
+
+tasks.register('openClosingLoans', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.loan.ClosingLoanDemo'
+}
