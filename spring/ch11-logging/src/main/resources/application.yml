@@ -1,0 +1,9 @@
+# 11편: 로그의 [order] 칸은 애플리케이션 이름이다.
+spring:
+  application:
+    name: order
+
+# "MDC로 요청 ID 기록": 로그 수준 뒤에 MDC 의 requestId 를 출력한다.
+logging:
+  pattern:
+    level: "%5p [%X{requestId}]"

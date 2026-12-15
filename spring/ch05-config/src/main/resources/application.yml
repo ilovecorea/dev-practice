@@ -1,0 +1,30 @@
+# 5편 "프로필별 설정": --- 로 나눈 두 번째 문서는 prod 프로필이 활성화되었을 때만 적용된다.
+app:
+  greeting: 기본 인사말
+notice:
+  sender: ops@example.com
+  receivers:
+    - a@example.com
+    - b@example.com
+legacy:
+  name: 생성자 바인딩
+spring:
+  application:
+    name: demo
+  # "프로필 그룹": prod 를 활성화하면 proddb, prodmail 도 함께 활성화된다.
+  profiles:
+    group:
+      prod: proddb,prodmail
+  # "운영 환경 설정 분리": 실행 폴더의 secret.properties 를 가져오고, 없으면 건너뛴다.
+  config:
+    import: optional:file:./secret.properties
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+app:
+  greeting: 운영 인사말
+notice:
+  receivers:
+    - oncall@example.com

@@ -1,0 +1,42 @@
+// 모든 편 프로젝트에 공통으로 적용하는 설정이다.
+// 각 편의 build.gradle 에는 그 편에서 추가한 의존성만 적는다.
+plugins {
+	id 'org.springframework.boot' version '4.2.0' apply false
+	id 'io.spring.dependency-management' version '1.1.7' apply false
+}
+
+subprojects {
+	apply plugin: 'java'
+	apply plugin: 'org.springframework.boot'
+	apply plugin: 'io.spring.dependency-management'
+
+	group = 'com.example'
+	version = '0.0.1-SNAPSHOT'
+
+	// 글과 같은 이름(demo-0.0.1-SNAPSHOT.jar)으로 실행 jar를 만든다.
+	base {
+		archivesName = 'demo'
+	}
+
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(25)
+		}
+	}
+
+	repositories {
+		mavenCentral()
+	}
+
+	dependencies {
+		testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	}
+
+	tasks.named('test') {
+		useJUnitPlatform()
+		// 12편: 테스트마다 통과, 실패를 출력한다.
+		testLogging {
+			events 'passed', 'failed'
+		}
+	}
+}

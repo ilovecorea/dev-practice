@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spring Boot 실습 초급 12편의 예제를 한 번에 빌드하는 집계 pom 이다.
+     편마다 독립된 Spring Boot 프로젝트이고, 각 편의 pom.xml 이 spring-boot-starter-parent 를 부모로 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.example</groupId>
+	<artifactId>spring-practice</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>ch01-version</module>
+		<module>ch02-first-project</module>
+		<module>ch03-bean</module>
+		<module>ch04-auto-config</module>
+		<module>ch05-config</module>
+		<module>ch06-rest</module>
+		<module>ch07-error</module>
+		<module>ch08-jpa</module>
+		<module>ch09-mybatis</module>
+		<module>ch10-transaction</module>
+		<module>ch11-logging</module>
+		<module>ch12-test</module>
+	</modules>
+</project>

@@ -1,0 +1,16 @@
+# 빌드 결과물
+build/
+target/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# 실습 중 만든 로그 파일(11편)
+logs/
+*.log
+
+# 편집기
+.idea/
+*.iml
+.vscode/
+.DS_Store
+secret.properties

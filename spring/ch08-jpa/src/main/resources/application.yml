@@ -1,0 +1,13 @@
+# 8편 "접속 정보 설정": 글의 docker run 명령으로 띄운 실습용 PostgreSQL(spring-pg)에 접속한다.
+# 사용자와 비밀번호(app)는 실습용 컨테이너에만 쓰는 값이다.
+# 테이블은 만들지 않으므로(ddl-auto 기본값 none), 처음 실행할 때 --spring.jpa.hibernate.ddl-auto=create 를 붙인다.
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/member
+    username: app
+    password: app
+  jpa:
+    # "open-in-view 설정": 뷰를 그리지 않으므로 끄고, 시작할 때마다 나오는 경고도 없앤다.
+    open-in-view: false

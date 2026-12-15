@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- logback-spring.xml 을 만들기 전 단계에서 logging.file.name 으로 로그 파일을 남긴 것과 같은 설정.
+     Spring Boot 가 제공하는 base.xml(콘솔과 파일 appender)을 가져온다. -->
+<configuration>
+	<include resource="org/springframework/boot/logging/logback/base.xml"/>
+</configuration>

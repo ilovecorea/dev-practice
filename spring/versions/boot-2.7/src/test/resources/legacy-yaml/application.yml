@@ -1,0 +1,10 @@
+# 2.3 이전 방식으로 prod 문서를 적은 YAML(버전별 차이 - spring.profiles 키)
+app:
+  greeting: 기본 인사말
+notice:
+  sender: ops@example.com
+---
+spring:
+  profiles: prod
+app:
+  greeting: 운영 인사말

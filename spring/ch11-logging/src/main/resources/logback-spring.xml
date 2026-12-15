@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<!-- 11편 "logback-spring.xml의 프로필별 설정"
+	     prod 프로필이 아니면 com.example.demo 를 DEBUG 로 낮추고 기본 형식으로 출력한다.
+	     prod 프로필이면 ECS 형식의 JSON 으로 출력한다.
+	     <springProfile> 은 Spring Boot 가 읽는 요소라, 파일 이름을 logback.xml 이 아니라 logback-spring.xml 로 짓는다.
+	     이 파일이 있으면 logging.file.name 과 logging.structured.format.console 속성은 적용되지 않는다. -->
+	<include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+	<include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+	<springProfile name="!prod">
+		<logger name="com.example.demo" level="DEBUG"/>
+		<root level="INFO">
+			<appender-ref ref="CONSOLE"/>
+		</root>
+	</springProfile>
+
+	<springProfile name="prod">
+		<appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+			<encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+				<format>ecs</format>
+				<charset>UTF-8</charset>
+			</encoder>
+		</appender>
+		<root level="INFO">
+			<appender-ref ref="JSON"/>
+		</root>
+	</springProfile>
+</configuration>

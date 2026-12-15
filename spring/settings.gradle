@@ -1,0 +1,16 @@
+// Spring Boot 실습 초급 12편의 예제를 한 번에 빌드한다.
+// 편마다 독립된 Spring Boot 프로젝트이고, 폴더 이름의 숫자가 편 번호다.
+rootProject.name = 'spring-practice'
+
+include 'ch01-version'
+include 'ch02-first-project'
+include 'ch03-bean'
+include 'ch04-auto-config'
+include 'ch05-config'
+include 'ch06-rest'
+include 'ch07-error'
+include 'ch08-jpa'
+include 'ch09-mybatis'
+include 'ch10-transaction'
+include 'ch11-logging'
+include 'ch12-test'

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 9편 "매퍼 XML": namespace 는 매퍼 인터페이스의 전체 이름, id 는 메서드 이름과 같아야 한다. -->
+<mapper namespace="com.example.demo.MemberMapper">
+
+	<!-- 데이터베이스가 만든 id 를 Member 객체의 id 에 다시 넣는다. -->
+	<insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+		insert into member (name, email, age)
+		values (#{name}, #{email}, #{age})
+	</insert>
+
+	<!-- created_at 열은 map-underscore-to-camel-case 설정으로 createdAt 필드에 들어간다. -->
+	<select id="findById" resultType="com.example.demo.Member">
+		select id, name, email, age, created_at
+		from member
+		where id = #{id}
+	</select>
+
+	<!-- "동적 SQL": 값이 있는 조건만 where 에 넣는다. <where> 는 첫 조건 앞의 and 를 지운다. -->
+	<select id="search" resultType="com.example.demo.Member">
+		select id, name, email, age, created_at
+		from member
+		<where>
+			<if test="name != null">
+				name = #{name}
+			</if>
+			<if test="minAge != null">
+				and age &gt;= #{minAge}
+			</if>
+		</where>
+		order by id
+	</select>
+
+	<!-- 따라 하지 말 것: ${} 는 값을 SQL 에 그대로 붙여 SQL 인젝션이 생긴다. -->
+	<select id="searchUnsafe" resultType="com.example.demo.Member">
+		select id, name, email, age, created_at
+		from member
+		where name = '${name}'
+	</select>
+</mapper>

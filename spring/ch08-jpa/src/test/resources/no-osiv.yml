@@ -1,0 +1,4 @@
+# spring.jpa.open-in-view 를 적지 않은 설정(경고 확인용)
+spring:
+  application:
+    name: demo

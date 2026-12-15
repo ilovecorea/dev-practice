@@ -1,0 +1,8 @@
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	// "자동 구성 제외"와 "모듈 분리와 스타터" 실습: JDBC, H2, Flyway
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	runtimeOnly 'com.h2database:h2'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+}

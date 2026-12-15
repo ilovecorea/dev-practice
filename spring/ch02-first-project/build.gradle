@@ -1,0 +1,9 @@
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+}
+
+// 2편 "Gradle의 plain jar": 실행할 수 없는 plain jar를 만들지 않는다.
+tasks.named('jar') {
+	enabled = false
+}

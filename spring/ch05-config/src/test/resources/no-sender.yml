@@ -1,0 +1,3 @@
+# notice.sender 가 없는 설정 파일(설정값 검증 실패 확인용)
+app:
+  greeting: 기본 인사말

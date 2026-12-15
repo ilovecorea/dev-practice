@@ -1,0 +1,23 @@
+# 10편: 8편과 같은 PostgreSQL 컨테이너(spring-pg)에 tx42 데이터베이스를 만들어 쓴다.
+#   docker exec spring-pg psql -U app -d member -c "create database tx42;"
+# 사용자와 비밀번호(app)는 실습용 컨테이너에만 쓰는 값이다.
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tx42
+    username: app
+    password: app
+  sql:
+    init:
+      mode: always
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+# "@Transactional 적용": 트랜잭션을 시작하고 커밋, 롤백하는 로그를 남긴다.
+logging:
+  level:
+    org.springframework.jdbc.support: debug
