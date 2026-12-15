@@ -87,8 +87,18 @@ set_gradle_wrapper() {   # $1: 체크섬
       -e "s#^distributionSha256Sum=.*#distributionSha256Sum=$1#" \
       "$HERE/wrapper-airgap/gradle-wrapper.properties" > "$APP/gradle/wrapper/gradle-wrapper.properties"
 }
+# Maven 래퍼는 wget 이 있으면 wget 으로 받는데(Ubuntu), wget 은 file:// 주소를 받지 못한다.
+# 그래서 배포판 폴더를 작은 HTTP 서버로 열어 Nexus 처럼 http 주소로 받게 한다.
+PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')
+python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$DIST" >/dev/null 2>&1 &
+DIST_SERVER=$!
+trap 'kill "$DIST_SERVER" 2>/dev/null || true' EXIT
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+  python3 -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:$PORT/')" 2>/dev/null && break
+  sleep 0.5
+done
 set_maven_wrapper() {    # $1: 체크섬
-  sed -e "s#^distributionUrl=.*#distributionUrl=file://$DIST/apache-maven-3.10.2-bin.zip#" \
+  sed -e "s#^distributionUrl=.*#distributionUrl=http://127.0.0.1:$PORT/apache-maven-3.10.2-bin.zip#" \
       -e "s#^distributionSha256Sum=.*#distributionSha256Sum=$1#" \
       "$HERE/wrapper-airgap/maven-wrapper.properties" > "$APP/.mvn/wrapper/maven-wrapper.properties"
 }
