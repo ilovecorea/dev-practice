@@ -21,6 +21,9 @@
 | 13 | [`perf/`](perf/) | 성능 테스트와 튜닝 실습 | JDK 25, Docker(메모리 6GB 이상) |
 | 14 | [`egov/`](egov/) | 전자정부 표준프레임워크 실습 | JDK 17 이상. 표준프레임워크 예제를 따라 Maven 설정만 둔다 |
 | 15 | [`egov-adv/`](egov-adv/) | 전자정부 표준프레임워크 실습 심화 | JDK 17 이상(4.3.2 예제는 JDK 8도 사용), Docker, kind. Maven 설정만 둔다 |
+| 16 | [`spring/`](spring/) | Spring Boot 실습 초급 | JDK 25, Docker(8~10편, 12편) |
+| 17 | [`spring-mid/`](spring-mid/) | Spring Boot 실습 중급 | JDK 25, Docker |
+| 18 | [`spring-adv/`](spring-adv/) | Spring Boot 실습 고급 | JDK 25, Docker(11편 변환 전 프로젝트는 JDK 17) |
 
 ## 사용 방법
 
