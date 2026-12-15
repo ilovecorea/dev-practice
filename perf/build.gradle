@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.0'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+}
+
+// 7편: JDBC 측정 프로그램(bench/JdbcBench.java)을 실행할 때 쓸 Oracle JDBC 드라이버를 build/jdbc에 복사한다.
+tasks.register('copyJdbc', Copy) {
+    from configurations.runtimeClasspath
+    include 'ojdbc*.jar'
+    rename { 'ojdbc17.jar' }
+    into layout.buildDirectory.dir('jdbc')
+}

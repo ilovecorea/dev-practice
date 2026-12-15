@@ -1,0 +1,30 @@
+services:
+  controller:
+    image: ngrinder/controller:3.5.9-p1
+    platform: linux/amd64
+    container_name: perf-ngrinder
+    ports:
+      - "18086:80"
+    environment:
+      TZ: Asia/Seoul
+    volumes:
+      - ngrinder-home:/opt/ngrinder-controller
+    networks: [perf]
+  agent:
+    image: ngrinder/agent:3.5.9-p1
+    platform: linux/amd64
+    container_name: perf-agent
+    command: ["controller:80"]
+    environment:
+      TZ: Asia/Seoul
+    cpus: 2
+    depends_on: [controller]
+    networks: [perf]
+
+volumes:
+  ngrinder-home:
+
+networks:
+  perf:
+    name: perf-practice_default
+    external: true

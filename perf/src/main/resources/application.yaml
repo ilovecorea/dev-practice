@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: perf
+    password: perf123
+    hikari:
+      maximum-pool-size: 10
+server:
+  tomcat:
+    threads:
+      max: 50
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

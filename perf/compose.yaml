@@ -1,0 +1,45 @@
+# Compose 프로젝트 이름을 폴더 이름과 상관없이 perf-practice 로 정한다. nGrinder와 측정 스크립트가 네트워크 perf-practice_default 에 붙는다.
+name: perf-practice
+
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.4.0
+    container_name: perf-oracle
+    environment:
+      TZ: Asia/Seoul
+    secrets:
+      - oracle_pwd
+    volumes:
+      - perf-oradata:/opt/oracle/oradata
+    cpus: 2
+    mem_limit: 3g
+  app:
+    build: .
+    container_name: perf-app
+    ports:
+      - "8085:8080"
+    environment:
+      TZ: Asia/Seoul
+      # 6편: 아래 세 값은 셸 변수로 바꿔 실행할 수 있다. 예) POOL_SIZE=20 docker compose up -d app
+      JAVA_OPTS: ${JAVA_OPTS:--Xms512m -Xmx512m}
+      SERVER_TOMCAT_THREADS_MAX: ${TOMCAT_THREADS:-50}
+      SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: ${POOL_SIZE:-10}
+      SERVER_TOMCAT_MBEANREGISTRY_ENABLED: "true"
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+    # 9편: 앱이 쓸 CPU 수를 셸 변수로 바꿀 수 있게 한다. 예) APP_CPUS=1 docker compose up -d app
+    cpus: ${APP_CPUS:-2}
+    mem_limit: 1g
+    depends_on:
+      oracle:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - app.perf.test
+
+secrets:
+  oracle_pwd:
+    file: ./oracle_pwd.txt
+
+volumes:
+  perf-oradata:

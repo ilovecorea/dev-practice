@@ -1,0 +1,100 @@
+# 성능 5편 실습용 Pinpoint 최소 구성.
+# pinpoint-docker 저장소(2026-08 보관 처리)의 docker-compose.yml에서 거래 추적에 필요한 것만 남겼다.
+# Flink, batch, 예제 앱(quickstart)은 뺐다. 실습용이므로 비밀번호와 비밀 키는 운영에 쓰지 않는다.
+name: perf-pinpoint
+
+x-common-env: &common
+  SPRING_PROFILES_ACTIVE: release
+  PINPOINT_ZOOKEEPER_ADDRESS: pinpoint-hbase
+  CLUSTER_ENABLE: "true"
+  SPRING_DATA_REDIS_HOST: pinpoint-redis
+  SPRING_DATA_REDIS_PORT: "6379"
+  SPRING_DATA_REDIS_USERNAME: default
+  SPRING_DATA_REDIS_PASSWORD: ""
+  # 수집 서버와 웹 서버가 모두 MySQL을 쓴다(서비스 이름 등록, 사용자, 알람)
+  SPRING_DATASOURCE_HIKARI_JDBCURL: jdbc:mysql://pinpoint-mysql:3306/pinpoint?characterEncoding=UTF-8
+  SPRING_DATASOURCE_HIKARI_USERNAME: admin
+  SPRING_DATASOURCE_HIKARI_PASSWORD: admin
+  SPRING_METADATASOURCE_HIKARI_JDBCURL: jdbc:mysql://pinpoint-mysql:3306/pinpoint?characterEncoding=UTF-8
+  SPRING_METADATASOURCE_HIKARI_USERNAME: admin
+  SPRING_METADATASOURCE_HIKARI_PASSWORD: admin
+
+services:
+  pinpoint-redis:
+    image: redis:7.0.14
+    hostname: pinpoint-redis
+
+  pinpoint-mysql:
+    image: mysql:8.0
+    hostname: pinpoint-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+      MYSQL_DATABASE: pinpoint
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+
+  pinpoint-hbase:
+    build: ./hbase
+    image: perf-pinpoint-hbase:${PINPOINT_VERSION:-4.0.1}
+    hostname: pinpoint-hbase
+    volumes:
+      - hbase_data:/home/pinpoint/hbase
+      - ./hbase-site.xml:/opt/hbase/hbase-2.2.6/conf/hbase-site.xml:ro
+
+  pinpoint-collector:
+    restart: always   # HBase가 준비되기 전에 뜨면 종료되므로 다시 시작한다
+    image: pinpointdocker/pinpoint-collector:${PINPOINT_VERSION:-4.0.1}
+    hostname: pinpoint-collector
+    environment:
+      <<: *common
+      FLINK_CLUSTER_ENABLE: "false"
+    depends_on: [pinpoint-hbase, pinpoint-redis]
+
+  pinpoint-web:
+    restart: always   # HBase가 준비되기 전에 뜨면 종료되므로 다시 시작한다
+    image: pinpointdocker/pinpoint-web:${PINPOINT_VERSION:-4.0.1}
+    hostname: pinpoint-web
+    ports:
+      - "18087:8080"
+    environment:
+      <<: *common
+      ADMIN_PASSWORD: admin
+      CONFIG_SHOW_APPLICATIONSTAT: "true"
+      CONFIG_SENDUSAGE: "false"
+      JDBC_DRIVERCLASSNAME: com.mysql.jdbc.Driver
+      JDBC_URL: jdbc:mysql://pinpoint-mysql:3306/pinpoint?characterEncoding=UTF-8
+      JDBC_USERNAME: admin
+      JDBC_PASSWORD: admin
+    depends_on: [pinpoint-hbase, pinpoint-mysql, pinpoint-redis]
+
+  # 에이전트 파일을 pinpoint-agent 볼륨에 복사해 두는 컨테이너. 앱 컨테이너가 이 볼륨을 읽기 전용으로 붙인다.
+  pinpoint-agent:
+    image: pinpointdocker/pinpoint-agent:${PINPOINT_VERSION:-4.0.1}
+    volumes:
+      - pinpoint-agent:/pinpoint-agent
+    environment:
+      SPRING_PROFILES: release
+      COLLECTOR_IP: pinpoint-collector
+      PROFILER_TRANSPORT_MODULE: GRPC
+      PROFILER_TRANSPORT_AGENT_COLLECTOR_PORT: "9991"
+      PROFILER_TRANSPORT_METADATA_COLLECTOR_PORT: "9991"
+      PROFILER_TRANSPORT_STAT_COLLECTOR_PORT: "9992"
+      PROFILER_TRANSPORT_SPAN_COLLECTOR_PORT: "9993"
+      PROFILER_SAMPLING_TYPE: COUNTING
+      PROFILER_SAMPLING_COUNTING_SAMPLING_RATE: "1"
+      PROFILER_SAMPLING_PERCENT_SAMPLING_RATE: "100"
+      PROFILER_SAMPLING_NEW_THROUGHPUT: "0"
+      PROFILER_SAMPLING_CONTINUE_THROUGHPUT: "0"
+      DEBUG_LEVEL: INFO
+    depends_on: [pinpoint-collector]
+
+volumes:
+  hbase_data:
+  pinpoint-agent:
+    name: perf-pinpoint-agent
+
+networks:
+  default:
+    name: perf-pinpoint

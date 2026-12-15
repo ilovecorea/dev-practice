@@ -1,0 +1,9 @@
+# 성능 5편: Pinpoint 에이전트를 붙일 때 쓰는 이미지.
+# 실행 가능한 jar를 그대로 실행하면 Spring Boot의 LaunchedClassLoader가 jar 안의 jar에서 클래스를 읽으므로,
+# Pinpoint의 Spring, HikariCP, Oracle 계측이 적용되지 않는다(Failed to load plugin class).
+# 그래서 jar를 풀어 일반 클래스패스로 실행한다(Spring Boot의 jarmode=tools extract).
+FROM eclipse-temurin:25-jdk
+WORKDIR /app
+COPY build/libs/perf-practice-0.1.0.jar app.jar
+RUN java -Djarmode=tools -jar app.jar extract --destination extracted && rm app.jar
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar extracted/app.jar"]
