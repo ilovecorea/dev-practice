@@ -55,7 +55,7 @@ public class SettleBatch {
         return new Result(baseDate, payDate, targets.size(), settled, interest, skipped, failed);
     }
 
-    /** 원가일 전에 개설한, 해지하지 않은 입출금이 자유로운 예금 계좌. */
+    /** 원가일 전에 개설한, 해지하지 않은 보통예금 계좌. */
     private List<String> targets(LocalDate payDate) {
         String sql = """
                 SELECT a.account_no

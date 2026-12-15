@@ -99,7 +99,11 @@ public class DailyCloseService {
             ps.setDate(1, Date.valueOf(last));
             try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
-                LocalDate next = rs.getDate(1).toLocalDate();
+                Date d = rs.getDate(1);
+                if (d == null) {
+                    throw new DepositException("E611", "달력에 다음 영업일이 없습니다: " + last);
+                }
+                LocalDate next = d.toLocalDate();
                 if (!next.equals(bizDate)) {
                     throw new DepositException("E613", "이전 영업일을 먼저 마감해야 합니다: " + next);
                 }
