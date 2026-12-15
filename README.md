@@ -33,6 +33,7 @@
 | 25 | [`deposit/`](deposit/) | 코어뱅킹 수신 업무 실습 | JDK 25, Docker(Oracle Database Free) |
 | 26 | [`core/`](core/) | 코어뱅킹 계정계 아키텍처 실습 | JDK 25, Docker(Oracle Database Free) |
 | 27 | [`docker-adv/`](docker-adv/) | Docker 실습 심화 | Docker. 실습 대부분은 `--privileged` 컨테이너 안에서 진행한다 |
+| 28 | [`loan/`](loan/) | 코어뱅킹 여신 연동 실습 | JDK 25, Docker(Oracle Database Free). 통합 테스트는 Testcontainers로 Oracle을 띄운다 |
 
 ## 사용 방법
 
