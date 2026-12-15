@@ -24,6 +24,7 @@
 | 16 | [`spring/`](spring/) | Spring Boot 실습 초급 | JDK 25, Docker(8~10편, 12편) |
 | 17 | [`spring-mid/`](spring-mid/) | Spring Boot 실습 중급 | JDK 25, Docker |
 | 18 | [`spring-adv/`](spring-adv/) | Spring Boot 실습 고급 | JDK 25, Docker(11편 변환 전 프로젝트는 JDK 17) |
+| 19 | [`eclipse/`](eclipse/) | 이클립스 실습 | Eclipse IDE 2026-12, JDK 8. 이클립스 프로젝트는 빌드 도구 없이 가져오고, `maven8/` 은 Maven, `gradle8/` 은 Gradle Wrapper로 빌드한다 |
 
 ## 사용 방법
 
