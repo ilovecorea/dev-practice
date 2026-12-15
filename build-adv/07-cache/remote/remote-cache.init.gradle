@@ -1,0 +1,16 @@
+// 원격 빌드 캐시를 켜는 init 스크립트.
+// 글에서는 아래 buildCache 블록을 settings.gradle 에 적는다. 이 폴더에서는 캐시 서버가 없어도 기본 빌드가
+// 동작하도록 init 스크립트로 따로 두었고, 쓸 때는 -I 로 지정한다.
+//   ./gradlew -I ../remote/remote-cache.init.gradle --build-cache build
+settingsEvaluated { settings ->
+    settings.buildCache {
+        remote(HttpBuildCache) {
+            // 실습용 캐시 서버(cache_server.py)의 주소. Gradle 결과물은 /gradle/ 아래에 저장된다.
+            url = 'http://127.0.0.1:18765/gradle/'
+            // 실습 서버는 HTTPS 가 아니므로 HTTP 를 허용한다. 사내 서버는 HTTPS 로 준비하고 이 줄을 뺀다.
+            allowInsecureProtocol = true
+            // 환경 변수 CI 가 있는 빌드(CI 서버)만 원격 캐시에 결과물을 저장한다.
+            push = System.getenv('CI') != null
+        }
+    }
+}

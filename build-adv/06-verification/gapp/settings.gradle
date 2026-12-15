@@ -1,0 +1,15 @@
+dependencyResolutionManagement {
+    repositories {
+        // Commons Text 와 그 의존성을 받는다.
+        mavenCentral()
+        maven {
+            // 저장소에 이름을 붙이면 검증 오류 메시지에 "from repository libRepo" 로 나온다.
+            name = 'libRepo'
+            // tax-util 을 배포한 파일 저장소. 글에서는 홈 폴더 아래의 절대 경로(file:// 주소)를 적었고,
+            // 이 폴더에서는 어느 PC 에서나 돌도록 gapp 폴더 기준의 ../repo 를 쓴다.
+            url = new File(settingsDir, '../repo').canonicalFile.toURI()
+        }
+    }
+}
+// Maven 앱과 같은 이름. 이름이 없으면 SBOM 과 오류 메시지에 폴더 이름이 쓰인다.
+rootProject.name = 'interest-app'

@@ -1,0 +1,26 @@
+plugins {
+    id 'java'
+}
+
+// JAR 이름(build/libs/repro-app-1.0.0.jar)에 들어가는 값이다.
+group = 'com.example.repro'
+version = '1.0.0'
+
+java {
+    toolchain {
+        // 컴파일에 쓰는 JDK. Gradle 을 실행한 JDK 25 를 그대로 쓴다.
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+// Maven 실습의 maven.compiler.release 와 같이 컴파일 대상 버전을 21 로 맞춘다.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+// Gradle 9 는 압축 파일의 파일 순서, 시각, 권한을 기본으로 고정하므로 따로 설정하지 않는다.
+// Gradle 8 에서는 아래 설정을 넣어야 같은 JAR 가 나온다(권한은 고정되지 않는다).
+// tasks.withType(AbstractArchiveTask).configureEach {
+//     preserveFileTimestamps = false
+//     reproducibleFileOrder = true
+// }

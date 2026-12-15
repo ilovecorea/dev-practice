@@ -1,0 +1,4 @@
+// settings.gradle : 빌드에 포함할 프로젝트를 정한다.
+// 이 실습은 단일 프로젝트이므로 루트 프로젝트 이름만 적는다.
+// buildSrc 폴더는 따로 적지 않아도 Gradle 이 다른 프로젝트보다 먼저 빌드한다.
+rootProject.name = 'hello'

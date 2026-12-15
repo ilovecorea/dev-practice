@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- shop-core 모듈(JAR). 의존성 제외, 리소스 필터링, 테스트 제외 설정이 들어 있다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.example.shop</groupId>
+    <artifactId>shop-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>shop-core</artifactId>
+
+  <dependencies>
+    <!-- commons-text 가 가져오는 commons-lang3 를 빼고, 아래에서 버전을 정해 직접 선언한다. -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-lang3</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.20.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- 리소스 파일의 ${...} 를 POM 속성 값으로 바꾼다. -->
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+    <plugins>
+      <!-- 이름이 SlowTest 로 끝나는 테스트는 기본 빌드에서 실행하지 않는다. -->
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <excludes>
+            <exclude>**/*SlowTest.java</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,26 @@
+plugins {
+    // run 태스크로 Main 을 실행한다.
+    id 'application'
+    // cyclonedxBom 태스크로 build/reports/cyclonedx/bom.json 을 만든다.
+    // 검증 파일(gradle/verification-metadata.xml)이 있으면 이 플러그인을 추가할 때 검증 파일도 다시 써야 한다.
+    id 'org.cyclonedx.bom' version '3.6.1'
+}
+
+// 적지 않으면 SBOM 의 앱 이름이 pkg:maven/unspecified/interest-app@unspecified 로 기록된다.
+group = 'com.example.verify'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    implementation 'com.example.verify:tax-util:1.0.0'
+    implementation 'org.apache.commons:commons-text:1.15.0'
+}
+
+application {
+    mainClass = 'com.example.app.Main'
+}

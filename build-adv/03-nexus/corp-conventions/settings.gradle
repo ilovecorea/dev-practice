@@ -1,0 +1,3 @@
+// corp-conventions/settings.gradle
+// 기관 convention plugin을 만드는 별도 빌드다.
+rootProject.name = 'corp-conventions'

@@ -1,0 +1,14 @@
+// deposit-app/build.gradle : convention plugin 과 버전 카탈로그를 적용한 업무 프로젝트.
+// java 플러그인, 툴체인, JUnit 을 적지 않았지만 convention plugin 이 모두 정한다.
+plugins {
+    // 저장소(../repo)에 배포한 convention plugin. 커뮤니티 플러그인처럼 ID 와 버전을 적는다.
+    id 'corp.java-conventions' version '1.0.0'
+}
+
+group = 'com.example.deposit'
+version = '1.0'
+
+dependencies {
+    // 카탈로그의 commons-text(1.15.0)를 추가한다. 카탈로그에서 - 로 나눈 이름은 . 으로 이어 쓴다.
+    implementation corp.commons.text
+}

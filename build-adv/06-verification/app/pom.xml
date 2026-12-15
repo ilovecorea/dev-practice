@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- tax-util 과 Commons Text 를 쓰는 앱. 의존성 파일의 체크섬 검증과 SBOM 실습에 쓴다. -->
+  <groupId>com.example.verify</groupId>
+  <artifactId>interest-app</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>lib-repo</id>
+      <!--
+        tax-util 을 배포한 파일 저장소. 글에서는 홈 폴더 아래의 절대 경로(file:// 주소)를 적었고,
+        이 폴더에서는 어느 PC 에서나 돌도록 앱 폴더 기준의 ../repo 를 쓴다.
+        체크섬이 다를 때 빌드를 멈추려면 아래와 같이 checksumPolicy 를 fail 로 적는다(기본은 warn).
+        <releases>
+          <checksumPolicy>fail</checksumPolicy>
+        </releases>
+      -->
+      <url>file://${project.basedir}/../repo</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.example.verify</groupId>
+      <artifactId>tax-util</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+      <version>1.15.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <!-- 빌드에 들어간 의존성 목록(SBOM)을 CycloneDX 형식으로 만든다. -->
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.3</version>
+        <executions>
+          <execution>
+            <!-- package 단계에서 실행해라. target/bom.json, target/bom.xml 이 생기고,
+                 cyclonedx classifier 를 붙인 추가 산출물로 등록되어 install, deploy 때 JAR 와 함께 올라간다. -->
+            <phase>package</phase>
+            <goals>
+              <!-- 이 모듈의 SBOM 을 만든다. 모듈이 여럿이면 makeAggregateBom 으로 합친다. -->
+              <goal>makeBom</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

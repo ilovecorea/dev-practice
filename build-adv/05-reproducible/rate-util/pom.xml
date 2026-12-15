@@ -1,0 +1,25 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!--
+    버전 범위와 의존성 잠금 실습에 쓰는 라이브러리. 자기 버전 문자열 하나만 돌려준다.
+    1.0.0 을 배포한 뒤 <version> 을 1.1.0 으로 고쳐 한 번 더 배포하면
+    "새 버전이 배포된 뒤"의 상황을 만들 수 있다.
+  -->
+  <groupId>com.example.lock</groupId>
+  <artifactId>rate-util</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+  </properties>
+
+  <build>
+    <resources>
+      <resource>
+        <!-- rate-util.properties 의 ${project.version} 을 빌드할 때 실제 버전으로 바꾼다. -->
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
+  </build>
+</project>

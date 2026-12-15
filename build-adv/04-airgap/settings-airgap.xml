@@ -1,0 +1,36 @@
+<!-- settings-airgap.xml -->
+<!--
+  폐쇄망 빌드용 Maven 설정. 3편의 settings.xml 에서 미러 주소만
+  폐쇄망 Nexus 역할을 하는 그룹(airgap-public)으로 바꿨다.
+  airgap-public 은 반입한 파일을 올린 airgap-hosted 와 기관 아티팩트를 배포한
+  maven-releases 를 묶은 그룹이고, 프록시 저장소가 없다.
+  계정과 비밀번호는 환경 변수 NEXUS_USER, NEXUS_PASSWORD 에서 읽는다.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <!-- id 가 같은 미러나 배포 저장소에 접속할 때 이 계정을 써라. -->
+  <servers>
+    <server>
+      <id>nexus</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+    <server>
+      <id>nexus-releases</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+    <server>
+      <id>nexus-snapshots</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+  </servers>
+  <mirrors>
+    <!-- 모든 저장소(*)에 보내는 요청을 airgap-public 그룹으로 보내라. -->
+    <mirror>
+      <id>nexus</id>
+      <mirrorOf>*</mirrorOf>
+      <url>http://localhost:8081/repository/airgap-public/</url>
+    </mirror>
+  </mirrors>
+</settings>

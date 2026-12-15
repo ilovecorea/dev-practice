@@ -1,0 +1,2 @@
+// Maven 실습과 같은 소스를 Gradle 로 빌드한다. JAR 이름이 repro-app-1.0.0.jar 가 되도록 이름을 맞춘다.
+rootProject.name = 'repro-app'

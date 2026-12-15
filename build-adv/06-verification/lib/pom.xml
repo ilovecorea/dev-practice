@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!--
+    변조 실습에 쓰는 라이브러리. 파일 저장소(../repo)에 배포한 뒤,
+    저장소 안의 JAR 를 일부러 바꿔 빌드 도구가 알아채는지 확인한다.
+  -->
+  <groupId>com.example.verify</groupId>
+  <artifactId>tax-util</artifactId>
+  <version>1.0.0</version>
+  <properties>
+    <!-- 앱(interest-app)과 같은 컴파일 대상 버전 -->
+    <maven.compiler.release>21</maven.compiler.release>
+  </properties>
+</project>

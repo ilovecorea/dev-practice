@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  업무 프로젝트 deposit-app 의 Maven 설정.
+  2편과 같은 POM이다. 3편에서는 POM을 고치지 않고 settings.xml 의 미러만으로
+  부모 POM, 의존성, 플러그인을 모두 Nexus에서 받는다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- 기관 공통 부모 POM corp-parent 1.0.0의 설정을 물려받아라. -->
+  <parent>
+    <groupId>com.example.build</groupId>
+    <artifactId>corp-parent</artifactId>
+    <version>1.0.0</version>
+    <!-- 비워 둠: 부모 POM을 ../pom.xml 에서 찾지 말고 저장소에서 찾아라. -->
+    <relativePath/>
+  </parent>
+  <!-- 업무 프로젝트는 부모 POM과 다른 자기 그룹과 버전을 쓴다. -->
+  <groupId>com.example.deposit</groupId>
+  <artifactId>deposit-app</artifactId>
+  <version>1.0</version>
+
+  <!-- 버전은 부모 POM의 dependencyManagement 에서 가져온다. -->
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,16 @@
+// deposit-app/build.gradle
+// 2편과 같은 빌드 스크립트다. java 플러그인, 툴체인, JUnit 설정은
+// 모두 convention plugin(corp.java-conventions)이 적용한다.
+plugins {
+    // 기관 convention plugin 1.0.0을 적용해라.
+    id 'corp.java-conventions' version '1.0.0'
+}
+
+group = 'com.example.deposit'
+version = '1.0'
+
+dependencies {
+    // 버전 카탈로그의 commons-text 를 의존성으로 추가해라.
+    // 카탈로그에서 '-' 로 나눈 이름은 빌드 스크립트에서 '.' 으로 이어 쓴다.
+    implementation corp.commons.text
+}

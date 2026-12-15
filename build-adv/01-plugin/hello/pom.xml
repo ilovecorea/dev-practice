@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  hello/pom.xml : 플러그인 실습 프로젝트의 Maven 설정.
+  글의 "execution으로 골 연결"과 "Maven 플러그인 만들기"를 마친 상태다.
+  - maven-dependency-plugin 의 copy-dependencies 골을 package 단계에 연결해 target/lib 로 의존성을 복사한다.
+  - 직접 만든 buildinfo-maven-plugin 의 write 골로 build-info.properties 를 만든다.
+  buildinfo-maven-plugin 은 Maven Central 에 없으므로, 먼저 ../buildinfo-maven-plugin 에서 mvn install 을 실행해
+  로컬 저장소에 설치해야 이 프로젝트를 빌드할 수 있다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>hello</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <!-- Java 25 로 컴파일한다. 실습 환경의 JDK 가 Temurin 25 다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!--
+      최신 버전(1.15.0)보다 한 단계 낮은 1.14.0 을 적었다.
+      versions:display-dependency-updates 를 실행했을 때 새 버전이 나오게 하려는 것이다.
+      1.14.0 은 commons-lang3 3.18.0 에 의존하므로, 실행할 때 JAR 파일 두 개가 필요하다.
+    -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+      <version>1.14.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <!--
+        기본 플러그인의 버전을 고정한다. 글의 출력에 나오는 버전과 같다.
+        고정하지 않으면 Maven 버전에 따라 기본 플러그인 버전이 달라진다(입문편 3편).
+      -->
+      <plugins>
+        <plugin><artifactId>maven-clean-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version></plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+        <plugin><artifactId>maven-install-plugin</artifactId><version>3.2.0</version></plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.11.0</version>
+        <executions>
+          <execution>
+            <!-- 한 플러그인 안에서 execution 을 구분하는 이름. 출력의 괄호 안에 나온다. -->
+            <id>copy-libs</id>
+            <!--
+              package 단계에서 실행한다. 이 줄을 지우면 골의 기본 단계(process-sources)에서 실행된다.
+              기본 단계가 없는 골은 단계 없이 연결하면 실행되지 않으므로 단계를 적어 두는 것이 안전하다.
+            -->
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <!--
+              이 execution 에만 적용하는 설정이다.
+              명령에서 mvn dependency:copy-dependencies 로 실행하면(default-cli) 이 설정이 적용되지 않고
+              기본값인 target/dependency 로 복사된다. mvn dependency:copy-dependencies@copy-libs 로 실행하면 적용된다.
+            -->
+            <configuration>
+              <outputDirectory>${project.build.directory}/lib</outputDirectory>
+              <!-- 실행할 때 필요한 범위(runtime)의 의존성만 복사한다. 테스트 의존성은 빠진다. -->
+              <includeScope>runtime</includeScope>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- 직접 만든 플러그인. ../buildinfo-maven-plugin 을 mvn install 로 먼저 설치한다. -->
+      <plugin>
+        <groupId>demo</groupId>
+        <artifactId>buildinfo-maven-plugin</artifactId>
+        <version>1.0</version>
+        <executions>
+          <!--
+            id 와 phase 를 적지 않았다.
+            그래서 execution 이름은 default 가 되고, 골의 기본 단계(generate-resources)에서 실행된다.
+          -->
+          <execution>
+            <goals>
+              <goal>write</goal>
+            </goals>
+          </execution>
+        </executions>
+        <!--
+          execution 밖에 적은 설정은 모든 execution 과 명령에서 실행한 골에 함께 적용된다.
+          여기 team 을 적었으므로 명령의 -Dbuildinfo.team 값은 적용되지 않는다.
+        -->
+        <configuration>
+          <team>deposit</team>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

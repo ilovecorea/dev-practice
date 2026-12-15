@@ -1,0 +1,35 @@
+// corp-catalog/build.gradle
+// 버전 카탈로그를 TOML 파일로 만들어 Nexus의 maven-releases 에 배포한다.
+// Maven 부모 POM의 dependencyManagement 처럼 의존성 버전을 공유하는 용도다.
+plugins {
+    id 'version-catalog'
+    id 'maven-publish'
+}
+
+group = 'com.example.build'
+version = '1.0.0'
+
+// 카탈로그에 넣을 라이브러리와 버전.
+catalog {
+    versionCatalog {
+        library('commons-text', 'org.apache.commons:commons-text:1.15.0')
+    }
+}
+
+publishing {
+    // 카탈로그(versionCatalog 컴포넌트)를 Maven 형식으로 배포해라.
+    publications {
+        maven(MavenPublication) {
+            from components.versionCatalog
+        }
+    }
+    // 3편에서 배포 저장소를 Nexus의 maven-releases 로 바꿨다.
+    repositories {
+        maven {
+            name = 'nexus'
+            url = 'http://localhost:8081/repository/maven-releases/'
+            allowInsecureProtocol = true
+            credentials(PasswordCredentials)
+        }
+    }
+}

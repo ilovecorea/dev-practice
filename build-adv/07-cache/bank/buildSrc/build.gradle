@@ -1,0 +1,4 @@
+// src/main/groovy 의 *.gradle 파일을 플러그인으로 컴파일한다.
+plugins {
+    id 'groovy-gradle-plugin'
+}

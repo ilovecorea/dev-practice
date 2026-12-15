@@ -1,0 +1,2 @@
+// buildSrc 는 빌드 로직(convention plugin)을 담는 별도 빌드다.
+rootProject.name = 'buildSrc'

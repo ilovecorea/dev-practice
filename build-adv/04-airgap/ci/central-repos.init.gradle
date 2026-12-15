@@ -1,0 +1,20 @@
+// ci/central-repos.init.gradle
+// Nexus 없이 업무 프로젝트(deposit-app)의 Gradle 빌드를 확인할 때 쓰는 초기화 스크립트(init script).
+// ci.sh 가 -I 옵션으로 넘긴다. 글의 settings.gradle 은 고치지 않는다.
+//
+// settings.gradle 을 읽은 뒤(settingsEvaluated), Nexus 저장소를 지우고 아래 저장소로 바꾼다.
+//   - mavenLocal(): ci.sh 가 publishToMavenLocal 로 넣은 convention plugin과 버전 카탈로그
+//   - gradlePluginPortal(), mavenCentral(): 플러그인 마커 아티팩트와 JUnit, Commons Text
+// 지운 저장소에는 접속하지 않으므로 계정 속성(nexusUsername, nexusPassword)도 필요 없다.
+settingsEvaluated { settings ->
+    settings.pluginManagement.repositories.with {
+        clear()
+        mavenLocal()
+        gradlePluginPortal()
+    }
+    settings.dependencyResolutionManagement.repositories.with {
+        clear()
+        mavenLocal()
+        mavenCentral()
+    }
+}

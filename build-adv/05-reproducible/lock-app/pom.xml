@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- 버전 범위로 rate-util 을 선언한 Maven 프로젝트. 소스는 Gradle 실습과 같은 src/ 를 쓴다. -->
+  <groupId>com.example.lock</groupId>
+  <artifactId>lock-app</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <!-- rate-util 을 배포한 저장소. 기본값은 이 실습 폴더의 build/repo(파일 저장소)다.
+         사내 Nexus 를 쓰려면 -Drepo.url=http://localhost:8081/repository/maven-public/ 처럼 넘긴다. -->
+    <repo.url>file://${project.basedir}/../build/repo</repo.url>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>rate-repo</id>
+      <url>${repo.url}</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.example.lock</groupId>
+      <artifactId>rate-util</artifactId>
+      <!-- [1.0,2.0) 은 1.0 이상 2.0 미만에서 가장 높은 버전을 쓰라는 뜻이다.
+           저장소 메타데이터를 언제 받았는지에 따라 결과가 달라지므로 실무에서는 쓰지 않는다. -->
+      <version>[1.0,2.0)</version>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <!--
+        버전 범위를 금지하는 enforcer 규칙. 이 프로젝트는 일부러 버전 범위를 쓰므로,
+        규칙을 켜면 validate 단계에서 빌드가 실패한다. 다른 실습이 계속 돌도록 프로필로 묶었고,
+        -Pban-dynamic 을 붙였을 때만 켠다. 실제 사업에서는 부모 POM 의 build/plugins 에 바로 넣는다.
+      -->
+      <id>ban-dynamic</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-enforcer-plugin</artifactId>
+            <version>3.7.0</version>
+            <executions>
+              <execution>
+                <id>ban-dynamic-versions</id>
+                <goals>
+                  <goal>enforce</goal>
+                </goals>
+                <configuration>
+                  <rules>
+                    <!-- 버전 범위, LATEST, RELEASE, -SNAPSHOT 버전을 금지한다.
+                         SNAPSHOT 만 허용하려면 <banDynamicVersions><allowSnapshots>true</allowSnapshots></banDynamicVersions> -->
+                    <banDynamicVersions/>
+                  </rules>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deposit-web/pom.xml : corp-egov-parent 를 상속하는 업무 프로젝트.
+  기관 공통 부모 POM 을 거쳐 표준프레임워크 Boot Parent 와 Spring Boot 의 설정까지 물려받는다.
+  먼저 ../corp-egov-parent 에서 mvn install 을 실행해 부모 POM 을 로컬 저장소에 설치해야 빌드할 수 있다.
+  표준프레임워크 저장소(maven.egovframe.go.kr)에 접속할 수 있어야 한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.example.build</groupId>
+    <artifactId>corp-egov-parent</artifactId>
+    <version>1.0.0</version>
+    <!-- 부모 POM 을 폴더가 아니라 저장소에서 찾는다. -->
+    <relativePath/>
+  </parent>
+  <groupId>com.example.deposit</groupId>
+  <artifactId>deposit-web</artifactId>
+  <version>1.0</version>
+  <dependencies>
+    <!-- 버전은 Spring Boot 의 의존성 관리에서 가져온다. 이 프로젝트에는 저장소를 적지 않았다. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+  </dependencies>
+</project>

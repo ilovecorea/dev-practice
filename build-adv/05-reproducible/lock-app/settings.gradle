@@ -1,0 +1,19 @@
+// 잠금 파일 오류 메시지에 나오는 프로젝트 이름(root project 'lock-app')이다.
+rootProject.name = 'lock-app'
+
+dependencyResolutionManagement {
+    repositories {
+        // 잠금 파일 불일치 실습에서 추가하는 Commons Text 를 받는다.
+        mavenCentral()
+        // rate-util 을 배포한 저장소. 기본값은 이 실습 폴더의 build/repo(파일 저장소)다.
+        // 사내 Nexus 를 쓰려면 -PrepoUrl=http://localhost:8081/repository/maven-public/ 처럼 넘긴다.
+        maven {
+            name = 'rateRepo'
+            url = providers.gradleProperty('repoUrl')
+                    .orElse(new File(settingsDir, '../build/repo').canonicalFile.toURI().toString())
+                    .get()
+            // 파일 저장소나 실습용 Nexus 는 http 여도 허용한다.
+            allowInsecureProtocol = true
+        }
+    }
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  buildinfo-maven-plugin/pom.xml : 빌드 정보 파일(build-info.properties)을 만드는 Maven 플러그인.
+  이름은 Maven 플러그인 개발 가이드의 관례대로 "<이름>-maven-plugin" 꼴로 지었다.
+  "maven-<이름>-plugin" 은 Apache Maven 팀의 공식 플러그인 이름이므로 쓰지 않는다.
+  artifactId 의 "-maven-plugin" 앞부분(buildinfo)이 골 접두어가 된다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>buildinfo-maven-plugin</artifactId>
+  <version>1.0</version>
+  <!--
+    Maven 플러그인으로 패키징한다. 이 값이면 maven-plugin-plugin 이 플러그인 디스크립터
+    (골 목록과 설정을 적은 META-INF/maven/plugin.xml)를 만들어 JAR 파일에 넣는다.
+  -->
+  <packaging>maven-plugin</packaging>
+  <properties>
+    <!-- Java 17 용으로 컴파일한다. 이 플러그인은 Maven 을 Java 17 이상으로 실행할 때 쓸 수 있다. -->
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <!-- 플러그인 API. 플러그인을 실행하는 Maven 에 이미 들어 있으므로 provided 범위로 컴파일에만 쓴다. -->
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-plugin-api</artifactId>
+      <version>3.10.2</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- @Mojo, @Parameter 같은 어노테이션. 디스크립터를 만들 때만 쓰므로 provided 범위다. -->
+    <dependency>
+      <groupId>org.apache.maven.plugin-tools</groupId>
+      <artifactId>maven-plugin-annotations</artifactId>
+      <version>3.16.0</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <!-- plugin:descriptor 골로 어노테이션을 읽어 플러그인 디스크립터를 만든다. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-plugin-plugin</artifactId>
+        <version>3.16.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

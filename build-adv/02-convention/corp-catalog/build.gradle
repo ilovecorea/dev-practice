@@ -1,0 +1,33 @@
+// corp-catalog/build.gradle : 공통 의존성 버전을 버전 카탈로그로 만들어 저장소에 배포한다.
+// Maven 부모 POM 의 dependencyManagement 와 같은 역할을 한다.
+plugins {
+    // 버전 카탈로그를 만드는 코어 플러그인. gradle publish 를 실행하면 corp-catalog-1.0.0.toml 이 배포된다.
+    id 'version-catalog'
+    id 'maven-publish'
+}
+
+group = 'com.example.build'
+version = '1.0.0'
+
+catalog {
+    versionCatalog {
+        // 업무 프로젝트에서는 corp.commons.text 로 쓴다.
+        library('commons-text', 'org.apache.commons:commons-text:1.15.0')
+    }
+}
+
+publishing {
+    publications {
+        // version-catalog 플러그인이 만든 컴포넌트(TOML 파일)를 배포한다.
+        maven(MavenPublication) {
+            from components.versionCatalog
+        }
+    }
+    repositories {
+        // corp-conventions 와 같은 폴더 저장소(../repo)에 배포한다.
+        maven {
+            name = 'corp'
+            url = layout.projectDirectory.dir('../repo')
+        }
+    }
+}

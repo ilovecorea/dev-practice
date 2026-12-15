@@ -1,0 +1,41 @@
+// deposit-app/settings.gradle
+// 업무 프로젝트의 Gradle 설정. 플러그인 저장소와 의존성 저장소 모두에
+// Nexus 그룹 저장소(maven-public) 하나만 적는다.
+// 계정은 Gradle 속성 nexusUsername, nexusPassword 에서 읽는다.
+// (환경 변수 ORG_GRADLE_PROJECT_nexusUsername, ORG_GRADLE_PROJECT_nexusPassword 로 넘긴다.)
+pluginManagement {
+    // convention plugin과 플러그인 마커 아티팩트를 Nexus 그룹에서 찾아라.
+    repositories {
+        maven {
+            // 저장소 이름. 계정 속성 이름(nexusUsername, nexusPassword)이 이 이름에서 정해진다.
+            name = 'nexus'
+            url = 'http://localhost:8081/repository/maven-public/'
+            // 실습용 Nexus가 https를 쓰지 않으므로 http 주소를 허용한다.
+            allowInsecureProtocol = true
+            credentials(PasswordCredentials)
+        }
+    }
+}
+
+dependencyResolutionManagement {
+    // 프로젝트나 플러그인이 저장소를 따로 추가하면 빌드를 실패시켜라.
+    // 저장소 설정을 이 파일 한 곳에서만 하게 하려는 설정이다(2편).
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    // 버전 카탈로그와 의존성을 Nexus 그룹에서 찾아라.
+    repositories {
+        maven {
+            name = 'nexus'
+            url = 'http://localhost:8081/repository/maven-public/'
+            allowInsecureProtocol = true
+            credentials(PasswordCredentials)
+        }
+    }
+    // 저장소의 corp-catalog 1.0.0을 corp 라는 이름으로 가져와라.
+    versionCatalogs {
+        corp {
+            from('com.example.build:corp-catalog:1.0.0')
+        }
+    }
+}
+
+rootProject.name = 'deposit-app'

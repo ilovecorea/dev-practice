@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- deposit 모듈의 POM. 공통 설정은 부모 POM 에서 상속한다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.example.bank</groupId>
+    <artifactId>bank-parent</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>deposit</artifactId>
+  <!-- 이 모듈이 직접 의존하는 모듈 -->
+  <dependencies>
+    <dependency>
+      <groupId>com.example.bank</groupId>
+      <artifactId>account</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+  </dependencies>
+</project>

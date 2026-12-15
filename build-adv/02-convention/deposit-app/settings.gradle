@@ -1,0 +1,27 @@
+// deposit-app/settings.gradle : 플러그인 저장소, 의존성 저장소, 버전 카탈로그를 등록한다.
+// 먼저 ../corp-conventions 와 ../corp-catalog 에서 gradle publish 를 실행해 ../repo 에 배포해야 빌드할 수 있다.
+pluginManagement {
+    // 플러그인(corp.java-conventions)을 ../repo 에서 먼저 찾고, 없으면 Gradle Plugin Portal 에서 찾는다.
+    repositories {
+        maven { url = uri('../repo') }
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    // 모든 프로젝트의 의존성을 이 저장소에서 찾는다.
+    // 글의 "저장소 설정 일원화"에서는 여기에 repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS 를 추가한다.
+    repositories {
+        maven { url = uri('../repo') }
+        mavenCentral()
+    }
+    versionCatalogs {
+        // 저장소의 corp-catalog 1.0.0 을 corp 라는 이름으로 가져온다.
+        // 빌드 스크립트에서는 corp.commons.text 처럼 쓴다.
+        corp {
+            from('com.example.build:corp-catalog:1.0.0')
+        }
+    }
+}
+
+rootProject.name = 'deposit-app'

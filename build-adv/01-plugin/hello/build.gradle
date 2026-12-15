@@ -1,0 +1,53 @@
+// build.gradle : 플러그인 실습 프로젝트의 Gradle 설정.
+// 글의 "태스크 등록과 연결"과 "Gradle 플러그인 만들기"를 마친 상태다.
+plugins {
+    // 코어 플러그인. Gradle 배포판에 들어 있으므로 짧은 ID 로 적용하고 버전을 적지 않는다.
+    id 'java'
+    // 커뮤니티 플러그인. Gradle Plugin Portal 에서 받으므로 전체 ID 와 버전을 적는다.
+    // 의존성의 새 버전을 알려 주는 dependencyUpdates 태스크를 등록한다.
+    id 'io.github.ben-manes.versions' version '0.67.0'
+    // buildSrc 에서 만든 플러그인. 같은 빌드 안의 플러그인이므로 버전 없이 ID 로 적용한다.
+    id 'demo.buildinfo'
+}
+
+group = 'demo'
+version = '1.0'
+
+java {
+    toolchain {
+        // Java 25 툴체인으로 컴파일한다.
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Maven 실습과 같은 버전이다. dependencyUpdates 를 실행하면 1.15.0 이 새 버전으로 나온다.
+    implementation 'org.apache.commons:commons-text:1.14.0'
+}
+
+// Maven 의 copy-dependencies 와 같은 일을 Gradle 의 Copy 태스크 타입으로 한다.
+// Copy 는 Gradle 에 들어 있는 태스크 타입이므로 플러그인을 적용하지 않아도 쓸 수 있다.
+// create 대신 register 로 등록하면, 실행할 태스크에 포함될 때만 설정된다(태스크 설정 회피).
+def copyLibs = tasks.register('copyLibs', Copy) {
+    // 실행 클래스패스의 의존성 파일(commons-text, commons-lang3)을 복사한다.
+    from configurations.runtimeClasspath
+    // build/lib 폴더로 복사한다.
+    into layout.buildDirectory.dir('lib')
+}
+
+// 기존 태스크를 고칠 때도 tasks.named 를 쓴다.
+// assemble 을 실행하기 전에 copyLibs 를 먼저 실행하게 한다.
+// copyLibs 와 compileJava 사이에는 의존 관계가 없으므로 두 태스크의 순서는 정해지지 않는다.
+tasks.named('assemble') {
+    dependsOn copyLibs
+}
+
+// buildSrc 플러그인(demo.buildinfo)이 만든 설정 블록.
+// 적지 않으면 team 은 unknown 이 된다.
+buildInfo {
+    team = 'deposit'
+}

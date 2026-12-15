@@ -1,0 +1,29 @@
+// corp-conventions/build.gradle : 기관 공통 빌드 설정(convention plugin)을 만들어 저장소에 배포한다.
+plugins {
+    // src/main/groovy 의 .gradle 파일을 플러그인으로 만든다(precompiled script plugin).
+    // 파일 이름(corp.java-conventions.gradle)이 플러그인 ID 가 된다.
+    // 이 플러그인을 적용하면 java-gradle-plugin 도 함께 적용된다.
+    id 'groovy-gradle-plugin'
+    // gradle publish 로 저장소에 배포한다. java-gradle-plugin 과 함께 쓰면 플러그인 마커 아티팩트도 배포된다.
+    id 'maven-publish'
+}
+
+// 배포 좌표. 플러그인 JAR 파일은 com/example/build/corp-conventions/1.0.0 에 배포된다.
+group = 'com.example.build'
+version = '1.0.0'
+
+repositories {
+    // 플러그인 스크립트가 다른 커뮤니티 플러그인을 쓸 때 받을 저장소.
+    gradlePluginPortal()
+}
+
+publishing {
+    repositories {
+        // 실습에서는 사내 저장소 대신 폴더 하나(../repo)를 Maven 저장소로 쓴다.
+        // gradle publish 를 실행하면 publishCorp… 태스크가 이 저장소에 배포한다.
+        maven {
+            name = 'corp'
+            url = layout.projectDirectory.dir('../repo')
+        }
+    }
+}

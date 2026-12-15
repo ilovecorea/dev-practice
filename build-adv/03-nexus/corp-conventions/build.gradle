@@ -1,0 +1,31 @@
+// corp-conventions/build.gradle
+// 기관 convention plugin을 만들어 Nexus의 maven-releases 에 배포하는 빌드.
+plugins {
+    // src/main/groovy 의 .gradle 파일을 플러그인으로 만든다.
+    // java-gradle-plugin 도 함께 적용되어, maven-publish 와 쓰면 플러그인 마커 아티팩트도 배포된다.
+    id 'groovy-gradle-plugin'
+    id 'maven-publish'
+}
+
+group = 'com.example.build'
+version = '1.0.0'
+
+// 이 빌드 자신이 쓰는 저장소. 플러그인을 만드는 데 필요한 것은 Gradle에 들어 있다.
+repositories {
+    gradlePluginPortal()
+}
+
+// 3편에서 배포 저장소를 2편의 폴더(../repo)에서 Nexus로 바꿨다.
+publishing {
+    repositories {
+        maven {
+            // 이 저장소를 nexus 라고 불러라. 계정 속성 이름도 이 이름에서 정해진다.
+            name = 'nexus'
+            url = 'http://localhost:8081/repository/maven-releases/'
+            // 실습용 Nexus가 https를 쓰지 않아서 http 주소를 허용한다.
+            allowInsecureProtocol = true
+            // 계정은 Gradle 속성 nexusUsername, nexusPassword 에서 읽어라.
+            credentials(PasswordCredentials)
+        }
+    }
+}

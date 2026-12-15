@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <!-- 클래스 하나와 리소스 파일 하나만 있는 실습 프로젝트다. -->
+  <groupId>com.example.repro</groupId>
+  <artifactId>repro-app</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <!-- 컴파일 대상 버전. 빌드에 쓴 JDK(21 또는 25)와 관계없이 같은 클래스 파일이 나오게 고정한다. -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <!--
+      project.build.outputTimestamp 는 적지 않았다. Maven 3.10 의 기본 POM 에
+      1980-02-01T00:00:00Z 가 들어 있어 JAR 안의 파일 시각이 그 값으로 고정된다.
+      Maven 3.9 이하에서는 아래 줄을 직접 적어야 같은 JAR 가 나온다.
+      <project.build.outputTimestamp>2026-12-13T00:00:00Z</project.build.outputTimestamp>
+    -->
+  </properties>
+</project>

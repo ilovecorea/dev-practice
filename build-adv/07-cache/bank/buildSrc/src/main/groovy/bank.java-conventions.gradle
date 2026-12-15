@@ -1,0 +1,38 @@
+// 모든 모듈이 적용하는 공통 설정(convention plugin). 플러그인 ID는 파일 이름에서 정해진다.
+plugins {
+    // api 와 implementation 을 나눠 쓸 수 있는 java-library 플러그인
+    id 'java-library'
+}
+
+group = 'com.example.bank'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    // 컴파일과 테스트는 JDK 25 로 실행한다.
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // Maven 의 maven.compiler.release 21 과 같은 설정
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // JUnit 버전은 BOM 으로 맞춘다.
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Gradle 9 에서는 JUnit Platform launcher 를 직접 선언해야 한다.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    // JUnit Platform(JUnit 5 이상)으로 테스트를 찾아 실행한다.
+    useJUnitPlatform()
+}

@@ -1,0 +1,12 @@
+// 루트 프로젝트 이름과 함께 빌드할 모듈 목록
+rootProject.name = 'bank'
+include 'common'
+include 'customer'
+include 'account'
+include 'deposit'
+include 'interest'
+include 'transfer'
+include 'fee'
+include 'batch'
+include 'report'
+include 'api'

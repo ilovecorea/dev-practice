@@ -1,0 +1,10 @@
+m2*/
+gh*/
+mw*/
+gradle-home/
+export/
+build/
+target/
+.gradle/
+*.orig
+dist/files/

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  deposit-app/pom.xml : 기관 공통 부모 POM(corp-parent)을 상속하는 업무 프로젝트.
+  플러그인을 하나도 적지 않았지만, 부모 POM 의 enforcer 플러그인이 실행되고
+  나머지 플러그인도 부모 POM 에 고정한 버전으로 실행된다.
+  먼저 ../corp-parent 에서 mvn install 을 실행해 부모 POM 을 로컬 저장소에 설치해야 빌드할 수 있다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <!-- corp-parent 1.0.0 의 설정을 물려받는다. -->
+    <groupId>com.example.build</groupId>
+    <artifactId>corp-parent</artifactId>
+    <version>1.0.0</version>
+    <!--
+      비워 두면 부모 POM 을 폴더에서 찾지 않고 저장소에서 찾는다.
+      적지 않으면 기본값 ../pom.xml 이 적용되어 Maven 이 상위 폴더부터 찾는다.
+    -->
+    <relativePath/>
+  </parent>
+  <!-- groupId 와 version 은 상속되지만, 업무 프로젝트에는 자기 그룹과 버전을 적는다. -->
+  <groupId>com.example.deposit</groupId>
+  <artifactId>deposit-app</artifactId>
+  <version>1.0</version>
+
+  <dependencies>
+    <!-- 버전은 부모 POM 의 dependencyManagement 에서 가져온다(commons-text 1.15.0, JUnit 6.1.3). -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-text</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

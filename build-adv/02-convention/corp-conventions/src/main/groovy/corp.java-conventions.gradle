@@ -1,0 +1,37 @@
+// corp-conventions/src/main/groovy/corp.java-conventions.gradle
+// corp.java-conventions 플러그인의 내용. 업무 프로젝트가 이 플러그인을 적용하면 아래 설정이 모두 적용된다.
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        // Java 25 툴체인으로 컴파일하고 테스트한다.
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // 소스 파일을 UTF-8 로 읽는다.
+    options.encoding = 'UTF-8'
+}
+
+// Maven Central 에서 의존성을 받는다.
+// 글의 "저장소 설정 일원화"에서 다루듯, 업무 프로젝트가 FAIL_ON_PROJECT_REPOS 를 쓰면 이 블록 때문에 빌드가 실패한다.
+// 그래서 1.1.0 에서는 이 블록을 지우고, 저장소는 업무 프로젝트의 settings.gradle 에서만 정한다.
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 모든 프로젝트에 JUnit 6.1.3 테스트 의존성을 추가한다. BOM(platform)으로 JUnit 모듈 버전을 맞춘다.
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Gradle 이 JUnit Platform 으로 테스트를 실행할 때 필요한 런처.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    // JUnit Platform 으로 테스트를 실행한다.
+    useJUnitPlatform()
+}

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 부모 POM. 모듈 목록과 모든 모듈이 함께 쓰는 설정을 둔다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.bank</groupId>
+  <artifactId>bank-parent</artifactId>
+  <version>1.0.0</version>
+  <!-- 부모 POM 자체는 결과물(JAR)을 만들지 않는다. -->
+  <packaging>pom</packaging>
+
+  <!-- 함께 빌드할 모듈. Maven 은 모듈 사이의 의존 관계를 보고 빌드 순서를 다시 정한다. -->
+  <modules>
+    <module>common</module>
+    <module>customer</module>
+    <module>account</module>
+    <module>deposit</module>
+    <module>interest</module>
+    <module>transfer</module>
+    <module>fee</module>
+    <module>batch</module>
+    <module>report</module>
+    <module>api</module>
+  </modules>
+
+  <properties>
+    <!-- javac 의 release 옵션. Java 21 API 와 클래스 파일 형식으로 컴파일한다. -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <!-- 소스 파일 인코딩. 지정하지 않으면 실행하는 PC의 기본 인코딩을 쓴다. -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <!-- JUnit 모듈들의 버전을 BOM 하나로 맞춘다. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>6.1.3</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <!-- 모든 모듈의 테스트에서 JUnit Jupiter 를 쓴다. 버전은 위의 BOM 에서 정해진다. -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <!-- 플러그인 버전을 Maven 3.10.2 의 기본 버전으로 고정한다.
+       고정하지 않으면 Maven 버전마다 다른 플러그인 버전이 쓰여 빌드 캐시의 키도 달라질 수 있다. -->
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-clean-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.7.0</version></plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+        <plugin><artifactId>maven-install-plugin</artifactId><version>3.2.0</version></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

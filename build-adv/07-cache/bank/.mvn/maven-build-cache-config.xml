@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven 빌드 캐시 확장의 설정 파일.
+     이 파일이 없으면 확장은 기본 설정으로 동작하고, -DskipTests 로 테스트를 건너뛴 빌드의 결과물을
+     테스트를 실행할 빌드에도 재사용한다. 아래 reconcile 설정이 그 재사용을 막는다. -->
+<cache xmlns="http://maven.apache.org/BUILD-CACHE-CONFIG/1.4.0"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://maven.apache.org/BUILD-CACHE-CONFIG/1.4.0 https://maven.apache.org/xsd/build-cache-config-1.4.0.xsd">
+  <configuration>
+    <enabled>true</enabled>
+    <!-- 기본 알고리즘 XX 는 가장 빠르지만 암호학적 해시가 아니므로, 공식 설정 예제를 따라 SHA-256 을 쓴다. -->
+    <hashAlgorithm>SHA-256</hashAlgorithm>
+  </configuration>
+  <executionControl>
+    <reconcile>
+      <plugins>
+        <!-- Surefire 의 건너뛰기 속성을 캐시에 저장된 값과 비교한다.
+             skipValue 는 플러그인 실행을 건너뛰게 하는 값이다. 그래서 테스트를 실행한 빌드의 결과물은
+             -DskipTests 빌드에서 재사용하지만, 테스트를 건너뛴 빌드의 결과물은 테스트를 실행하는 빌드에서
+             재사용하지 않고 다시 빌드한다. -->
+        <plugin artifactId="maven-surefire-plugin" goal="test">
+          <reconciles>
+            <reconcile propertyName="skip" skipValue="true"/>
+            <reconcile propertyName="skipExec" skipValue="true"/>
+            <reconcile propertyName="skipTests" skipValue="true"/>
+            <reconcile propertyName="testFailureIgnore" skipValue="true"/>
+          </reconciles>
+        </plugin>
+      </plugins>
+    </reconcile>
+  </executionControl>
+</cache>

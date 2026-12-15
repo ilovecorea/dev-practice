@@ -1,0 +1,37 @@
+<!-- settings.xml -->
+<!--
+  Maven이 모든 저장소 요청을 Nexus 그룹(maven-public)으로 보내게 하는 설정.
+  사용자 홈의 ~/.m2/settings.xml 에 두거나, 실습처럼 -s settings.xml 로 지정한다.
+  계정과 비밀번호는 파일에 적지 않고 환경 변수 NEXUS_USER, NEXUS_PASSWORD 에서 읽는다.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+  <!-- id 가 같은 미러나 배포 저장소에 접속할 때 이 계정을 써라. -->
+  <servers>
+    <!-- 미러(nexus)에 접속할 때 쓰는 계정 -->
+    <server>
+      <id>nexus</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+    <!-- 부모 POM의 distributionManagement 에 적은 릴리스 배포 저장소 -->
+    <server>
+      <id>nexus-releases</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+    <!-- 스냅숏 배포 저장소 -->
+    <server>
+      <id>nexus-snapshots</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+  </servers>
+  <mirrors>
+    <!-- 모든 저장소(*)에 보내는 요청을 maven-public 그룹으로 보내라. POM에 적힌 저장소도 포함된다. -->
+    <mirror>
+      <id>nexus</id>
+      <mirrorOf>*</mirrorOf>
+      <url>http://localhost:8081/repository/maven-public/</url>
+    </mirror>
+  </mirrors>
+</settings>

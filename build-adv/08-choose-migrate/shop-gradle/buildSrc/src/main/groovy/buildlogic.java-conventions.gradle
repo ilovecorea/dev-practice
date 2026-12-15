@@ -1,0 +1,49 @@
+// gradle init 이 부모 POM 에서 만든 convention plugin 을 고친 파일. 두 모듈이 모두 적용한다.
+// 고친 곳: mavenLocal() 삭제, JUnit BOM 과 launcher 추가, sourceCompatibility 1.8 대신 release 21, useJUnitPlatform()
+plugins {
+    id 'java-library'
+    // 뒤에서 POM 을 만들 때(generatePomFileForMavenPublication) 쓴다.
+    id 'maven-publish'
+}
+
+repositories {
+    // gradle init 이 넣은 mavenLocal() 은 뺐다. 로컬 저장소는 PC마다 내용이 달라 빌드 결과가 바뀔 수 있다.
+    maven {
+        url = uri('https://repo.maven.apache.org/maven2/')
+    }
+}
+
+dependencies {
+    // Maven 부모 POM 의 junit-bom import 와 같은 설정
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    // Gradle 9 에서는 JUnit Platform launcher 를 직접 선언해야 한다.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+group = 'com.example.shop'
+version = '1.0.0'
+
+// gradle init 이 만든 그대로 둔 블록. Maven 이 읽을 수 있는 POM 을 만든다.
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from(components.java)
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    // Maven 의 maven.compiler.release 21 과 같은 설정
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    // 없으면 JUnit 5 이상의 테스트를 찾지 못하고, Gradle 9 는 빌드를 실패로 처리한다.
+    useJUnitPlatform()
+}

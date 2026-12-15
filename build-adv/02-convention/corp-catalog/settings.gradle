@@ -1,0 +1,2 @@
+// corp-catalog/settings.gradle : 기관 공통 버전 카탈로그를 담는 독립 빌드.
+rootProject.name = 'corp-catalog'

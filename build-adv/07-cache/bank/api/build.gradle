@@ -1,0 +1,10 @@
+// api 모듈의 빌드 파일. 공통 설정은 bank.java-conventions 에 있다.
+plugins {
+    id 'bank.java-conventions'
+}
+
+// 이 모듈이 직접 의존하는 모듈
+dependencies {
+    api project(':report')
+    api project(':transfer')
+}

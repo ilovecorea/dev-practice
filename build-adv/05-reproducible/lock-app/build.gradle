@@ -1,0 +1,39 @@
+plugins {
+    // run 태스크로 Main 을 실행해 어느 버전의 rate-util 이 쓰였는지 출력한다.
+    id 'application'
+}
+
+group = 'com.example.lock'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    // 동적 버전. 저장소를 조회해 1.x 가운데 가장 높은 버전을 고른다.
+    // 새 버전이 배포되면 같은 소스에서도 다른 버전으로 빌드되므로 아래 잠금으로 고정한다.
+    implementation 'com.example.lock:rate-util:1.+'
+}
+
+application {
+    mainClass = 'com.example.lock.app.Main'
+}
+
+// 의존성 버전을 고정하는 방법은 두 가지이고, Gradle 은 둘을 함께 켜면
+// "Both dependency locking and fail on dynamic versions are enabled" 오류로 빌드를 멈춘다.
+// 그래서 기본은 잠금을 켜고, -PbanDynamic 을 붙였을 때만 잠금 대신 동적 버전 금지를 켠다.
+if (!providers.gradleProperty('banDynamic').isPresent()) {
+    dependencyLocking {
+        // 프로젝트의 모든 의존성 구성(compileClasspath, runtimeClasspath 등)을 잠금 대상으로 삼아라.
+        // 잠금 파일(gradle.lockfile)은 `./gradlew dependencies --write-locks` 로 만들고 소스와 함께 커밋한다.
+        lockAllConfigurations()
+    }
+} else {
+    // 잠금 파일 대신 동적 버전 자체를 금지한다. 1.+ 를 쓴 이 프로젝트는 일부러 실패한다.
+    configurations.configureEach {
+        resolutionStrategy.failOnDynamicVersions()
+    }
+}

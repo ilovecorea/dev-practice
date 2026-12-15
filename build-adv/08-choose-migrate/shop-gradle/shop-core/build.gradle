@@ -1,0 +1,35 @@
+// shop-core 모듈. gradle init 이 만든 의존성 부분에 리소스 필터링과 테스트 제외를 더했다.
+plugins {
+    id 'buildlogic.java-conventions'
+}
+
+dependencies {
+    // Maven 의 exclusions 를 gradle init 이 exclude 로 옮겼다. 정확히 같은 동작은 아니라는 TODO 가 붙어 있다.
+    api(libs.org.apache.commons.commons.text) {
+        // TODO: This exclude was sourced from a POM exclusion and is NOT exactly equivalent, see: https://docs.gradle.org/9.9.3/userguide/build_init_plugin.html#sec:pom_maven_conversion
+        exclude(group: 'org.apache.commons', module: 'commons-lang3')
+    }
+    api libs.org.apache.commons.commons.lang3
+}
+
+description = 'shop-core'
+
+// Maven 의 prod 프로필 대신 Gradle 속성을 쓴다. -Papp.env=prod 를 붙이면 prod, 없으면 local 이다.
+def appEnv = providers.gradleProperty('app.env').orElse('local')
+
+// Maven 의 리소스 필터링(<filtering>true</filtering>)을 옮긴 설정
+tasks.named('processResources') {
+    // expand 는 Groovy 템플릿 문법으로 ${...} 를 바꾸므로, Maven 리소스의 ${project.version}, ${app.env} 를 그대로 쓸 수 있다.
+    def props = [project: [version: project.version], app: [env: appEnv.get()]]
+    // 값이 바뀌면 태스크를 다시 실행하도록 입력으로 등록한다.
+    inputs.properties([version: project.version, env: appEnv.get()])
+    // 다른 리소스 파일은 바꾸지 않도록 필터링할 파일만 지정한다.
+    filesMatching('app.properties') {
+        expand(props)
+    }
+}
+
+// Maven Surefire 의 excludes 를 옮긴 설정. Gradle 은 컴파일된 클래스 파일 이름으로 거르므로 *.class 로 적는다.
+tasks.named('test') {
+    exclude '**/*SlowTest.class'
+}
