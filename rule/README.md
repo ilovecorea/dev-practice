@@ -43,7 +43,9 @@ docker compose logs oracle | grep READY
 docker exec -i rule-oracle sqlplus -s / as sysdba < db/01_create_user.sql
 ```
 
-나머지 SQL 파일은 번호 순서대로 `rulebook` 계정으로 실행합니다. `19`, `22`, `23` 번만 `01` 번처럼 `/ as sysdba` 로 실행합니다. 파일마다 맨 위 주석에 쓰는 편과 실행 계정이 적혀 있습니다.
+나머지 SQL 파일은 번호 순서대로 `rulebook` 계정으로 실행합니다. 이름에 `query` 가 들어간 파일은 결과를 조회하는 SQL이므로 건너뛰어도 됩니다. 이름에 `reset` 이나 `drop` 이 들어간 파일은 그 편의 테이블, 데이터, 계정을 지웁니다. 그래서 그 편을 처음부터 다시 실습할 때만 실행합니다.
+
+`19`, `22`, `23` 번은 `01` 번처럼 `/ as sysdba` 로 실행합니다. 파일마다 맨 위 주석에 쓰는 편과 실행 계정이 적혀 있습니다.
 
 ```bash
 docker exec -i rule-oracle sqlplus -s rulebook/rulebook123@localhost:1521/FREEPDB1 < db/02_reg_tables.sql
