@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- build.gradle, settings.gradle 과 같은 구성을 Maven 으로 적은 집계 pom 이다. 두 도구 가운데 하나만 골라 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 모듈 pom 은 이 pom 을 부모로 삼아 Spring Boot 4.2.0 의 의존성 관리와 플러그인 설정을 물려받는다. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example.core</groupId>
+    <artifactId>core-practice</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <java.version>25</java.version>
+    </properties>
+
+    <!-- 공통, 업무(계좌), 온라인, 배치 모듈. 의존 방향은 online, batch 에서 account, account 에서 common 이다. -->
+    <modules>
+        <module>core-common</module>
+        <module>core-account</module>
+        <module>core-online</module>
+        <module>core-batch</module>
+    </modules>
+</project>

@@ -1,0 +1,7 @@
+apply plugin: 'org.springframework.boot'
+
+dependencies {
+    implementation project(':core-account')
+    implementation 'org.springframework.boot:spring-boot-starter'
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc17'
+}

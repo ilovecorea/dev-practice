@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 로그 한 줄에 시각, 수준, 거래 고유번호(MDC), 로거, 계좌번호를 가린 메시지를 남긴다. -->
+<configuration>
+    <conversionRule conversionWord="maskedMsg" class="com.example.core.online.MaskingConverter"/>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%X{guid:--}] %logger{36} : %maskedMsg%n</pattern>
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

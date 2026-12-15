@@ -1,0 +1,3 @@
+rootProject.name = 'core-practice'
+
+include 'core-common', 'core-account', 'core-online', 'core-batch'
