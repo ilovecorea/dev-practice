@@ -1,0 +1,39 @@
+// 11편 변환 전 프로젝트(Spring Boot 2.7.18). 루트 빌드에 들어 있지 않다.
+// Gradle 9 로는 빌드할 수 없으므로, 이 폴더의 Wrapper(Gradle 8.14.3)와 Java 17 로 실행한다.
+//   JAVA_HOME=<Temurin 17 경로> ./gradlew test
+// 「OpenRewrite 설정」 절의 플러그인과 레시피 설정까지 넣어 두었다. ./gradlew rewriteDryRun 으로 바로 미리 볼 수 있다.
+// rewriteRun 은 이 폴더의 파일을 직접 고치므로, 폴더를 복사한 뒤 복사본에서 실행한다.
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.0.15.RELEASE'
+	id 'org.openrewrite.rewrite' version '7.39.0'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+sourceCompatibility = '17'
+
+repositories {
+	mavenCentral()
+}
+
+rewrite {
+	activeRecipe('org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0')
+}
+
+dependencies {
+	rewrite 'org.openrewrite.recipe:rewrite-spring:6.37.1'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	runtimeOnly 'com.h2database:h2'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.security:spring-security-test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

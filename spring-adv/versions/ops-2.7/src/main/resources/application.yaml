@@ -1,0 +1,5 @@
+server:
+  port: 8089
+app:
+  payment:
+    url: https://pay.example.com

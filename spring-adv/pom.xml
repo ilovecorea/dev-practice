@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Spring Boot 실습 고급 편별 프로젝트를 한 번에 빌드하는 집계 pom 이다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 편별 pom 은 이 pom 을 부모로 삼아 Spring Boot 4.2.0 의 의존성 관리와 플러그인 설정을 물려받는다. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>spring-adv-practice</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <java.version>25</java.version>
+    </properties>
+
+    <modules>
+        <module>ch01-actuator</module>
+        <module>ch02-observability</module>
+        <module>ch03-virtual-thread</module>
+        <module>ch04-pool</module>
+        <module>ch05-startup</module>
+        <module>ch06-native</module>
+        <module>ch07-container</module>
+        <!-- 8편은 글과 같은 집계 pom(shop) 아래에 core, infra, app 모듈이 있다. -->
+        <module>ch08-structure</module>
+        <module>ch09-modulith</module>
+        <module>ch10-ops-security</module>
+        <!-- 11편은 변환 후(4.2) 프로젝트만 넣는다. 변환 전(2.7)은 Java 17로 따로 빌드한다. -->
+        <module>ch11-upgrade/after-4.2</module>
+    </modules>
+</project>

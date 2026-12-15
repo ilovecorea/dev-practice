@@ -1,0 +1,26 @@
+# 빌드 결과물
+build/
+target/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# 실습 중 만드는 파일
+application/
+logs/
+*.log
+*.hprof
+*.aot
+*.jsa
+aot.before
+aot.after
+trace.json
+h.json
+
+# 10편 설정 트리의 실제 비밀값 파일(*.example 만 저장소에 둔다)
+ch10-ops-security/secrets/**/api-key
+ch10-ops-security/secrets/**/password
+
+# 편집기
+.idea/
+.vscode/
+*.iml

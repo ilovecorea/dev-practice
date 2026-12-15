@@ -1,0 +1,31 @@
+// 10편 「버전별 차이」의 Spring Boot 2.7 앱(SecurityConfig 와 Security 스타터를 뺐다). 루트 빌드에 들어 있지 않다.
+// 2.7 플러그인은 Gradle 9 에서 동작하지 않으므로 이 폴더의 Wrapper(Gradle 8.14.3)와 Java 17 로 실행한다.
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '2.7.18'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}

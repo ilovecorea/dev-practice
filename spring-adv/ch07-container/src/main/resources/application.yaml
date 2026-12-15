@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    # 글의 pool-pg 컨테이너(호스트 포트 5434)에 연결한다.
+    url: jdbc:postgresql://localhost:5434/shop
+    username: app
+    password: app
+server:
+  port: 8083
+management:
+  endpoints:
+    web:
+      exposure:
+        # 풀 지표를 보려고 metrics 를 공개한다.
+        include: health,metrics
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%25.25thread] %-20.20logger{0} : %msg%n"

@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: demo
+server:
+  port: 8083
+downstream:
+  # 외부 호출 대상. 같은 jar 를 8084 포트로 띄운 하위 서비스다.
+  url: http://localhost:8084
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%25.25thread] %-20.20logger{0} : %msg%n"

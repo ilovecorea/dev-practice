@@ -1,0 +1,39 @@
+// 루트 프로젝트는 소스가 없고, 편별 하위 프로젝트에 공통 설정만 준다.
+plugins {
+    // build, clean 같은 기본 작업을 루트에도 만든다. 아래에서 8편 포함 빌드의 작업을 연결한다.
+    id 'base'
+    // 플러그인 버전은 여기에서 한 번만 정하고, 편별 build.gradle 에서는 버전 없이 적용한다.
+    id 'org.springframework.boot' version '4.2.0' apply false
+    id 'io.spring.dependency-management' version '1.1.7' apply false
+    id 'org.graalvm.buildtools.native' version '1.1.18' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'com.example'
+    version = '0.0.1-SNAPSHOT'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+}
+
+// 루트에서 ./gradlew build 나 clean 을 실행하면 8편 포함 빌드의 세 모듈도 함께 실행한다.
+def structure = gradle.includedBuild('ch08-structure')
+tasks.named('build') {
+    dependsOn structure.task(':core:build'), structure.task(':infra:build'), structure.task(':app:build')
+}
+tasks.named('clean') {
+    dependsOn structure.task(':core:clean'), structure.task(':infra:clean'), structure.task(':app:clean')
+}

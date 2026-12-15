@@ -1,0 +1,29 @@
+// 11편 변환 후 프로젝트(Spring Boot 4.2.0). OpenRewrite 로 2.7 에서 4.0 으로 올린 뒤 4.2.0 으로 맞춘 최종 상태다.
+// 글과 다른 점: 루트 빌드의 하위 프로젝트라서 플러그인 버전은 루트 build.gradle 에 있고,
+// 글의 sourceCompatibility = '17' 은 Gradle 9 에서 지원하지 않아 컴파일 옵션 --release 17 로 바꿨다.
+plugins {
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
+}
+
+// 글의 명령(java -jar build/libs/legacy-0.0.1-SNAPSHOT.jar)과 같은 jar 이름을 쓴다.
+base {
+	archivesName = 'legacy'
+}
+
+// Java 17 용 바이트코드로 컴파일한다(글의 sourceCompatibility = '17' 과 같은 목적).
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	runtimeOnly 'com.h2database:h2'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+}

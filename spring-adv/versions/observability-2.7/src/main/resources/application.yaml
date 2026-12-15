@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: order
+  sleuth:
+    sampler:
+      # 모든 요청을 추적한다.
+      probability: 1.0
+server:
+  port: 8081
+inventory:
+  url: http://localhost:8082
+logging:
+  pattern:
+    # 로그에 추적 ID 와 스팬 ID 를 넣는다. 2.7 의 Sleuth 도 MDC 의 traceId, spanId 를 채운다.
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-20.20logger{0} [%X{traceId:-},%X{spanId:-}] %msg%n"

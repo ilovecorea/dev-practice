@@ -1,0 +1,24 @@
+# 2편 「추적 전송 주소」 절: application.yaml 에서 management.opentelemetry 부분만 지운 설정.
+# java -jar build/libs/demo-0.0.1-SNAPSHOT.jar --spring.config.location=file:ne.yaml --spring.application.name=noendpoint --inventory.url=http://localhost:8081
+spring:
+  application:
+    name: order
+server:
+  port: 8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  tracing:
+    sampling:
+      probability: 1.0
+  otlp:
+    metrics:
+      export:
+        enabled: false
+inventory:
+  url: http://localhost:8082
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-20.20logger{0} [%X{traceId:-},%X{spanId:-}] %msg%n"

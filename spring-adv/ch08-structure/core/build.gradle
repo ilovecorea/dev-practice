@@ -1,0 +1,4 @@
+// core: 업무 규칙(주문, 저장소 인터페이스). 스프링 컨텍스트 외에는 의존하지 않는다.
+dependencies {
+    implementation 'org.springframework:spring-context'
+}

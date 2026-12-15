@@ -1,0 +1,26 @@
+server:
+  port: 8089
+app:
+  payment:
+    # 결제 서비스 주소는 비밀값이 아니므로 설정 파일에 적는다. API 키(app.payment.api-key)는 적지 않는다.
+    url: https://pay.example.com
+management:
+  server:
+    # Actuator 를 업무 포트(8089)와 다른 포트에 두고, 이 기계 안에서만 접속하게 한다.
+    port: 9090
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    env:
+      # 값은 ACTUATOR 역할을 가진 사용자에게만 보여 주고, 나머지에게는 ****** 로 가린다.
+      show-values: when-authorized
+      roles: ACTUATOR
+spring:
+  security:
+    user:
+      name: ops
+      roles: ACTUATOR
+      # 비밀번호(spring.security.user.password)는 환경 변수나 설정 트리로 넘긴다.

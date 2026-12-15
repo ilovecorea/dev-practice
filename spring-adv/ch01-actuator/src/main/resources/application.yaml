@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    # 글의 act-pg 컨테이너(호스트 포트 5433)에 연결한다.
+    url: jdbc:postgresql://localhost:5433/actuator
+    username: app
+    password: app
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-24.24logger{0} : %msg%n"

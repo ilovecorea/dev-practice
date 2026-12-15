@@ -1,0 +1,7 @@
+server:
+  port: 8088
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5436/shop
+    username: app
+    password: app

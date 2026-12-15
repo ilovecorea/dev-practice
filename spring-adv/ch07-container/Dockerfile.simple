@@ -1,0 +1,6 @@
+# jar 를 그대로 복사한 이미지. 코드를 고칠 때마다 jar 전체(약 25MB)가 새 레이어가 된다.
+# docker build -f Dockerfile.simple -t demo:simple .
+FROM bellsoft/liberica-openjre-debian:25-cds
+WORKDIR /application
+COPY build/libs/demo-0.0.1-SNAPSHOT.jar application.jar
+ENTRYPOINT ["java", "-jar", "application.jar"]

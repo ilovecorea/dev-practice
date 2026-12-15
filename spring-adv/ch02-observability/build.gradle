@@ -1,0 +1,25 @@
+// 2편 지표와 분산 추적 실습 앱. 같은 jar 를 주문 앱(8081)과 재고 앱(8082)으로 두 번 띄운다.
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+base {
+    archivesName = 'demo'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
+    // RestClient.Builder 빈은 이 스타터에 들어 있다. 빼면 앱이 시작되지 않는다.
+    implementation 'org.springframework.boot:spring-boot-starter-restclient'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+    testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-opentelemetry-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    // 테스트에서 Jaeger 컨테이너를 띄운다(글의 obs-jaeger 컨테이너 대신).
+    testImplementation 'org.testcontainers:testcontainers'
+    testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

@@ -1,0 +1,27 @@
+// 5편 시작 시간 줄이기 실습 앱. 4편 앱에 조건부 빈(AuditConfig)을 더했다.
+plugins {
+    id 'org.springframework.boot'
+    // 빌드할 때 빈 정의를 Java 코드로 만들어 두는 Spring AOT 플러그인. processAot 작업이 생긴다.
+    id 'org.springframework.boot.aot'
+    id 'io.spring.dependency-management'
+}
+
+base {
+    archivesName = 'demo'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// 테스트에서 AOT 로 만든 빈 정의 코드(AuditConfig__BeanDefinitions 등)를 확인하려고 테스트 클래스 경로에 넣는다.
+// Maven 은 process-aot 결과가 target/classes 에 들어가므로 따로 설정하지 않는다.
+tasks.named('test', Test) {
+    classpath += sourceSets.aot.output
+}

@@ -1,0 +1,5 @@
+// infra: core 의 저장소 인터페이스를 JDBC 로 구현한다.
+dependencies {
+    implementation project(':core')
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+}

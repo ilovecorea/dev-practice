@@ -1,0 +1,30 @@
+spring:
+  application:
+    # 4.2 앱과 구별하려고 이름을 order35 로 바꿨다. 재고 앱은 --spring.application.name=inventory35 로 실행한다.
+    name: order35
+server:
+  port: 8081
+management:
+  endpoints:
+    web:
+      exposure:
+        # 지표 엔드포인트(prometheus)를 HTTP 로 공개한다.
+        include: health,prometheus
+  tracing:
+    sampling:
+      # 모든 요청의 추적을 저장한다. 기본값은 0.1 이다.
+      probability: 1.0
+  otlp:
+    tracing:
+      # 추적을 보낼 주소. 4.0 부터 management.opentelemetry.tracing.export.otlp.endpoint 로 이름이 바뀌었다.
+      endpoint: http://localhost:4318/v1/traces
+    metrics:
+      export:
+        # 지표는 Prometheus 로 모으므로 OTLP 지표 전송은 끈다.
+        enabled: false
+inventory:
+  url: http://localhost:8082
+logging:
+  pattern:
+    # 로그에 추적 ID 와 스팬 ID 를 넣는다.
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-20.20logger{0} [%X{traceId:-},%X{spanId:-}] %msg%n"

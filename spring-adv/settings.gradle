@@ -1,0 +1,23 @@
+// Spring Boot 실습 고급 편별 프로젝트를 한 번에 빌드하는 설정이다.
+// 편 폴더 하나가 Gradle 하위 프로젝트 하나다.
+rootProject.name = 'spring-adv-practice'
+
+include 'ch01-actuator'
+include 'ch02-observability'
+include 'ch03-virtual-thread'
+include 'ch04-pool'
+include 'ch05-startup'
+include 'ch06-native'
+include 'ch07-container'
+include 'ch09-modulith'
+include 'ch10-ops-security'
+
+// 11편은 변환 전(before-2.7)과 변환 후(after-4.2)를 나눠 두었다.
+// 변환 전 2.7 프로젝트는 Gradle 9로 빌드할 수 없으므로 루트 빌드에 넣지 않는다.
+include 'ch11-upgrade-after'
+project(':ch11-upgrade-after').projectDir = file('ch11-upgrade/after-4.2')
+
+// 8편은 그 자체가 멀티 모듈 프로젝트(core, infra, app)이므로,
+// 글과 같은 settings.gradle 과 build.gradle 을 그대로 두고 포함 빌드(composite build)로 묶는다.
+// 그래서 ch08-structure 폴더 안에서도 글의 명령(./gradlew :app:bootJar 등)을 그대로 실행할 수 있다.
+includeBuild 'ch08-structure'

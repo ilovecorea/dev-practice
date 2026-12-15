@@ -1,0 +1,35 @@
+// 9편 Spring Modulith 실습 앱. 주문(order) 모듈과 재고(inventory) 모듈이 이벤트로 연결된다.
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+// 글의 명령(java -jar build/libs/shop-0.0.1-SNAPSHOT.jar)과 같은 jar 이름을 쓴다.
+base {
+    archivesName = 'shop'
+}
+
+ext {
+    set('springModulithVersion', "2.2.0")
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    // 이벤트 발행 기록(event_publication 테이블)을 JDBC 로 저장한다.
+    implementation 'org.springframework.modulith:spring-modulith-starter-jdbc'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-jdbc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+    // 실습 코드에서 더한 테스트 의존성: 글의 modulith-pg 컨테이너 대신 PostgreSQL 컨테이너를 띄운다.
+    // src/test/resources/application.yaml 의 jdbc:tc: 주소가 이 라이브러리로 컨테이너를 띄운다.
+    testImplementation 'org.testcontainers:testcontainers-postgresql'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+    }
+}

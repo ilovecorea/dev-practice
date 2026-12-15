@@ -1,0 +1,29 @@
+// 7편 컨테이너 이미지 실습 앱. 5편 앱에서 AuditConfig 를 뺐다.
+// 이미지는 이 폴더의 Dockerfile 들 또는 ./gradlew :ch07-container:bootBuildImage 로 만든다.
+// ./gradlew build 는 이미지를 만들지 않는다.
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+}
+
+// Dockerfile 이 복사하는 jar 이름(build/libs/demo-0.0.1-SNAPSHOT.jar)과 맞춘다.
+base {
+    archivesName = 'demo'
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('bootBuildImage') {
+    // 글과 같은 이미지 이름(demo:0.0.1-SNAPSHOT)을 쓴다. 기본값은 프로젝트 이름(ch07-container)이다.
+    imageName = "demo:${project.version}"
+    // Buildpacks 가 설치할 JRE 버전. 적지 않으면 툴체인 버전(25)을 따른다.
+    environment['BP_JVM_VERSION'] = '25'
+}
