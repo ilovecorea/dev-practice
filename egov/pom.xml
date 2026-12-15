@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 실습 프로젝트 두 개를 한 번에 빌드하는 묶음 설정이다. 각 프로젝트는 폴더 안에서 따로 빌드해도 된다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>egovframework.example</groupId>
+	<artifactId>egov-practice</artifactId>
+	<version>1.0.0</version>
+	<packaging>pom</packaging>
+
+	<modules>
+		<module>egov-sample</module>
+		<module>egov-batch</module>
+	</modules>
+</project>

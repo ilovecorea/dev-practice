@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/batch https://www.springframework.org/schema/batch/spring-batch.xsd">
+    <import resource="abstract/eGovBase.xml" />
+    <job id="mybatisToDelimitedJob" parent="eGovBaseJob" xmlns="http://www.springframework.org/schema/batch">
+        <step id="mybatisToDelimitedStep" parent="eGovBaseStep">
+            <tasklet>
+                <chunk reader="mybatisToDelimitedJob.mybatisToDelimitedStep.mybatisItemReader"
+                       processor="mybatisToDelimitedJob.mybatisToDelimitedStep.itemProcessor"
+                       writer="mybatisToDelimitedJob.mybatisToDelimitedStep.delimitedItemWriter"
+                       commit-interval="2" />
+            </tasklet>
+        </step>
+    </job>
+
+    <bean id="mybatisToDelimitedJob.mybatisToDelimitedStep.mybatisItemReader" class="org.egovframe.rte.bat.core.item.database.EgovMyBatisPagingItemReader" scope="step">
+		<property name="sqlSessionFactory" ref="egov.sqlSession" />
+		<property name="queryId" value="Customer.getAllCustomerCredits" />
+		<property name="pageSize" value="#{100}" />
+	</bean>
+
+    <bean id="mybatisToDelimitedJob.mybatisToDelimitedStep.delimitedItemWriter" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+        <property name="resource" value="file:./target/test-outputs/csvOutput.csv" />
+        <property name="lineAggregator">
+            <bean class="org.springframework.batch.item.file.transform.DelimitedLineAggregator">
+                <property name="delimiter" value="," />
+                <property name="fieldExtractor">
+                    <bean class="org.egovframe.rte.bat.core.item.file.transform.EgovFieldExtractor">
+                        <property name="names" value="name,credit" />
+                    </bean>
+                </property>
+            </bean>
+        </property>
+    </bean>
+    <bean id="mybatisToDelimitedJob.mybatisToDelimitedStep.itemProcessor" class="egovframework.example.bat.domain.trade.CustomerCreditIncreaseProcessor" />
+</beans>

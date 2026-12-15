@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<!-- CommandLine 실행용 context: 실행 인프라 + 전체 Job -->
+	<import resource="classpath:/egovframework/batch/context-batch-job-launcher.xml" />
+	<import resource="classpath:/egovframework/batch/job/*.xml" />
+
+</beans>

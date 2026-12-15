@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="egovframework.example.sample.service.impl.SampleMapper">
+
+	<insert id="insertSample" parameterType="egovframework.example.sample.service.SampleVO">
+<![CDATA[
+			INSERT INTO SAMPLE
+				( ID
+				  , NAME
+				  , DESCRIPTION
+				  , USE_YN
+				  , REG_USER )
+			VALUES ( #{id}
+				  , #{name}
+				  , #{description}
+				  , #{useYn}
+				  , #{regUser} )
+]]>
+	</insert>
+
+	<update id="updateSample" parameterType="egovframework.example.sample.service.SampleVO">
+<![CDATA[
+			UPDATE SAMPLE
+			SET NAME=#{name}
+				, DESCRIPTION=#{description}
+				, USE_YN=#{useYn}
+				  WHERE ID=#{id}
+]]>
+	</update>
+
+	<delete id="deleteSample" parameterType="egovframework.example.sample.service.SampleVO">
+<![CDATA[
+			DELETE FROM SAMPLE
+			WHERE ID=#{id}
+]]>
+	</delete>
+
+	<select id="selectSample" parameterType="egovframework.example.sample.service.SampleVO" resultType="egovframework.example.sample.service.SampleVO">
+<![CDATA[
+			SELECT
+				ID, NAME, DESCRIPTION, USE_YN, REG_USER
+			FROM SAMPLE
+			WHERE ID=#{id}
+]]>
+	</select>
+
+	<!-- 5편: WHERE 1=1 대신 <where> 를 쓰고, 사용 여부(USE_YN) 조건을 추가했다 -->
+	<sql id="sampleFromWhere">
+		FROM SAMPLE
+		<where>
+			<if test="searchKeyword != null and searchKeyword != ''">
+				<choose>
+					<when test="searchCondition == '0'.toString()">
+						AND ID LIKE '%' || #{searchKeyword} || '%'
+					</when>
+					<when test="searchCondition == '1'.toString()">
+						AND NAME LIKE '%' || #{searchKeyword} || '%'
+					</when>
+				</choose>
+			</if>
+			<if test="searchUseYn != null and searchUseYn != ''">
+				AND USE_YN = #{searchUseYn}
+			</if>
+		</where>
+	</sql>
+
+	<select id="selectSampleList" parameterType="egovframework.example.sample.service.SampleVO" resultType="egovframework.example.sample.service.SampleVO" timeout="30">
+<![CDATA[
+			SELECT
+				ID, NAME, DESCRIPTION, USE_YN, REG_USER
+]]>
+
+		<include refid="sampleFromWhere" />
+
+<![CDATA[
+			ORDER BY ID DESC
+			LIMIT #{recordCountPerPage} OFFSET #{firstIndex}
+]]>
+	</select>
+
+	<select id="selectSampleListTotCnt" parameterType="egovframework.example.sample.service.SampleVO" resultType="int">
+<![CDATA[
+			SELECT COUNT(*) totcnt
+]]>
+
+		<include refid="sampleFromWhere" />
+
+	</select>
+
+	<!-- 5편: 사용 여부별 게시물 수를 EgovMap 으로 받는다 -->
+	<select id="selectUseYnStats" resultType="egovMap">
+		SELECT USE_YN, COUNT(*) AS SAMPLE_COUNT
+		FROM SAMPLE
+		GROUP BY USE_YN
+		ORDER BY USE_YN
+	</select>
+
+</mapper>

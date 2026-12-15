@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 고객 SQL (altibase) -->
+<mapper namespace="Customer">
+
+	<resultMap id="result" type="egovframework.example.bat.domain.trade.CustomerCredit">
+		<result property="name" column="NAME" />
+		<result property="credit" column="CREDIT" />
+	</resultMap>
+
+	<!-- EgovMyBatisPagingItemReader 페이징 조회 (_skiprows, _pagesize) -->
+	<select id="getAllCustomerCredits" resultMap="result">
+		SELECT ID, NAME, CREDIT FROM (
+			SELECT ROWNUM AS RNUM, A.* FROM (SELECT ID, NAME, CREDIT FROM CUSTOMER ORDER BY ID) A
+			WHERE ROWNUM &lt;= #{_skiprows} + #{_pagesize}
+		) WHERE RNUM &gt; #{_skiprows}
+	</select>
+
+	<update id="updateCredit" parameterType="egovframework.example.bat.domain.trade.CustomerCredit">
+		UPDATE CUSTOMER SET CREDIT = #{credit} WHERE NAME = #{name}
+	</update>
+
+</mapper>

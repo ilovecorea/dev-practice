@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 9편: 신용 한도가 기준값 이상인 고객만 파일로 내보내는 작업.
+     Reader 와 Writer 설정은 mybatisToDelimitedJob 과 같고, Writer 의 출력 파일만 creditReport.csv 로 바꿨다.
+     실행: java -jar target/egov-batch-1.0.0.jar /egovframework/batch/context-commandline.xml creditReportJob minCredit=1000 -->
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/batch https://www.springframework.org/schema/batch/spring-batch.xsd">
+    <import resource="abstract/eGovBase.xml" />
+    <job id="creditReportJob" parent="eGovBaseJob" xmlns="http://www.springframework.org/schema/batch">
+        <step id="creditReportStep" parent="eGovBaseStep">
+            <tasklet>
+                <chunk reader="creditReportJob.reader" processor="creditReportJob.processor"
+                    writer="creditReportJob.writer" commit-interval="2" />
+                <listeners>
+                    <listener ref="creditReportJob.countListener" />
+                </listeners>
+            </tasklet>
+        </step>
+    </job>
+
+    <bean id="creditReportJob.reader" class="org.egovframe.rte.bat.core.item.database.EgovMyBatisPagingItemReader" scope="step">
+        <property name="sqlSessionFactory" ref="egov.sqlSession" />
+        <property name="queryId" value="Customer.getAllCustomerCredits" />
+        <property name="pageSize" value="#{100}" />
+    </bean>
+
+    <!-- 작업 파라미터는 작업이 실행될 때 정해지므로 scope="step" 이 필요하다 -->
+    <bean id="creditReportJob.processor" class="egovframework.example.bat.domain.trade.CreditFilterProcessor" scope="step">
+        <property name="minCredit" value="#{jobParameters['minCredit']}" />
+    </bean>
+
+    <bean id="creditReportJob.writer" class="org.springframework.batch.item.file.FlatFileItemWriter" scope="step">
+        <property name="resource" value="file:./target/test-outputs/creditReport.csv" />
+        <property name="lineAggregator">
+            <bean class="org.springframework.batch.item.file.transform.DelimitedLineAggregator">
+                <property name="delimiter" value="," />
+                <property name="fieldExtractor">
+                    <bean class="org.egovframe.rte.bat.core.item.file.transform.EgovFieldExtractor">
+                        <property name="names" value="name,credit" />
+                    </bean>
+                </property>
+            </bean>
+        </property>
+    </bean>
+
+    <bean id="creditReportJob.countListener" class="egovframework.example.bat.domain.trade.StepCountListener" />
+</beans>

@@ -1,0 +1,8 @@
+spring:
+  main:
+    banner-mode: console
+
+logging:
+  level:
+    '[org.egovframe]': INFO
+    '[egovframework]': INFO

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:p="http://www.springframework.org/schema/p"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<import resource="classpath:/egovframework/batch/context-batch-datasource.xml" />
+	<import resource="classpath:/egovframework/batch/context-batch-mapper.xml" />
+
+	<bean id="eGovBatchRunner" class="org.egovframe.rte.bat.core.launch.support.EgovBatchRunner">
+		<constructor-arg ref="jobOperator" />
+		<constructor-arg ref="jobExplorer" />
+		<constructor-arg ref="jobRepository" />
+	</bean>
+
+	<bean id="jobLauncher" class="org.springframework.batch.core.launch.support.TaskExecutorJobLauncher">
+		<property name="jobRepository" ref="jobRepository" />
+	</bean>
+
+	<!-- Job 빈을 jobRegistry 에 자동 등록 -->
+	<bean class="org.springframework.batch.core.configuration.support.JobRegistrySmartInitializingSingleton">
+		<property name="jobRegistry" ref="jobRegistry" />
+	</bean>
+
+	<!-- Batch 메타 DB 유형 · 시퀀스 Incrementer · 생성 격리수준은 Globals.DbType 으로 결정 (EgovBatchDbType) -->
+	<bean id="jobRepository" class="org.springframework.batch.core.repository.support.JobRepositoryFactoryBean"
+		p:dataSource-ref="dataSource" p:transactionManager-ref="transactionManager"
+		p:databaseType="#{T(egovframework.example.bat.jdbc.EgovBatchDbType).databaseType('${Globals.DbType}')}"
+		p:incrementerFactory="#{T(egovframework.example.bat.jdbc.EgovBatchDbType).incrementerFactory(@dataSource, '${Globals.DbType}')}"
+		p:isolationLevelForCreate="#{T(egovframework.example.bat.jdbc.EgovBatchDbType).isolationLevelForCreate('${Globals.DbType}')}" />
+
+	<bean id="jobExplorer" class="org.springframework.batch.core.explore.support.JobExplorerFactoryBean"
+		p:dataSource-ref="dataSource" p:transactionManager-ref="transactionManager" />
+
+	<bean id="jobRegistry" class="org.springframework.batch.core.configuration.support.MapJobRegistry" />
+
+	<bean id="jobOperator" class="org.springframework.batch.core.launch.support.SimpleJobOperator">
+		<property name="jobLauncher" ref="jobLauncher" />
+		<property name="jobExplorer" ref="jobExplorer" />
+		<property name="jobRepository" ref="jobRepository" />
+		<property name="jobRegistry" ref="jobRegistry" />
+	</bean>
+
+</beans>

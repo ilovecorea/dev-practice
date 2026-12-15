@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:jdbc="http://www.springframework.org/schema/jdbc"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/jdbc https://www.springframework.org/schema/jdbc/spring-jdbc.xsd">
+
+	<context:annotation-config />
+	<!-- 환경변수 · 시스템 프로퍼티가 파일 값보다 우선 -->
+	<context:property-placeholder location="classpath:/egovframework/batch/properties/globals.properties" file-encoding="UTF-8" />
+
+	<!-- Globals.DbType 으로 DataSource 선택 (hsql : 인메모리, 그 외 : 외부 DB) -->
+	<alias name="dataSource-${Globals.DbType}" alias="dataSource" />
+	<alias name="dataSource" alias="egov.dataSource" />
+	<alias name="dataSource-db" alias="dataSource-mysql" />
+	<alias name="dataSource-db" alias="dataSource-maria" />
+	<alias name="dataSource-db" alias="dataSource-postgres" />
+	<alias name="dataSource-db" alias="dataSource-oracle" />
+	<alias name="dataSource-db" alias="dataSource-tibero" />
+	<alias name="dataSource-db" alias="dataSource-altibase" />
+	<alias name="dataSource-db" alias="dataSource-cubrid" />
+	<alias name="dataSource-db" alias="dataSource-goldilocks" />
+
+	<!-- 외부 DB -->
+	<bean id="dataSource-db" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close" lazy-init="true">
+		<property name="driverClassName" value="${Globals.DriverClassName}" />
+		<property name="jdbcUrl" value="${Globals.Url}" />
+		<property name="username" value="${Globals.UserName}" />
+		<property name="password" value="${Globals.Password}" />
+		<property name="maximumPoolSize" value="10" />
+	</bean>
+
+	<!-- HSQL 인메모리 -->
+	<bean id="dataSource-hsql" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close" lazy-init="true">
+		<property name="driverClassName" value="org.hsqldb.jdbc.JDBCDriver" />
+		<property name="jdbcUrl" value="${Globals.Hsql.Url}" />
+		<property name="username" value="${Globals.Hsql.UserName}" />
+		<property name="password" value="${Globals.Hsql.Password}" />
+		<property name="maximumPoolSize" value="10" />
+	</bean>
+
+	<!-- HSQL 스키마 · 기초데이터 자동 적재 (DATABASE/hsql 사본) -->
+	<jdbc:initialize-database data-source="dataSource" enabled="#{'${Globals.DbType}' == 'hsql' and ${Globals.Hsql.AutoInit}}" ignore-failures="DROPS">
+		<jdbc:script location="classpath:/db/hsql/all_batch_ddl_hsql.sql" encoding="UTF-8" separator=";" />
+		<jdbc:script location="classpath:/db/hsql/all_batch_data_hsql.sql" encoding="UTF-8" separator=";" />
+	</jdbc:initialize-database>
+
+	<bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+		<property name="dataSource" ref="dataSource" />
+	</bean>
+
+	<bean class="org.springframework.beans.factory.config.CustomEditorConfigurer">
+		<property name="customEditors">
+			<map>
+				<entry key="int[]" value="org.springframework.batch.support.IntArrayPropertyEditor" />
+			</map>
+		</property>
+	</bean>
+
+</beans>
