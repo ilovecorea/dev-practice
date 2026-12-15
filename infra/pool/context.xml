@@ -1,0 +1,12 @@
+<!-- DB 커넥션 풀 설정. 값은 compose.yaml 의 CATALINA_OPTS 로 넘긴다 -->
+<Context>
+    <WatchedResource>WEB-INF/web.xml</WatchedResource>
+    <Resource name="jdbc/infra" auth="Container" type="javax.sql.DataSource"
+              driverClassName="oracle.jdbc.OracleDriver"
+              url="jdbc:oracle:thin:@//db:1521/FREEPDB1"
+              username="infra" password="infra123"
+              initialSize="${db.initialSize}" maxTotal="${db.maxTotal}"
+              maxIdle="${db.maxTotal}" minIdle="${db.initialSize}"
+              maxWaitMillis="${db.maxWaitMillis}"
+              validationQuery="select 1 from dual" testOnBorrow="true"/>
+</Context>

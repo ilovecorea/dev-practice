@@ -1,0 +1,31 @@
+# 10편 재해복구 실습: 주 센터 DB, 재해복구센터 DB(스트리밍 복제), 거래를 넣는 클라이언트
+x-pg: &pg
+  image: postgres:18
+  environment: &pgenv { TZ: Asia/Seoul, POSTGRES_PASSWORD: lab-only, PGPASSWORD: lab-only }
+services:
+  main:
+    <<: *pg
+    container_name: dr-main
+    hostname: main
+    volumes: [ "./main-init:/docker-entrypoint-initdb.d:ro" ]
+    networks: { lab: { ipv4_address: 10.100.0.41 } }
+  dr:
+    <<: *pg
+    container_name: dr-dr
+    hostname: dr
+    # 처음 기동할 때 주 센터 DB를 pg_basebackup 으로 복사하고, 대기(standby) 모드로 띄운다
+    entrypoint: [ "bash", "/dr-start.sh" ]
+    volumes: [ "./dr-start.sh:/dr-start.sh:ro" ]
+    depends_on: [ main ]
+    networks: { lab: { ipv4_address: 10.100.0.42 } }
+  cli:
+    build: ./writer
+    image: dr-writer:1
+    container_name: dr-cli
+    environment: { TZ: Asia/Seoul, PGPASSWORD: lab-only }
+    command: [ "sleep", "infinity" ]
+    networks: { lab: { ipv4_address: 10.100.0.20 } }
+networks:
+  lab:
+    internal: true
+    ipam: { config: [ { subnet: 10.100.0.0/24 } ] }

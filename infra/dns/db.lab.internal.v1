@@ -1,0 +1,10 @@
+$ORIGIN lab.internal.
+$TTL 30
+@    IN SOA ns.lab.internal. admin.lab.internal. (
+         2026121301 ; serial: 바꿀 때마다 올린다
+         3600 600 86400 30 )
+     IN NS  ns.lab.internal.
+ns   IN A   10.70.0.53
+web1 IN A   10.70.0.11
+web2 IN A   10.70.0.12
+www  IN A   10.70.0.11

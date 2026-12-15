@@ -1,0 +1,46 @@
+# 8편 WAS 구성 실습: Tomcat, Oracle Database Free, 부하를 거는 클라이언트. was2 는 --profile two 로 띄운다
+services:
+  db:
+    image: container-registry.oracle.com/database/free:23.26.4.0
+    container_name: pool-db
+    environment: { TZ: Asia/Seoul }
+    secrets: [ oracle_pwd ]
+    volumes: [ "./db:/opt/oracle/scripts/startup:ro" ]
+    networks: { lab: { ipv4_address: 10.80.0.41 } }
+  was:
+    build: .
+    image: pool-was:1
+    container_name: pool-was
+    hostname: was
+    environment:
+      TZ: Asia/Seoul
+      CATALINA_OPTS: >-
+        -Dhttp.maxThreads=${MAX_THREADS:-10} -Dhttp.minSpareThreads=2
+        -Dhttp.maxConnections=${MAX_CONN:-8192} -Dhttp.acceptCount=${ACCEPT:-100}
+        -Ddb.initialSize=2 -Ddb.maxTotal=${DB_MAX:-5} -Ddb.maxWaitMillis=${DB_WAIT:-3000}
+    networks: { lab: { ipv4_address: 10.80.0.31 } }
+  was2:
+    image: pool-was:1
+    container_name: pool-was2
+    hostname: was2
+    environment:
+      TZ: Asia/Seoul
+      CATALINA_OPTS: >-
+        -Dhttp.maxThreads=${MAX_THREADS:-10} -Dhttp.minSpareThreads=2
+        -Dhttp.maxConnections=${MAX_CONN:-8192} -Dhttp.acceptCount=${ACCEPT:-100}
+        -Ddb.initialSize=2 -Ddb.maxTotal=${DB_MAX:-5} -Ddb.maxWaitMillis=${DB_WAIT:-3000}
+    networks: { lab: { ipv4_address: 10.80.0.32 } }
+    profiles: [ "two" ]
+  cli:
+    image: nicolaka/netshoot:v0.15
+    container_name: pool-cli
+    environment: { TZ: Asia/Seoul }
+    command: ["sleep", "infinity"]
+    networks: { lab: { ipv4_address: 10.80.0.20 } }
+networks:
+  lab:
+    internal: true
+    ipam: { config: [ { subnet: 10.80.0.0/24 } ] }
+secrets:
+  oracle_pwd:
+    file: ../oracle_pwd.txt

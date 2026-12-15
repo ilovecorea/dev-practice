@@ -1,0 +1,40 @@
+# 11편 폐쇄망 개발 실습
+# 인터넷망: nexus-out(Maven Central 프록시)과 빌드 기계 build-out
+# 폐쇄망: nexus-in(반입한 저장소)과 빌드 기계 build-in. 폐쇄망 네트워크는 외부로 나갈 수 없다(internal: true)
+services:
+  nexus-out:
+    image: sonatype/nexus3:3.99.2
+    container_name: ag-nexus-out
+    volumes: [ "nexus-out:/nexus-data" ]
+    networks: [ internet ]
+  build-out:
+    image: maven:3.9-eclipse-temurin-25
+    container_name: ag-build-out
+    command: [ "sleep", "infinity" ]
+    working_dir: /app
+    volumes: [ "./app:/app", "./app-csv:/app-csv", "./settings-out.xml:/root/.m2/settings.xml:ro" ]
+    networks: [ internet ]
+  nexus-in:
+    image: sonatype/nexus3:3.99.2
+    container_name: ag-nexus-in
+    volumes: [ "nexus-in:/nexus-data" ]
+    networks: { closed: { ipv4_address: 10.110.0.51 } }
+    profiles: [ "closed" ]
+  build-in:
+    image: maven:3.9-eclipse-temurin-25
+    container_name: ag-build-in
+    command: [ "sleep", "infinity" ]
+    working_dir: /app
+    volumes: [ "./app:/app", "./app-csv:/app-csv", "./settings-in.xml:/root/.m2/settings.xml:ro" ]
+    networks: { closed: { ipv4_address: 10.110.0.20 } }
+    profiles: [ "closed" ]
+volumes:
+  nexus-out:
+  nexus-in:
+    external: true          # 반입 파일을 풀어 미리 만든 볼륨만 쓴다. 없으면 기동하지 않는다
+    name: airgap_nexus-in
+networks:
+  internet: {}
+  closed:
+    internal: true
+    ipam: { config: [ { subnet: 10.110.0.0/24 } ] }

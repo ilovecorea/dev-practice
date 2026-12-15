@@ -1,0 +1,34 @@
+# 9편 이중화 실습: HAProxy, Tomcat 두 대, 클라이언트. SERVER_XML 로 세션 복제를 켜고 끈다
+x-was: &was
+  build: .
+  image: ha-was:1
+  volumes: [ "./${SERVER_XML:-server-single.xml}:/usr/local/tomcat/conf/server.xml:ro" ]
+services:
+  lb:
+    image: haproxy:3.2
+    container_name: ha-lb
+    environment: { TZ: Asia/Seoul }
+    volumes: [ "./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro" ]
+    networks: { lab: { ipv4_address: 10.90.0.11 } }
+  was1:
+    <<: *was
+    container_name: ha-was1
+    hostname: was1
+    environment: { TZ: Asia/Seoul, CATALINA_OPTS: "-DjvmRoute=was1" }
+    networks: { lab: { ipv4_address: 10.90.0.31 } }
+  was2:
+    <<: *was
+    container_name: ha-was2
+    hostname: was2
+    environment: { TZ: Asia/Seoul, CATALINA_OPTS: "-DjvmRoute=was2" }
+    networks: { lab: { ipv4_address: 10.90.0.32 } }
+  cli:
+    image: nicolaka/netshoot:v0.15
+    container_name: ha-cli
+    environment: { TZ: Asia/Seoul }
+    command: ["sleep", "infinity"]
+    networks: { lab: { ipv4_address: 10.90.0.20 } }
+networks:
+  lab:
+    internal: true
+    ipam: { config: [ { subnet: 10.90.0.0/24 } ] }

@@ -1,0 +1,46 @@
+# 5편 방화벽 실습: 외부망, DMZ, 업무망, DB망과 그 사이의 방화벽
+x-node: &node
+  image: nicolaka/netshoot:v0.15
+  cap_add: [NET_ADMIN, NET_RAW]
+  environment: { TZ: Asia/Seoul }
+services:
+  fw:
+    <<: *node
+    container_name: fw
+    hostname: fw
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sleep", "infinity"]
+    networks:
+      ext: { ipv4_address: 10.51.0.254 }
+      dmz: { ipv4_address: 10.52.0.254 }
+      app: { ipv4_address: 10.53.0.254 }
+      db:  { ipv4_address: 10.54.0.254 }
+  user:
+    <<: *node
+    container_name: user
+    hostname: user
+    command: ["sh", "-c", "ip route add 10.48.0.0/12 via 10.51.0.254; sleep infinity"]
+    networks: { ext: { ipv4_address: 10.51.0.10 } }
+  web:
+    <<: *node
+    container_name: web
+    hostname: web
+    command: ["sh", "-c", "ip route add 10.48.0.0/12 via 10.52.0.254; python3 -m http.server 80 --directory /tmp"]
+    networks: { dmz: { ipv4_address: 10.52.0.10 } }
+  was:
+    <<: *node
+    container_name: was
+    hostname: was
+    command: ["sh", "-c", "ip route add 10.48.0.0/12 via 10.53.0.254; python3 -m http.server 8080 --directory /tmp"]
+    networks: { app: { ipv4_address: 10.53.0.20 } }
+  db:
+    <<: *node
+    container_name: db
+    hostname: db
+    command: ["sh", "-c", "ip route add 10.48.0.0/12 via 10.54.0.254; socat TCP-LISTEN:1521,fork,reuseaddr EXEC:cat"]
+    networks: { db: { ipv4_address: 10.54.0.30 } }
+networks:
+  ext: { internal: true, ipam: { config: [ { subnet: 10.51.0.0/24 } ] } }
+  dmz: { internal: true, ipam: { config: [ { subnet: 10.52.0.0/24 } ] } }
+  app: { internal: true, ipam: { config: [ { subnet: 10.53.0.0/24 } ] } }
+  db:  { internal: true, ipam: { config: [ { subnet: 10.54.0.0/24 } ] } }

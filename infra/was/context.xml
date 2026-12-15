@@ -1,0 +1,14 @@
+<Context>
+    <WatchedResource>WEB-INF/web.xml</WatchedResource>
+    <WatchedResource>${catalina.base}/conf/web.xml</WatchedResource>
+
+    <Resource name="jdbc/infra" auth="Container" type="javax.sql.DataSource"
+              driverClassName="oracle.jdbc.OracleDriver"
+              url="jdbc:oracle:thin:@//db:1521/FREEPDB1"
+              username="infra" password="infra123"
+              maxTotal="10" maxIdle="10" maxWaitMillis="5000"/>
+
+    <Valve className="org.apache.catalina.valves.AccessLogValve"
+           directory="logs" prefix="access" suffix=".log" rotatable="false" buffered="false"
+           pattern="%a %t &quot;%r&quot; %s rid=%{X-Request-ID}i T=%{ms}Tms"/>
+</Context>

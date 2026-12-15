@@ -1,0 +1,34 @@
+# 6편 로드밸런서 실습: 클라이언트, HAProxy, WAS 두 대
+x-was: &was
+  image: nicolaka/netshoot:v0.15
+  environment: { TZ: Asia/Seoul }
+  volumes: [ "./app.py:/app.py:ro" ]
+  command: ["sh", "-c", "python3 /app.py & sleep infinity"]
+services:
+  was1:
+    <<: *was
+    container_name: was1
+    hostname: was1
+    networks: { lab: { ipv4_address: 10.60.0.11 } }
+  was2:
+    <<: *was
+    container_name: was2
+    hostname: was2
+    networks: { lab: { ipv4_address: 10.60.0.12 } }
+  lb:
+    image: haproxy:3.4.9
+    container_name: lb
+    hostname: lb
+    volumes: [ "./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro" ]
+    networks: { lab: { ipv4_address: 10.60.0.10 } }
+  cli:
+    image: nicolaka/netshoot:v0.15
+    container_name: cli
+    hostname: cli
+    environment: { TZ: Asia/Seoul }
+    command: ["sleep", "infinity"]
+    networks: { lab: { ipv4_address: 10.60.0.20 } }
+networks:
+  lab:
+    internal: true
+    ipam: { config: [ { subnet: 10.60.0.0/24 } ] }

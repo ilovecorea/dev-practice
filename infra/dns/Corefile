@@ -1,0 +1,7 @@
+# 내부 도메인 lab.internal 을 db.lab.internal 파일로 응답한다. 파일은 2초마다 바뀌었는지 확인한다
+lab.internal:53 {
+    file /etc/coredns/db.lab.internal {
+        reload 2s
+    }
+    log
+}

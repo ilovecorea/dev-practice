@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- distributable: 이 앱의 세션을 클러스터의 다른 노드에 복제해도 된다는 표시 -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+  <distributable/>
+</web-app>

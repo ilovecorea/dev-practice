@@ -1,0 +1,10 @@
+<!-- 모든 저장소 요청을 Nexus의 maven-public 그룹으로 보낸다(mirrorOf *) -->
+<settings>
+  <mirrors>
+    <mirror>
+      <id>nexus</id>
+      <url>http://nexus-out:8081/repository/maven-public/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

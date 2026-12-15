@@ -1,0 +1,9 @@
+# 실습 중 만드는 비밀번호, 키, 인증서와 빌드 결과물은 저장소에 넣지 않는다
+oracle_pwd.txt
+*.key
+*.crt
+*.pem
+dns/certs/
+dns/server/
+target/
+airgap/media/

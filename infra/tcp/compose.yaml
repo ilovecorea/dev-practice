@@ -1,0 +1,22 @@
+# 4편 TCP/IP 실습: 클라이언트와 서버 두 대
+services:
+  srv:
+    image: nicolaka/netshoot:v0.15
+    container_name: tcp-srv
+    hostname: srv
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment: { TZ: Asia/Seoul }
+    command: ["sleep", "infinity"]
+    networks: { lab: { ipv4_address: 10.20.0.10 } }
+  cli:
+    image: nicolaka/netshoot:v0.15
+    container_name: tcp-cli
+    hostname: cli
+    cap_add: [NET_ADMIN, NET_RAW]
+    environment: { TZ: Asia/Seoul }
+    command: ["sleep", "infinity"]
+    networks: { lab: { ipv4_address: 10.20.0.20 } }
+networks:
+  lab:
+    internal: true
+    ipam: { config: [ { subnet: 10.20.0.0/24 } ] }
