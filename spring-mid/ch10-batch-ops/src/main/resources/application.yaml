@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/batch
+    username: app
+    password: app
+  sql:
+    init:
+      mode: always
+  batch:
+    jdbc:
+      initialize-schema: always
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-24.24logger{0} : %msg%n"

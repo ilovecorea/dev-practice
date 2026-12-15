@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: member
+  security:
+    oauth2:
+      # 웹 화면의 OIDC 로그인. 등록 이름 keycloak 은 로그인 주소(/oauth2/authorization/keycloak)와
+      # 리다이렉트 주소(/login/oauth2/code/keycloak)에 들어간다. client-secret 은 실습용 값이다.
+      client:
+        registration:
+          keycloak:
+            client-id: member-web
+            client-secret: member-web-secret
+            scope: openid, profile, email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/member
+      # API 의 JWT 검증. issuer 주소 하나로 공개 키 주소(jwks_uri)를 찾는다.
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/member

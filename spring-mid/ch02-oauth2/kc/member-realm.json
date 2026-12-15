@@ -1,0 +1,58 @@
+{
+  "realm": "member",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "USER" },
+      { "name": "ADMIN" }
+    ]
+  },
+  "users": [
+    {
+      "username": "hong",
+      "enabled": true,
+      "email": "hong@example.com",
+      "emailVerified": true,
+      "firstName": "길동",
+      "lastName": "홍",
+      "credentials": [ { "type": "password", "value": "hong1234", "temporary": false } ],
+      "realmRoles": [ "USER" ]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@example.com",
+      "emailVerified": true,
+      "firstName": "관리",
+      "lastName": "김",
+      "credentials": [ { "type": "password", "value": "admin1234", "temporary": false } ],
+      "realmRoles": [ "ADMIN" ]
+    },
+    {
+      "username": "service-account-member-batch",
+      "enabled": true,
+      "serviceAccountClientId": "member-batch",
+      "realmRoles": [ "USER" ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "member-web",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "member-web-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [ "http://localhost:18080/login/oauth2/code/keycloak" ],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "http://localhost:18080/" }
+    },
+    {
+      "clientId": "member-batch",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "member-batch-secret",
+      "standardFlowEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ]
+}

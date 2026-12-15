@@ -1,0 +1,24 @@
+# 빌드 결과물
+.gradle/
+build/
+target/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# 실습 중 만든 파일
+*.log
+c.txt
+c1.txt
+c2.txt
+ca.txt
+
+# 편집기
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+out/

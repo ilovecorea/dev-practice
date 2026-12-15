@@ -1,0 +1,6 @@
+// 7편 스케줄링과 비동기 실행: @Scheduled, @Async, 실행기 설정, MDC 전달
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

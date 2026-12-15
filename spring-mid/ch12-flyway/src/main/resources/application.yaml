@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: demo
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flyway12
+    username: app
+    password: app
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%15.15thread] %-24.24logger{0} : %msg%n"

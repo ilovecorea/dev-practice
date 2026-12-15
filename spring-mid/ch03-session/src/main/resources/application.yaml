@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: member
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      # Redis 응답을 기다리는 시간. 정하지 않으면 Redis 가 멈췄을 때 요청마다 1분씩 기다린다.
+      timeout: 2s
+      connect-timeout: 2s
+  session:
+    timeout: 10m
+    data:
+      redis:
+        # 한 Redis 를 여러 업무 시스템이 함께 쓰면 시스템마다 키 접두사를 다르게 한다.
+        namespace: member:session
+        # 사용자별 세션 조회(findByPrincipalName)를 쓰려면 indexed 저장소가 필요하다.
+        repository-type: indexed
+server:
+  port: 18081

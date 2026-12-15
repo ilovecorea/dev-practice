@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: rate
+  http:
+    serviceclient:
+      # 5편보다 응답 대기 시간을 1초로 줄였다. 재시도와 합친 전체 응답 시간을 확인하기 위해서다.
+      rate:
+        base-url: http://localhost:18090
+        read-timeout: 1s

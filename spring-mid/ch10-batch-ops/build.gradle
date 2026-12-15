@@ -1,0 +1,10 @@
+// 10편 배치 운영: 재시작, 잘못된 줄 건너뛰기, 일시적인 오류 재시도, 청크 크기와 처리기 동시 실행
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-batch-jdbc'
+	runtimeOnly 'org.postgresql:postgresql'
+	testImplementation 'org.springframework.boot:spring-boot-starter-batch-jdbc-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

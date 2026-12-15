@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: member
+  # 실습용 PostgreSQL 접속 정보다. 테스트는 Testcontainers 가 띄운 컨테이너의 주소를 대신 쓴다.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/security42
+    username: app
+    password: app
+  # 시작할 때 schema.sql 을 실행한다.
+  sql:
+    init:
+      mode: always

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: demo
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      # 메시지 값은 JSON 으로 보낸다. 값의 클래스 이름은 메시지 헤더에 들어간다.
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+    consumer:
+      auto-offset-reset: earliest
+      # 원고 "ErrorHandlingDeserializer" 절의 최종 설정이다. 역직렬화에 실패한 메시지도 오류 처리기가 받아 DLT 로 보낸다.
+      # 실제 JSON 은 spring.deserializer.value.delegate.class 에 적은 JacksonJsonDeserializer 가 읽는다.
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+        spring.json.trusted.packages: com.example.demo.order
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%20.20thread] %-20.20logger{0} : %msg%n"

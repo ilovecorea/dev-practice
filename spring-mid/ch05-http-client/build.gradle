@@ -1,0 +1,8 @@
+// 5편 RestClient 와 HTTP 인터페이스: 모의 환율 API(api 프로필)와 그 API 를 부르는 클라이언트 앱(client 프로필)
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-restclient'
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	testImplementation 'org.springframework.boot:spring-boot-starter-restclient-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}

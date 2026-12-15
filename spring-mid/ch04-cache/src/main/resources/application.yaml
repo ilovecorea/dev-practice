@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: shop
+  # 실습용 접속 정보다. 테스트는 Testcontainers 가 띄운 컨테이너의 주소를 대신 쓴다.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shop
+    username: app
+    password: app
+  # 시작할 때 schema.sql 과 data.sql 을 실행한다.
+  sql:
+    init:
+      mode: always
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2s
+server:
+  port: 18080

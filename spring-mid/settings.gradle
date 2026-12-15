@@ -1,0 +1,17 @@
+// 편마다 독립된 Spring Boot 프로젝트를 하위 프로젝트로 묶는다.
+// 루트에서 ./gradlew build 를 실행하면 모든 편을 빌드하고 테스트한다.
+// 한 편만 실행하려면 ./gradlew :ch01-security:test 처럼 프로젝트 이름을 붙인다.
+rootProject.name = 'spring-mid-practice'
+
+include 'ch01-security'
+include 'ch02-oauth2'
+include 'ch03-session'
+include 'ch04-cache'
+include 'ch05-http-client'
+include 'ch06-resilience'
+include 'ch07-scheduling'
+include 'ch08-kafka'
+include 'ch09-batch'
+include 'ch10-batch-ops'
+include 'ch11-multi-datasource'
+include 'ch12-flyway'

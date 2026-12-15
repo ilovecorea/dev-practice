@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- settings.gradle 과 같은 구성을 Maven 으로 적은 집계 pom 이다. 두 도구 가운데 하나만 골라 쓴다. -->
+<!-- 루트에서 ./mvnw verify 를 실행하면 모든 편을 빌드하고 테스트한다. 한 편만 실행하려면 -pl ch01-security 를 붙인다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Spring Boot 가 의존성 버전과 플러그인 설정을 관리한다. 편별 pom 은 이 pom 을 부모로 삼는다. -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.example</groupId>
+	<artifactId>spring-mid-practice</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<properties>
+		<java.version>25</java.version>
+	</properties>
+
+	<modules>
+		<module>ch01-security</module>
+		<module>ch02-oauth2</module>
+		<module>ch03-session</module>
+		<module>ch04-cache</module>
+		<module>ch05-http-client</module>
+		<module>ch06-resilience</module>
+		<module>ch07-scheduling</module>
+		<module>ch08-kafka</module>
+		<module>ch09-batch</module>
+		<module>ch10-batch-ops</module>
+		<module>ch11-multi-datasource</module>
+		<module>ch12-flyway</module>
+	</modules>
+</project>

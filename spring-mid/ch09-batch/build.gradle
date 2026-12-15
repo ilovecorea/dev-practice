@@ -1,0 +1,10 @@
+// 9편 Spring Batch 기초: 주문 CSV 를 읽어 수수료를 계산하고 정산 테이블에 쓰는 작업
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-batch-jdbc'
+	runtimeOnly 'org.postgresql:postgresql'
+	testImplementation 'org.springframework.boot:spring-boot-starter-batch-jdbc-test'
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
