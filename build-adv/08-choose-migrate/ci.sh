@@ -36,7 +36,7 @@ rsync -a --exclude target --exclude .mvn --exclude mvnw --exclude mvnw.cmd shop/
 gradlew_in "$TMP/conv" init --type pom --dsl groovy --overwrite > "$TMP/init.log" 2>&1 || { cat "$TMP/init.log"; fail "gradle init"; }
 has 'Maven to Gradle conversion is an incubating feature.' "$TMP/init.log"
 # gradle init 이 만든 파일 목록(글의 목록과 같아야 한다)
-(cd "$TMP/conv" && find . -type f -not -path './.gradle/*' -not -path './buildSrc/.gradle/*' -not -name pom.xml -not -path './shop-*/src/*' | sed 's#^\./##' | sort) > "$TMP/files.txt"
+(cd "$TMP/conv" && find . -type f -not -path './.gradle/*' -not -path './buildSrc/.gradle/*' -not -name pom.xml -not -path './shop-*/src/*' | sed 's#^\./##' | LC_ALL=C sort) > "$TMP/files.txt"
 cat > "$TMP/files-expected.txt" <<'EOF'
 buildSrc/build.gradle
 buildSrc/src/main/groovy/buildlogic.java-conventions.gradle
@@ -66,8 +66,18 @@ for f in settings.gradle shop-web/build.gradle buildSrc/build.gradle gradle.prop
 done
 
 echo "--- 3. 고치지 않은 변환 결과로 빌드(실패하는 것이 정상)"
-if gradlew_in "$TMP/conv" build > "$TMP/conv-build.log" 2>&1; then
-  fail "고치지 않은 변환 결과의 빌드가 성공했다"
+# 변환한 빌드는 저장소 목록 맨 앞에 mavenLocal() 을 둔다. 그래서 실패하는 단계가 Maven 로컬 저장소의 내용에 따라 다르다.
+# 3-1. 로컬 저장소가 비어 있으면(새 PC, CI) Maven Central 의 Gradle 모듈 정보(.module)를 읽고,
+#      sourceCompatibility 1.8 과 JUnit 6(Java 17 이상)이 맞지 않아 의존성 해석에서 실패한다.
+if gradlew_in "$TMP/conv" build -Dmaven.repo.local="$TMP/m2-empty" > "$TMP/conv-build-empty.log" 2>&1; then
+  fail "고치지 않은 변환 결과의 빌드가 성공했다(빈 로컬 저장소)"
+fi
+has "is only compatible with JVM runtime version 17 or newer" "$TMP/conv-build-empty.log"
+# 3-2. Maven 으로 한 번 빌드해 JUnit 이 로컬 저장소에 있으면(.module 파일 없음) 의존성 해석은 통과하고,
+#      useJUnitPlatform() 이 없어 테스트를 찾지 못해 실패한다. 글의 실습 결과는 이 경우다.
+(cd shop && "$HERE/shop/mvnw" -B -q -Dmaven.repo.local="$TMP/m2-full" test-compile) > "$TMP/m-full.log" 2>&1 || { tail -40 "$TMP/m-full.log"; fail "Maven test-compile"; }
+if gradlew_in "$TMP/conv" build -Dmaven.repo.local="$TMP/m2-full" > "$TMP/conv-build.log" 2>&1; then
+  fail "고치지 않은 변환 결과의 빌드가 성공했다(Maven 로컬 저장소)"
 fi
 has "Execution failed for task ':shop-core:test'." "$TMP/conv-build.log"
 has 'There are test sources present and no filters are applied, but the test task did not discover any tests to execute.' "$TMP/conv-build.log"
@@ -83,8 +93,9 @@ cat "$TMP/compare.log"
 has '< META-INF/maven/com.example.shop/shop-web/pom.properties' "$TMP/compare.log"
 has '< META-INF/maven/com.example.shop/shop-web/pom.xml' "$TMP/compare.log"
 [ "$(grep -c 'cafebabe00000041' "$TMP/compare.log")" -eq 4 ] || fail "클래스 파일 주 버전이 65(Java 21)가 아니다"
-has 'maven : 12-01-2026 00:00' "$TMP/compare.log"
-has 'gradle: 02-01-1980 00:00' "$TMP/compare.log"
+# unzip -l 의 날짜 형식은 macOS(MM-DD-YYYY)와 Ubuntu(YYYY-MM-DD)가 다르므로 둘 다 받는다.
+grep -qE 'maven : (12-01-2026|2026-12-01) 00:00' "$TMP/compare.log" || fail "Maven 결과물의 파일 시각이 2026-12-01 00:00 이 아니다"
+grep -qE 'gradle: (02-01-1980|1980-02-01) 00:00' "$TMP/compare.log" || fail "Gradle 결과물의 파일 시각이 1980-02-01 00:00 이 아니다"
 
 echo "--- 5. 의존성 목록, 생성한 POM, prod 값"
 mvnw_in shop dependency:tree -pl shop-core > "$TMP/tree.log" 2>&1 || { tail -40 "$TMP/tree.log"; fail "dependency:tree"; }

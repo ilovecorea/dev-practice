@@ -42,7 +42,7 @@ gradle init --type pom --dsl groovy --overwrite
 gradle --console=plain build
 ```
 
-변환한 빌드는 `Execution failed for task ':shop-core:test'.` 와 `There are test sources present and no filters are applied, but the test task did not discover any tests to execute.` 를 출력하고 실패한다. JUnit 실행 설정이 옮겨지지 않았기 때문이므로 실패하는 것이 정상이다. 컴파일할 때는 `source value 8 is obsolete` 경고도 나온다.
+변환한 빌드는 저장소 목록 맨 앞에 `mavenLocal()` 을 두므로, 실패하는 단계가 Maven 로컬 저장소(`~/.m2`)의 내용에 따라 다르다. 로컬 저장소가 비어 있으면 `sourceCompatibility` 1.8 과 JUnit 6(Java 17 이상)이 맞지 않아 `is only compatible with JVM runtime version 17 or newer` 를 출력하고 의존성 해석에서 실패한다. Maven 으로 한 번 빌드해 JUnit 이 로컬 저장소에 있으면 `Execution failed for task ':shop-core:test'.` 와 `There are test sources present and no filters are applied, but the test task did not discover any tests to execute.` 를 출력하고 실패한다. JUnit 실행 설정이 옮겨지지 않았기 때문이므로 실패하는 것이 정상이다. 컴파일할 때는 `source value 8 is obsolete` 경고도 나온다.
 
 ## 고친 Gradle 빌드와 결과물 비교
 

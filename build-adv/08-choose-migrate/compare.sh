@@ -12,7 +12,7 @@ trap 'rm -rf "$TMP"' EXIT
 status=0
 
 # 압축 파일 안의 파일 이름을 정렬해 출력한다. unzip -l 의 머리글 3줄과 빈 줄을 뺀다.
-list() { unzip -l "$1" | awk 'NR>3{print $4}' | grep -v '^$' | sort; }
+list() { unzip -l "$1" | awk 'NR>3{print $4}' | grep -v '^$' | LC_ALL=C sort; }
 
 # 비교할 결과물 쌍: 이름, Maven 결과물, Gradle 결과물, 클래스 파일 하나
 pairs=(
@@ -33,8 +33,8 @@ for p in "${pairs[@]}"; do
     status=1
   fi
   echo "--- 클래스 파일 머리(매직 넘버와 주 버전, 00000041 은 65 = Java 21)"
-  echo "maven : $(unzip -p "$m" "$cls" | head -c 8 | xxd -p)"
-  echo "gradle: $(unzip -p "$g" "$cls" | head -c 8 | xxd -p)"
+  echo "maven : $(unzip -p "$m" "$cls" | head -c 8 | od -An -tx1 | tr -d " \n")"
+  echo "gradle: $(unzip -p "$g" "$cls" | head -c 8 | od -An -tx1 | tr -d " \n")"
   echo "--- 매니페스트(maven)"
   unzip -p "$m" META-INF/MANIFEST.MF | tr -d '\r'
   echo "--- 매니페스트(gradle)"
