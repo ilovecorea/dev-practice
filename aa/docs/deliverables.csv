@@ -1,0 +1,12 @@
+산출물ID,단계,산출물,작성,검토,파일
+AA-AN-01,분석,비기능 요구사항 정의서,AA,PM,docs/01-analysis/nfr.md
+AA-DE-01,설계,아키텍처 정의서,AA,TA,docs/02-design/architecture.md
+AA-DE-02,설계,아키텍처 결정 기록,AA,PM,docs/02-design/adr
+AA-DE-03,설계,아키텍처 검증 결과 보고서,AA,PM,docs/02-design/poc-report.md
+AA-DE-04,설계,개발 표준 가이드,AA,QA,docs/02-design/dev-standard.md
+AA-DE-05,설계,공통 모듈 설계서,AA,개발 리더,docs/02-design/common-module.md
+AA-DE-06,설계,설계단계 감리 시정 조치 계획서,AA,PM,docs/02-design/audit-design-action.md
+AA-BU-01,구현,코드 리뷰 결과,AA,QA,docs/03-build/code-review.md
+AA-TE-01,시험,시스템시험 결과서 검토 의견,AA,테스터,docs/04-test/system-test-review.md
+AA-CU-01,전환,시스템 설치 결과서 검토 의견,AA,TA,docs/05-cutover/install-review.md
+AA-CU-02,전환,종료단계 감리 시정 조치 계획서,AA,PM,docs/05-cutover/audit-final-action.md

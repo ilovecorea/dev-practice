@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- build.gradle 과 같은 구성을 Maven 으로 적은 파일이다. 두 도구 가운데 하나만 골라 쓴다.
+     ./mvnw verify 는 ./gradlew build 와 같이 테스트, PMD, 산출물 검사(checkDocs)를 차례로 실행한다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>deposit-app</artifactId>
+    <version>0.1.0</version>
+
+    <properties>
+        <java.version>25</java.version>
+        <pmd.version>7.30.0</pmd.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <version>1.5.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 6편 PMD: config/pmd/ruleset.xml 의 규칙만 적용하고, 위반이 있으면 빌드를 실패시킨다.
+                 테스트 코드는 검사하지 않는다(build.gradle 의 pmdTest 끄기와 같다). -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-pmd-plugin</artifactId>
+                <version>3.28.0</version>
+                <configuration>
+                    <rulesets>
+                        <ruleset>config/pmd/ruleset.xml</ruleset>
+                    </rulesets>
+                    <includeTests>false</includeTests>
+                    <printFailingErrors>true</printFailingErrors>
+                    <linkXRef>false</linkXRef>
+                </configuration>
+                <dependencies>
+                    <dependency>
+                        <groupId>net.sourceforge.pmd</groupId>
+                        <artifactId>pmd-core</artifactId>
+                        <version>${pmd.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>net.sourceforge.pmd</groupId>
+                        <artifactId>pmd-java</artifactId>
+                        <version>${pmd.version}</version>
+                    </dependency>
+                </dependencies>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- 6편 checkDocs: AA 산출물 검사 스크립트(aa-practice/scripts)를 verify 단계에서 실행한다.
+                 스크립트가 종료 코드 1을 돌려주면 빌드가 실패한다. check-common.sh 는 Maven 이
+                 컴파일한 클래스 폴더(target/classes)를 CLASSES 로 받아 읽는다. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.8.0</version>
+                <executions>
+                    <execution>
+                        <id>checkDocs</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>bash</executable>
+                            <workingDirectory>${project.basedir}/..</workingDirectory>
+                            <environmentVariables>
+                                <CLASSES>deposit-app/target/classes</CLASSES>
+                            </environmentVariables>
+                            <arguments>
+                                <argument>-c</argument>
+                                <argument>scripts/check-nfr.sh &amp;&amp; scripts/check-trace.sh &amp;&amp; scripts/check-adr.sh &amp;&amp; scripts/check-common.sh &amp;&amp; scripts/check-poc.sh &amp;&amp; scripts/check-audit.sh &amp;&amp; scripts/check-deliverables.sh 분석 설계</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

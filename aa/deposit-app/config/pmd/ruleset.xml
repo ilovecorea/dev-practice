@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="deposit"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>개발 표준 가이드(AA-DE-04)의 예외 규칙과 로그 규칙. message에 규칙 ID를 적어 위반 메시지에 나오게 한다.</description>
+
+    <!-- LOG-01: System.out, System.err를 쓰지 않는다. -->
+    <rule ref="category/java/bestpractices.xml/SystemPrintln"
+          message="LOG-01: System.out, System.err 대신 SLF4J 로거를 쓴다."/>
+    <!-- LOG-02: printStackTrace()를 쓰지 않는다. -->
+    <rule ref="category/java/bestpractices.xml/AvoidPrintStackTrace"
+          message="LOG-02: printStackTrace() 대신 로거로 예외를 남긴다."/>
+    <!-- EXC-02: Exception, Throwable, RuntimeException을 잡지 않는다. -->
+    <rule ref="category/java/errorprone.xml/AvoidCatchingGenericException"
+          message="EXC-02: Exception, Throwable, RuntimeException을 잡지 않는다."/>
+    <!-- EXC-03: 빈 catch 블록을 두지 않는다. -->
+    <rule ref="category/java/errorprone.xml/EmptyCatchBlock"
+          message="EXC-03: 빈 catch 블록을 두지 않는다."/>
+</ruleset>

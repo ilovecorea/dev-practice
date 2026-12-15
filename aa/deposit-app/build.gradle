@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+    id 'pmd'
+    id 'org.springframework.boot' version '4.2.0'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.5.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+pmd {
+    toolVersion = '7.30.0'
+    ruleSetFiles = files('config/pmd/ruleset.xml')
+    ruleSets = []                  // 기본 규칙 대신 위 파일의 규칙만 쓴다.
+    ignoreFailures = false         // 위반이 하나라도 있으면 빌드를 실패시킨다.
+    consoleOutput = true           // 위반 내용을 콘솔에 출력한다.
+}
+
+tasks.named('pmdTest') {
+    enabled = false
+}
+
+// AA 산출물 검사 스크립트(aa-practice/scripts)를 빌드의 check 단계에서 실행한다.
+// 스크립트가 종료 코드 1을 돌려주면 빌드가 실패한다. 단계가 끝날 때마다 검사할 단계를 추가한다.
+tasks.register('checkDocs', Exec) {
+    group = 'verification'
+    description = 'AA 산출물 검사 스크립트를 실행한다.'
+    workingDir = file('..')
+    commandLine 'bash', '-c',
+            'scripts/check-nfr.sh && scripts/check-trace.sh && scripts/check-adr.sh && scripts/check-common.sh && scripts/check-poc.sh && scripts/check-audit.sh && scripts/check-deliverables.sh 분석 설계'
+    dependsOn 'classes'            // check-common.sh 는 컴파일한 클래스를 읽는다.
+}
+
+tasks.named('check') {
+    dependsOn 'checkDocs'
+}

@@ -1,0 +1,29 @@
+# 아키텍처 검증(9편): 동기 복제가 커밋 응답시간과 처리량에 주는 영향을 측정하는 프로토타입 환경.
+# Oracle AI Database Free에는 Data Guard가 없으므로, 같은 방식(커밋이 대기 DB의 확인을 기다림)으로
+# 동작하는 PostgreSQL 동기 복제를 대신 쓴다. 로컬 실습 전용이라 암호 없이(trust) 접속한다.
+services:
+  primary:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+    # 동기 복제(synchronous_standby_names)는 대기 DB가 붙은 뒤 ALTER SYSTEM으로 켠다.
+    # 처음부터 켜면 초기화 스크립트의 커밋이 아직 없는 대기 DB의 확인을 기다리며 멈춘다.
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  standby:
+    build: ./standby
+    user: postgres
+    entrypoint: ["/bin/sh", "/start-standby.sh"]
+    volumes:
+      - ./standby/start-standby.sh:/start-standby.sh:ro
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      primary:
+        condition: service_healthy

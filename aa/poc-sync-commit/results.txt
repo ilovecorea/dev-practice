@@ -1,0 +1,23 @@
+# 지연 0ms, 주 DB에서 대기 DB로 ping: round-trip min/avg/max = 0.043/0.055/0.073 ms
+synchronous_commit=local 연결=10 목표=200 TPS 거래=6000건 처리량=200.0 TPS p50=6.6ms p95=57.0ms p99=160.8ms
+synchronous_commit=local 연결=10 목표=200 TPS 거래=6000건 처리량=200.0 TPS p50=5.4ms p95=8.9ms p99=42.0ms
+synchronous_commit=local 연결=10 목표=200 TPS 거래=6000건 처리량=200.0 TPS p50=5.5ms p95=10.4ms p99=46.9ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=200.0 TPS p50=6.7ms p95=33.4ms p99=140.6ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=200.0 TPS p50=6.5ms p95=31.1ms p99=269.0ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.8 TPS p50=6.3ms p95=9.9ms p99=20.7ms
+# 지연 10ms, 주 DB에서 대기 DB로 ping: round-trip min/avg/max = 10.200/11.571/12.522 ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.9 TPS p50=16.8ms p95=20.0ms p99=25.6ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.9 TPS p50=17.2ms p95=32.3ms p99=74.8ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.9 TPS p50=17.0ms p95=32.3ms p99=83.1ms
+# 지연 30ms, 주 DB에서 대기 DB로 ping: round-trip min/avg/max = 30.102/30.977/31.886 ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.8 TPS p50=36.1ms p95=73.9ms p99=144.8ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.8 TPS p50=35.9ms p95=41.5ms p99=73.0ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=199.4 TPS p50=36.7ms p95=127.5ms p99=188.0ms
+# 지연 50ms, 주 DB에서 대기 DB로 ping: round-trip min/avg/max = 50.948/53.605/63.113 ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=152.2 TPS p50=5346.2ms p95=9105.9ms p99=9282.1ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=171.9 TPS p50=2687.1ms p95=4423.7ms p99=4784.4ms
+synchronous_commit=on 연결=10 목표=200 TPS 거래=6000건 처리량=169.8 TPS p50=2527.0ms p95=4337.2ms p99=4868.6ms
+synchronous_commit=on 연결=20 목표=200 TPS 거래=6000건 처리량=199.6 TPS p50=58.1ms p95=150.0ms p99=348.4ms
+synchronous_commit=on 연결=20 목표=200 TPS 거래=6000건 처리량=198.7 TPS p50=60.3ms p95=253.5ms p99=509.9ms
+synchronous_commit=on 연결=20 목표=200 TPS 거래=6000건 처리량=199.6 TPS p50=62.0ms p95=272.4ms p99=446.8ms
+# 지연 0ms, 주 DB에서 대기 DB로 ping: round-trip min/avg/max = 0.041/0.120/0.355 ms
