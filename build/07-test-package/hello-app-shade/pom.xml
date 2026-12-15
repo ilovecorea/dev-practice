@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  7편 "maven-shade-plugin" 절의 첫 번째 시도다. shade 플러그인에 메인 클래스만 지정했다.
+  greet-ko 와 greet-en 의 META-INF/services/greet.Greeter 가 같은 경로라서 하나만 남는다.
+  빌드는 성공하지만 경고(overlapping resource)가 출력되고, java -jar 로 실행하면 한국어 인사말만 출력된다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>hello-app</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <!-- Java 25 로 컴파일한다 -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <!-- 소스 파일의 한글이 깨지지 않게 인코딩을 UTF-8 로 고정한다 -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- 한국어, 영어 구현체. 두 라이브러리 모두 greet-api 에 의존하므로 greet-api 는 전이 의존성으로 들어온다 -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>greet-ko</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>greet-en</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <!-- 테스트 코드에서만 쓰므로 test 범위로 선언한다. surefire 가 이 의존성을 보고 JUnit Platform 으로 실행한다 -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.1.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- 플러그인 버전은 hello-app 과 같게 고정하고, 이 단계에서 바꾸는 것은 아래 <plugins> 뿐이다 -->
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+        <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version></plugin>
+        <plugin><artifactId>maven-shade-plugin</artifactId><version>3.6.2</version></plugin>
+        <plugin><artifactId>maven-install-plugin</artifactId><version>3.1.4</version></plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <artifactId>maven-shade-plugin</artifactId>
+        <executions>
+          <execution>
+            <!-- package 단계에서 일반 JAR 파일을 만든 뒤, 의존성 클래스를 풀어 넣은 JAR 파일로 바꾼다 -->
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <transformers>
+                <!-- shade 플러그인이 새로 만드는 매니페스트 파일에 Main-Class 를 적는다 -->
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>app.Main</mainClass>
+                </transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

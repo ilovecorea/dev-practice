@@ -1,0 +1,2 @@
+// 표 3의 5번: platform 으로 egovframe-rte-root 와 spring-boot-dependencies 를 가져온다. Gradle 은 6.2.19 를 6.2.19-egov.2 보다 높은 버전으로 보고 6.2.19 를 고른다.
+rootProject.name = 'g-platform'

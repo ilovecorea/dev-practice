@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- m-app-version 에서 BOM 선언을 지웠다. util 의 버전을 정할 곳이 없어 POM 을 읽는 단계에서 실패한다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>m-app</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- 버전이 없고 BOM 도 없다. 오류 메시지의 줄 번호(line 19)가 아래 <dependency> 를 가리킨다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>util</artifactId>
+    </dependency>
+  </dependencies>
+</project>

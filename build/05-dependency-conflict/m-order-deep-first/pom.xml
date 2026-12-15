@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  같은 깊이의 선언 순서 실습: lib-deep 을 먼저 선언하면 util:2.0 이 선택된다.
+  lib-near(util:1.0)와 lib-deep(util:2.0)을 직접 선언하므로 두 util 은 모두 깊이 2에 있다.
+  Maven 은 먼저 선언한 의존성 쪽의 util 을 고른다. 트리만 확인하므로 소스 코드는 없다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>m-order-deep-first</artifactId>
+  <version>1.0</version>
+
+  <dependencies>
+    <!-- 먼저 선언한 의존성이다. 이쪽의 util 버전이 선택된다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-deep</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <!-- 나중에 선언한 의존성이다. 이쪽의 util 은 omitted for conflict 로 빠진다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-near</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- dependency:tree 에 쓰는 플러그인 버전을 글과 같게 고정한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

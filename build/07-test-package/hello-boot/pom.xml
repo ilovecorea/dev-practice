@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  7편 "Maven의 repackage" 절의 Spring Boot 앱이다.
+  package 단계에서 spring-boot-maven-plugin 의 repackage 골이 일반 JAR 파일을 실행 JAR 파일로 바꾸고,
+  원래 파일은 target/hello-boot-1.0.jar.original 로 남긴다.
+  먼저 ../greet-libs 에서 ./mvnw install 로 실습 라이브러리를 설치해야 한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 의존성 버전, 플러그인 버전과 repackage 실행 설정을 Spring Boot 의 부모 POM 에서 물려받는다 -->
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.0</version>
+    <!-- 부모 POM 을 상위 폴더에서 찾지 않고 저장소에서 바로 받는다 -->
+    <relativePath/>
+  </parent>
+
+  <groupId>demo</groupId>
+  <artifactId>hello-boot</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <!-- spring-boot-starter-parent 는 java.version 으로 maven.compiler.release 를 정한다 -->
+    <java.version>25</java.version>
+  </properties>
+
+  <dependencies>
+    <!-- 스프링 컨테이너와 로깅만 들어 있는 기본 스타터. 버전은 부모 POM 이 관리한다 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>greet-ko</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>greet-en</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- 플러그인만 선언한다. repackage 실행 설정은 부모 POM 의 pluginManagement 에 이미 있다 -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

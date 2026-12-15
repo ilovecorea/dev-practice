@@ -1,0 +1,4 @@
+// 하위 프로젝트 lib(라이브러리)와 app(lib 를 사용하는 애플리케이션)으로 이루어진 Gradle 프로젝트다.
+// api 와 implementation 으로 선언한 의존성이 app 에 어떻게 전달되는지 확인한다.
+rootProject.name = 'g-multi'
+include 'lib', 'app'

@@ -1,0 +1,22 @@
+// 실습 애플리케이션 g-app: Maven 의 m-app 과 같은 두 의존성을 선언한다. Gradle 은 높은 버전인 util:2.0 을 골라 실행이 성공한다.
+// 실습 라이브러리는 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리를 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 의존성을 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // lib-near 는 util:1.0 을, lib-mid 는 lib-deep 을 거쳐 util:2.0 을 요구한다.
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-mid:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 업무 모듈. 장바구니(Cart)가 들어 있고 shop-common 에 의존한다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 루트 POM 을 상속한다. relativePath 를 적지 않으면 상위 폴더의 pom.xml(../pom.xml)을 먼저 찾는다 -->
+  <parent>
+    <groupId>demo</groupId>
+    <artifactId>shop</artifactId>
+    <version>1.0</version>
+  </parent>
+
+  <!-- groupId 와 version 은 부모 POM 의 값을 물려받으므로 적지 않는다 -->
+  <artifactId>shop-core</artifactId>
+
+  <dependencies>
+    <!-- 버전은 루트 POM 의 dependencyManagement 에서 정해진다 -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>shop-common</artifactId>
+    </dependency>
+  </dependencies>
+</project>

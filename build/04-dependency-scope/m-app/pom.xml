@@ -1,0 +1,78 @@
+<!--
+  4편 Maven 실습 프로젝트(WAR)다. 네 범위(compile, provided, runtime, test)의 의존성을 하나씩 선언했다.
+  범위에 따라 의존성이 소스 컴파일, 테스트 컴파일, 테스트 실행 클래스패스와 WAR 파일 가운데 어디에 들어가는지 확인한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>m-app</artifactId>
+  <version>1.0</version>
+  <!-- war 패키징: package 단계에 maven-war-plugin 의 war 골이 연결되어 target/m-app-1.0.war 를 만든다. -->
+  <packaging>war</packaging>
+
+  <properties>
+    <!-- Java 25용 클래스 파일로 컴파일한다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <!-- 소스와 리소스 파일을 UTF-8로 읽는다. -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- 범위를 적지 않았으므로 compile 범위: 모든 클래스패스와 WAR 파일에 들어간다. -->
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.22.0</version>
+    </dependency>
+    <!-- provided 범위: 컴파일과 테스트 클래스패스에만 넣고 WAR 파일에는 넣지 않는다. 실행할 때는 WAS가 제공한다. -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.1.0</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- runtime 범위: 소스 컴파일 클래스패스에서만 빠지고, 테스트 클래스패스와 WAR 파일에는 들어간다. -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.5.252</version>
+      <scope>runtime</scope>
+    </dependency>
+    <!-- test 범위: 테스트 컴파일과 테스트 실행 클래스패스에만 들어간다. -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>6.1.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!--
+      3편에서 권장한 대로 플러그인 버전을 pluginManagement 에 고정한다.
+      Maven 버전을 바꿔도 같은 버전의 플러그인으로 빌드된다.
+    -->
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.6.1</version>
+        </plugin>
+        <!-- WAR 파일을 만든다. web.xml 이 없어도 실패하지 않는 버전이다. -->
+        <plugin>
+          <artifactId>maven-war-plugin</artifactId>
+          <version>3.5.1</version>
+        </plugin>
+        <!-- dependency:tree, dependency:analyze 골을 제공한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

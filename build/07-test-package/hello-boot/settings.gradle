@@ -1,0 +1,2 @@
+// 루트 프로젝트 이름. 실행 JAR 파일 이름(hello-boot-1.0.jar)의 앞부분이 된다.
+rootProject.name = 'hello-boot'

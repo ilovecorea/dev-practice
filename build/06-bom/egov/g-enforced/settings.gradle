@@ -1,0 +1,2 @@
+// 표 3의 6번: egovframe-rte-root 는 enforcedPlatform, spring-boot-dependencies 는 platform 으로 가져온다. 6.2.19-egov.2 가 강제된다.
+rootProject.name = 'g-enforced'

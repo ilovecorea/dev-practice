@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 애플리케이션 m-app (m-app-enforcer 에 util 2.0 을 직접 선언했다. 실행은 성공하고, requireUpperBoundDeps 는 통과, dependencyConvergence 는 실패한다.)
+  실습 라이브러리는 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 폴더 이름과 상관없이 artifactId 를 m-app 으로 두어, 출력이 글과 같게 한다. -->
+  <groupId>demo</groupId>
+  <artifactId>m-app</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- lib-near 는 util:1.0 을 가져온다(깊이 2). -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-near</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <!-- lib-mid 는 lib-deep 을 거쳐 util:2.0 을 가져온다(깊이 3). -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-mid</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <!-- util 2.0 을 직접 선언한다. 깊이 1이 되므로 가까운 버전 우선 규칙에 따라 항상 선택된다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>util</artifactId>
+      <version>2.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- dependency:tree, dependency:build-classpath 에 쓰는 플러그인 버전을 글과 같게 고정한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <!-- 의존성 버전 규칙을 검사하는 플러그인이다. 기본 단계(validate)에서 실행된다. -->
+      <plugin>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.7.0</version>
+        <executions>
+          <execution>
+            <id>check-dependency-versions</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <!-- 선택된 버전이 요구된 버전 가운데 가장 높은 버전보다 낮으면 실패한다. -->
+                <requireUpperBoundDeps/>
+                <!-- 같은 라이브러리의 버전이 트리 안에서 하나로 모이지 않으면 실패한다. -->
+                <dependencyConvergence/>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

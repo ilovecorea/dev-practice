@@ -1,0 +1,4 @@
+// java 플러그인 하나만 적용한다. 컴파일, 테스트, JAR 만들기 태스크가 생긴다.
+// 툴체인을 지정하지 않았으므로 데몬을 실행한 JDK 로 컴파일한다.
+// 데몬의 JDK 는 gradle/gradle-daemon-jvm.properties 에 적힌 버전(25)으로 정해진다.
+plugins { id 'java' }

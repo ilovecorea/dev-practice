@@ -1,0 +1,5 @@
+// 8편 실습 프로젝트의 Gradle 설정. 루트 프로젝트 이름과 하위 프로젝트(Maven 의 모듈)를 등록한다.
+rootProject.name = 'shop'
+
+// 폴더 이름과 같은 하위 프로젝트 세 개를 한 빌드로 묶는다. 실행 순서는 태스크 사이의 의존성으로 정해진다
+include 'shop-common', 'shop-core', 'shop-app'

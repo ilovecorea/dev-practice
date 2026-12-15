@@ -1,0 +1,5 @@
+// Gradle 로 실습 라이브러리 세 개를 빌드하고 로컬 Maven 저장소에 올리는 설정이다.
+// 글에서는 Maven(./mvnw install)으로 설치했다. Gradle 로 설치하려면 ./gradlew publishToMavenLocal 을 실행한다.
+rootProject.name = 'greet-libs'
+
+include 'greet-api', 'greet-ko', 'greet-en'

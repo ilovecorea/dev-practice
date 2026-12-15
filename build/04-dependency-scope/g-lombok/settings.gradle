@@ -1,0 +1,2 @@
+// Lombok 어노테이션 프로세서를 Gradle에서 선언하는 예.
+rootProject.name = 'g-lombok'

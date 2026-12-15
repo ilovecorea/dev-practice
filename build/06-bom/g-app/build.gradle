@@ -1,0 +1,22 @@
+// 실습 애플리케이션 g-app: demo-bom 을 platform 으로 가져오고 lib-near 만 선언한다. lib-near 가 요구한 util 1.0 이 BOM 의 2.0 으로 올라간다.
+// 실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리와 BOM 을 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // 이 BOM 에 적힌 버전을 이 구성의 버전 제약으로 쓴다. 다른 요구와 비교되는 권장 버전이다.
+    implementation platform('demo:demo-bom:1.0')
+    implementation 'demo:lib-near:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

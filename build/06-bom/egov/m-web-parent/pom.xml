@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  표 3의 1번: Web Parent POM 만 상속한다. 6.2.19-egov.2 가 선택된다.
+  mvn dependency:tree 로 spring-webmvc 와 spring-core 의 버전을 확인한다. 트리만 확인하므로 소스 코드는 없다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Web Parent POM 을 상속한다. 이 POM 은 egovframe-rte-root 를 BOM 으로 가져오고,
+       egovframe-rte-root 는 Spring BOM 들을 보안 백포팅 버전(-egov.2)으로 가져온다. -->
+  <parent>
+    <groupId>org.egovframe.web</groupId>
+    <artifactId>egovframe-web-config-parent</artifactId>
+    <version>5.1.0</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>demo</groupId>
+  <artifactId>m-web-parent</artifactId>
+  <version>1.0</version>
+
+  <!-- 표준프레임워크 라이브러리와 부모 POM 은 표준프레임워크 Maven 저장소에 있다. -->
+  <repositories>
+    <repository>
+      <id>egovframe</id>
+      <url>https://maven.egovframe.go.kr/maven/</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <!-- 버전을 적지 않는다. 가져온 BOM 가운데 어느 쪽의 Spring 버전이 선택되는지 확인한다. -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+    </dependency>
+  </dependencies>
+</project>

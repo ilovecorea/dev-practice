@@ -1,0 +1,2 @@
+// 표 3의 7번: Spring Boot 플러그인 3.5.16 과 의존성 관리 플러그인에서 mavenBom 으로 egovframe-rte-root 를 가져온다. 6.2.19-egov.2 가 선택된다.
+rootProject.name = 'g-spring-dm'

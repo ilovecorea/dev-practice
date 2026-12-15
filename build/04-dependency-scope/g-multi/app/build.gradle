@@ -1,0 +1,29 @@
+// lib 를 사용하는 애플리케이션이다. ./gradlew :app:run 으로 실행한다.
+plugins {
+    // java 플러그인에 더해 run 태스크를 추가한다.
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 같은 빌드 안의 lib 프로젝트를 사용한다.
+    implementation project(':lib')
+    // app 의 코드가 StringUtils 를 직접 쓰므로 commons-lang3를 직접 선언한다.
+    // lib 는 commons-lang3를 implementation 으로 선언했으므로, 이 줄을 지우면 app 의 컴파일 클래스패스에
+    // commons-lang3가 없어 "package org.apache.commons.lang3 does not exist" 오류가 난다.
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
+}
+
+application {
+    // run 태스크가 실행할 main 클래스.
+    mainClass = 'demo.App'
+}

@@ -1,0 +1,16 @@
+// 실행 앱 모듈. ./gradlew :shop-app:run 으로 실행한다.
+plugins {
+    id 'shop.java-conventions'
+    // run 태스크를 추가한다
+    id 'application'
+}
+
+dependencies {
+    // shop-core 가 shop-common 을 api 로 선언했으므로 shop-common 은 따로 적지 않는다
+    implementation project(':shop-core')
+}
+
+application {
+    // run 태스크가 실행할 메인 클래스
+    mainClass = 'shop.app.Main'
+}

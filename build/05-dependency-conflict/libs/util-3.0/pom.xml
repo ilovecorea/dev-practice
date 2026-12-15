@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 라이브러리 util:3.0
+  Util.version() 을 지운 버전이다. 높은 버전이 이전 버전과 호환되지 않는 경우를 만든다.
+  ../../install-libs.sh 가 이 프로젝트를 빌드해 실습용 로컬 저장소(repo/)에 설치한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 실습 라이브러리는 모두 groupId 를 demo 로 둔다. -->
+  <groupId>demo</groupId>
+  <artifactId>util</artifactId>
+  <version>3.0</version>
+
+  <properties>
+    <!-- JDK 25 로 컴파일한다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+</project>

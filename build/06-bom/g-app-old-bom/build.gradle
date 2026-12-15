@@ -1,0 +1,23 @@
+// 실습 애플리케이션 g-app: old-bom(util 1.0)을 platform 으로 가져오고 lib-near, lib-mid 를 선언한다. platform 은 버전을 내리지 못하므로 lib-deep 이 요구한 2.0 이 선택된다.
+// 실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리와 BOM 을 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // old-bom 은 util 을 1.0 으로 적었지만, platform 의 버전은 높은 요구가 있으면 올라간다.
+    implementation platform('demo:old-bom:1.0')
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-mid:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

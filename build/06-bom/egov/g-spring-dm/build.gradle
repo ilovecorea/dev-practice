@@ -1,0 +1,28 @@
+// 표 3의 7번: Spring Boot 플러그인 3.5.16 과 의존성 관리 플러그인에서 mavenBom 으로 egovframe-rte-root 를 가져온다. 6.2.19-egov.2 가 선택된다.
+// gradle dependencyInsight --dependency org.springframework:spring-webmvc 로 선택된 버전과 이유를 확인한다.
+plugins {
+    id 'java'
+    // Spring Boot 플러그인은 의존성 관리 플러그인이 있으면 spring-boot-dependencies 를 자동으로 가져온다.
+    id 'org.springframework.boot' version '3.5.16'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+repositories {
+    // Spring Boot 와 Spring BOM 은 Maven Central 에 있다.
+    mavenCentral()
+    // 표준프레임워크 BOM(egovframe-rte-root)과 백포팅 버전(-egov.2)은 표준프레임워크 Maven 저장소에 있다.
+    maven { url = uri('https://maven.egovframe.go.kr/maven/') }
+}
+
+dependencyManagement {
+    imports {
+        // 마지막에 가져온 BOM 이 우선하므로, Spring Boot 플러그인이 가져온 spring-boot-dependencies 보다 이 BOM 이 우선한다.
+        mavenBom 'org.egovframe.rte:egovframe-rte-root:5.1.0'
+    }
+}
+
+dependencies {
+
+    // 버전을 적지 않는다. 어느 BOM 의 Spring 버전이 선택되는지 확인한다.
+    implementation 'org.springframework:spring-webmvc'
+}

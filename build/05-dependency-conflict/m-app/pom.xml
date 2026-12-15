@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 애플리케이션 m-app (기본: lib-near 와 lib-mid 만 선언한다. Maven 은 util:1.0 을 고르고 실행 중에 NoSuchMethodError 가 발생한다.)
+  실습 라이브러리는 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 폴더 이름과 상관없이 artifactId 를 m-app 으로 두어, 출력이 글과 같게 한다. -->
+  <groupId>demo</groupId>
+  <artifactId>m-app</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- lib-near 는 util:1.0 을 가져온다(깊이 2). -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-near</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <!-- lib-mid 는 lib-deep 을 거쳐 util:2.0 을 가져온다(깊이 3). -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-mid</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- dependency:tree, dependency:build-classpath 에 쓰는 플러그인 버전을 글과 같게 고정한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+  </build>
+</project>

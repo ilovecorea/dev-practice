@@ -1,0 +1,28 @@
+// 실습 애플리케이션 g-app: util 을 strictly 로 1.0 에 고정했다. 버전이 낮아져 gradle run 이 NoSuchMethodError 로 실패한다.
+// 실습 라이브러리는 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리를 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 의존성을 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // lib-near 는 util:1.0 을, lib-mid 는 lib-deep 을 거쳐 util:2.0 을 요구한다.
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-mid:1.0'
+    implementation('demo:util') {
+        version {
+            // 다른 의존성이 어떤 버전을 요구하든 util 은 1.0 만 쓴다.
+            strictly '1.0'
+        }
+    }
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

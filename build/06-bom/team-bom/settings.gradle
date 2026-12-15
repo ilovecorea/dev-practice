@@ -1,0 +1,2 @@
+// 팀 BOM 프로젝트다. 프로젝트 이름이 저장소에 올라가는 artifactId(team-bom)가 된다.
+rootProject.name = 'team-bom'

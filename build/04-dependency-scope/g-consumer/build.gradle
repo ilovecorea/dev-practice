@@ -1,0 +1,35 @@
+// Maven으로 만들어 로컬 저장소에 설치한 m-lib 를 Gradle에서 선언하고,
+// POM의 compile, runtime 범위가 Gradle의 어느 클래스패스로 들어가는지 확인한다.
+// m-lib 폴더에서 ./mvnw install 을 먼저 실행해야 한다.
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    // ~/.m2/repository 에 설치한 demo:m-lib:1.0 을 찾는다.
+    // -Dmaven.repo.local=<폴더> 를 주면 그 폴더를 로컬 저장소로 쓴다.
+    mavenLocal()
+    // m-lib 의 의존성(commons-lang3, H2)은 Maven Central에서 내려받는다.
+    mavenCentral()
+}
+
+dependencies {
+    // Gradle은 POM의 compile 범위를 api 처럼, runtime 범위를 implementation 처럼 처리한다.
+    // 그래서 commons-lang3는 컴파일과 실행 클래스패스에, H2는 실행 클래스패스에만 들어간다.
+    implementation 'demo:m-lib:1.0'
+}
+
+// 컴파일 클래스패스와 실행 클래스패스의 파일 이름을 출력한다. 실행: ./gradlew -q printClasspaths
+tasks.register('printClasspaths') {
+    def names = ['compileClasspath', 'runtimeClasspath']
+    def cps = names.collectEntries { [(it): configurations.named(it)] }
+    doLast {
+        cps.each { n, c -> println "$n: ${c.get().files*.name.sort().join(' ')}" }
+    }
+}

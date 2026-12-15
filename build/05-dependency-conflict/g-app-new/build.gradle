@@ -1,0 +1,22 @@
+// 실습 애플리케이션 g-app: lib-mid 대신 util:3.0 에 의존하는 lib-new 를 선언했다. Gradle 이 util:3.0 을 골라 lib-near 에서 NoSuchMethodError 가 발생한다.
+// 실습 라이브러리는 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리를 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 의존성을 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // lib-near 는 util:1.0 을, lib-new 는 util:3.0 을 요구한다.
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-new:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

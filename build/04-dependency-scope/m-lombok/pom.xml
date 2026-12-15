@@ -1,0 +1,55 @@
+<!--
+  Lombok 같은 어노테이션 프로세서를 Maven에서 선언하는 예다.
+  JDK 23부터 javac는 클래스패스에 있는 어노테이션 프로세서를 자동으로 실행하지 않으므로,
+  Lombok을 provided 범위 의존성과 maven-compiler-plugin 의 annotationProcessorPaths 에 함께 적는다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>m-lombok</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!--
+      provided 범위: lombok.Getter 같은 어노테이션을 쓴 소스를 컴파일할 수 있게 컴파일 클래스패스에 넣는다.
+      실행할 때는 필요 없으므로 배포 파일에는 넣지 않는다.
+      이 선언을 지우면 annotationProcessorPaths 가 있어도 "package lombok does not exist" 오류가 난다.
+    -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.48</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+          <configuration>
+            <!--
+              annotationProcessorPaths: 컴파일할 때 Lombok을 어노테이션 프로세서로 실행한다.
+              프로세서 경로에만 쓰이고 컴파일 클래스패스에는 Lombok을 넣지 않는다.
+              이 설정을 지우면 Java 25에서는 프로세서가 실행되지 않아 "cannot find symbol" 오류가 난다.
+            -->
+            <annotationProcessorPaths>
+              <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.48</version>
+              </path>
+            </annotationProcessorPaths>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

@@ -1,0 +1,23 @@
+// Lombok 같은 어노테이션 프로세서를 Gradle에서 선언하는 예다.
+plugins {
+    id 'java'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Lombok 어노테이션을 쓴 소스를 컴파일할 수 있게 Lombok을 컴파일 클래스패스에만 넣는다.
+    compileOnly 'org.projectlombok:lombok:1.18.48'
+    // 컴파일할 때 Lombok을 어노테이션 프로세서로 실행한다.
+    // 이 줄을 지우면 getName() 이 만들어지지 않아 "cannot find symbol" 오류가 난다.
+    // 테스트 코드에서도 Lombok을 쓴다면 testCompileOnly 와 testAnnotationProcessor 에 같은 방식으로 선언한다.
+    annotationProcessor 'org.projectlombok:lombok:1.18.48'
+}

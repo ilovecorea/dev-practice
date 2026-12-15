@@ -1,0 +1,53 @@
+// 7편 "Gradle의 Shadow 플러그인" 절의 마지막 설정이다. 중복 처리 전략을 INCLUDE 로 바꾸고 서비스 파일을 합쳤다.
+// java -jar 로 실행하면 한국어와 영어 인사말이 모두 출력된다.
+// duplicatesStrategy 줄을 지우고 mergeServiceFiles() 만 남기면 서비스 파일에 한 줄만 남는다(글의 중간 시도).
+// 먼저 ../greet-libs 에서 ./mvnw install 로 실습 라이브러리를 로컬 Maven 저장소에 설치해야 한다.
+plugins {
+    id 'java'
+    // 의존성 포함 JAR 파일을 만드는 shadowJar 태스크를 추가한다. GradleUp 이 관리하는 플러그인이다
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'demo'
+version = '1.0'
+
+java {
+    toolchain {
+        // Java 25 로 컴파일하고 테스트한다
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+    // demo:greet-* 는 Maven Central 에 없고 ~/.m2/repository 에 설치되어 있으므로 로컬 저장소도 찾는다
+    mavenLocal()
+}
+
+dependencies {
+    implementation 'demo:greet-ko:1.0'
+    implementation 'demo:greet-en:1.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    // Gradle 이 JUnit Platform 으로 테스트를 실행할 때 쓰는 라이브러리. 버전은 junit-jupiter 에 맞춰 정해진다
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    // JUnit 5 이후의 테스트는 JUnit Platform 이 실행하므로 이 설정이 필요하다
+    useJUnitPlatform()
+}
+
+tasks.named('jar') {
+    manifest {
+        // shadowJar 태스크도 jar 태스크의 매니페스트 설정을 이어받으므로 여기 한 곳에만 적는다
+        attributes 'Main-Class': 'app.Main'
+    }
+}
+
+tasks.named('shadowJar') {
+    // Shadow 의 기본 중복 처리 전략은 EXCLUDE 라서, 서비스 파일을 합치기 전에 두 번째 파일이 빠진다.
+    // INCLUDE 로 바꿔야 mergeServiceFiles() 가 두 파일을 모두 받아 합친다
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    // 같은 경로의 서비스 파일(META-INF/services/*) 내용을 한 파일로 합친다
+    mergeServiceFiles()
+}

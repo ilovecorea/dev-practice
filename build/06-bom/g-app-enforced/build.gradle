@@ -1,0 +1,23 @@
+// 실습 애플리케이션 g-app: g-app-old-bom 에서 platform 을 enforcedPlatform 으로 바꿨다. util 이 1.0 으로 내려가 gradle run 이 NoSuchMethodError 로 실패한다.
+// 실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리와 BOM 을 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // 이 BOM 에 적힌 버전을 다른 요구와 상관없이 그대로 쓴다. 버전을 낮추기도 한다.
+    implementation enforcedPlatform('demo:old-bom:1.0')
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-mid:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

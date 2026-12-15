@@ -1,0 +1,2 @@
+// 프로젝트 이름. 만들어지는 JAR 이름(hello.jar)에도 쓰인다.
+rootProject.name = 'hello'

@@ -1,0 +1,12 @@
+// 업무 모듈. 공개 메서드 Cart.total() 이 shop-common 의 Money 를 돌려주므로 shop-common 을 api 로 선언한다.
+// implementation 으로 선언하면 shop-app 의 컴파일 클래스패스에 shop-common 이 들어가지 않아
+// shop-app 의 컴파일이 "package shop.common does not exist" 로 실패한다.
+plugins {
+    id 'shop.java-conventions'
+    // api 구성은 java-library 플러그인이 추가한다
+    id 'java-library'
+}
+
+dependencies {
+    api project(':shop-common')
+}

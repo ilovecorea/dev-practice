@@ -1,0 +1,45 @@
+// 전이 의존성 실습용 라이브러리다. 의존성을 api, implementation, compileOnly, runtimeOnly 로 나눠 선언했다.
+plugins {
+    // java 플러그인에 더해 api 와 compileOnlyApi 구성을 추가한다.
+    id 'java-library'
+    // 로컬 저장소에 발행(publishToMavenLocal)하고, 발행할 POM 파일을 만들 수 있게 한다.
+    id 'maven-publish'
+}
+
+// 발행할 때의 좌표: demo:lib:1.0
+group = 'demo'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 공개 메서드의 반환 타입(Logger)에 쓰므로 api: 사용하는 프로젝트의 컴파일과 실행 클래스패스에 모두 전달한다.
+    // 발행한 POM에서는 compile 범위가 된다.
+    api 'org.slf4j:slf4j-api:2.0.20'
+    // 메서드 본문에서만 쓰므로 implementation: 사용하는 프로젝트의 실행 클래스패스에만 전달한다.
+    // 발행한 POM에서는 runtime 범위가 된다.
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
+    // 컴파일에만 쓰고 전달하지 않는다. 발행한 POM에서 빠진다.
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
+    // 실행에만 필요하다. 사용하는 프로젝트의 실행 클래스패스에 전달되고, 발행한 POM에서는 runtime 범위가 된다.
+    runtimeOnly 'com.h2database:h2:2.5.252'
+}
+
+// mavenJava 라는 이름의 Maven 형식 발행 대상. java 플러그인이 만든 JAR와 의존성 정보를 발행한다.
+// 발행할 POM은 ./gradlew :lib:generatePomFileForMavenJavaPublication 으로
+// lib/build/publications/mavenJava/pom-default.xml 에 만들어 볼 수 있다.
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}

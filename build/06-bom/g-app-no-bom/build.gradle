@@ -1,0 +1,21 @@
+// 실습 애플리케이션 g-app: g-app-version 에서 BOM 을 지웠다. util 의 버전을 정할 곳이 없어 compileJava 가 실패한다.
+// 실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+}
+
+repositories {
+    // 실습 라이브러리와 BOM 을 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencies {
+    // 버전도 BOM 도 없다.
+    implementation 'demo:util'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

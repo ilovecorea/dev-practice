@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 라이브러리 세 개(greet-api, greet-ko, greet-en)를 한 번에 빌드하고
+  로컬 저장소(~/.m2/repository)에 설치하는 집계 POM 이다.
+  앱 프로젝트(hello-app, hello-boot 등)는 여기서 설치한 demo:greet-*:1.0 을 의존성으로 쓴다.
+
+  설치: ./mvnw install
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>greet-libs</artifactId>
+  <version>1.0</version>
+  <!-- 소스 코드가 없고 모듈만 모으므로 packaging 은 pom 이다 -->
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>greet-api</module>
+    <module>greet-ko</module>
+    <module>greet-en</module>
+  </modules>
+
+  <properties>
+    <!-- Java 25 로 컴파일한다. release 는 -source, -target 과 표준 API 범위를 함께 맞춘다 -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <build>
+    <!-- 앱 프로젝트와 같은 플러그인 버전을 고정해, Maven 버전이 바뀌어도 결과가 같게 한다 -->
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+        <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version></plugin>
+        <plugin><artifactId>maven-install-plugin</artifactId><version>3.1.4</version></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

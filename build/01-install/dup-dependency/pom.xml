@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>hello</artifactId>
+  <version>1.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.17</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.17</version>
+    </dependency>
+  </dependencies>
+  <!--
+    위 dependencies 에는 같은 의존성 slf4j-api 를 일부러 두 번 선언했다.
+    Maven 3.9.16 은 경고를 출력하고 빌드에 성공하지만,
+    Maven 3.10.2 는 POM 을 읽는 단계에서 오류로 멈춘다.
+    오류 문구의 줄 번호(line 12)가 글과 같도록, 이 설명은 파일 끝에 둔다.
+  -->
+</project>

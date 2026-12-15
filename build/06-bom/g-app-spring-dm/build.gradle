@@ -1,0 +1,30 @@
+// 실습 애플리케이션 g-app: Spring 의 의존성 관리 플러그인으로 old-bom 을 가져온다. BOM 의 1.0 이 그대로 적용되어 gradle run 이 NoSuchMethodError 로 실패한다.
+// 실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+plugins {
+    // run 태스크로 main 메서드를 실행한다.
+    id 'application'
+    // Maven 방식의 의존성 관리를 Gradle 빌드에 적용한다. Gradle 플러그인 포털에서 내려받는다.
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+repositories {
+    // 실습 라이브러리와 BOM 을 설치한 로컬 저장소(이 실습 폴더의 repo/)에서 내려받는다.
+    maven { url = uri("${rootDir}/../repo") }
+}
+
+dependencyManagement {
+    imports {
+        // 이 BOM 의 dependencyManagement 를 가져온다. 여러 개면 마지막에 가져온 BOM 이 우선한다.
+        mavenBom 'demo:old-bom:1.0'
+    }
+}
+
+dependencies {
+    implementation 'demo:lib-near:1.0'
+    implementation 'demo:lib-mid:1.0'
+}
+
+application {
+    // gradle run 이 실행할 클래스다.
+    mainClass = 'app.App'
+}

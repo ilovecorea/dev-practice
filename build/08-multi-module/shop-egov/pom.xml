@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  8편 "표준프레임워크 Parent 아래의 멀티 모듈 프로젝트" 절의 루트 POM 이다.
+  shop/pom.xml 과 같고, 표준프레임워크 Boot Parent 를 부모로 적고 표준프레임워크 저장소를 추가한 것만 다르다.
+  모듈 POM 은 그대로 이 루트 POM 을 상속하므로, 모듈은 루트 POM 을 거쳐 Boot Parent 의 설정을 물려받는다.
+  Maven 의 <parent> 는 하나만 적을 수 있으므로, 표준프레임워크 Parent 는 루트 POM 에만 적는다.
+  루트 POM 의 역할은 shop/pom.xml 과 같이 세 가지다.
+  - 모듈 등록(집계, aggregation): <modules> 에 적은 모듈을 리액터가 모아 한 번에 빌드한다.
+  - 공통 설정(상속, inheritance): 모듈 POM 이 <parent> 로 이 POM 을 상속해 properties 와 플러그인 버전을 물려받는다.
+  - 모듈 버전 관리: dependencyManagement 에 모듈의 버전을 적어, 모듈 POM 에서는 버전 없이 의존성을 선언한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 표준프레임워크 Boot Parent 5.1.0. spring-boot-starter-parent 3.5.16 을 상속한다 -->
+  <parent>
+    <groupId>org.egovframe.boot</groupId>
+    <artifactId>egovframe-boot-starter-parent</artifactId>
+    <version>5.1.0</version>
+    <!-- 상위 폴더에서 찾지 않고 저장소에서 받는다 -->
+    <relativePath/>
+  </parent>
+
+  <groupId>demo</groupId>
+  <artifactId>shop</artifactId>
+  <version>1.0</version>
+  <!-- 루트 프로젝트에는 소스 코드가 없고 모듈만 모으므로 packaging 은 pom 이다 -->
+  <packaging>pom</packaging>
+
+  <!-- 모듈 폴더 이름을 일부러 의존 순서와 다르게 적었다. 리액터는 의존성으로 빌드 순서를 정한다 -->
+  <modules>
+    <module>shop-app</module>
+    <module>shop-core</module>
+    <module>shop-common</module>
+  </modules>
+
+  <!-- Boot Parent 는 Maven Central 에 없고 표준프레임워크 저장소에만 있다 -->
+  <repositories>
+    <repository>
+      <id>egovframe</id>
+      <url>https://maven.egovframe.go.kr/maven/</url>
+    </repository>
+  </repositories>
+
+  <properties>
+    <!-- 모든 모듈이 물려받는 컴파일 설정 -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- 모듈 버전은 프로젝트 버전과 같게 둔다. 프로젝트 버전을 올리면 모듈 사이의 의존성 버전도 함께 바뀐다 -->
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>shop-common</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>shop-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <!-- 모든 모듈이 같은 플러그인 버전을 쓰도록 루트에서 고정한다 -->
+    <pluginManagement>
+      <plugins>
+        <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+        <plugin><artifactId>maven-jar-plugin</artifactId><version>3.5.1</version></plugin>
+        <plugin><artifactId>maven-resources-plugin</artifactId><version>3.5.0</version></plugin>
+        <plugin><artifactId>maven-surefire-plugin</artifactId><version>3.6.1</version></plugin>
+        <plugin><artifactId>maven-install-plugin</artifactId><version>3.1.4</version></plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

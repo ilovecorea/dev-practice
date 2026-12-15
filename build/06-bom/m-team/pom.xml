@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Gradle 로 만든 team-bom 을 Maven 프로젝트에서 가져온다.
+  먼저 ../team-bom 에서 ../gradlew publish 로 BOM 을 repo/ 에 올린다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>m-team</artifactId>
+  <version>1.0</version>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Gradle 의 java-platform 플러그인으로 만든 BOM 이다. util 2.0, lib-near 1.0 이 적혀 있다. -->
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>team-bom</artifactId>
+        <version>1.0</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- 버전을 적지 않는다. team-bom 의 lib-near 1.0 이 쓰이고, 전이 의존성 util 은 2.0 으로 바뀐다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-near</artifactId>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- dependency:tree 에 쓰는 플러그인 버전을 고정한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

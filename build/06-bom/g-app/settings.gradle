@@ -1,0 +1,2 @@
+// 폴더 이름과 상관없이 프로젝트 이름을 g-app 으로 둔다.
+rootProject.name = 'g-app'

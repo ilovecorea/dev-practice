@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 라이브러리 lib-mid:1.0
+  lib-deep:1.0 에 의존한다. 그래서 util:2.0 이 깊이 3에 들어온다.
+  ../../install-libs.sh 가 이 프로젝트를 빌드해 실습용 로컬 저장소(repo/)에 설치한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 실습 라이브러리는 모두 groupId 를 demo 로 둔다. -->
+  <groupId>demo</groupId>
+  <artifactId>lib-mid</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <!-- JDK 25 로 컴파일한다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- 이 라이브러리가 의존하는 실습 라이브러리다. 사용하는 프로젝트에는 전이 의존성으로 들어간다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-deep</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+</project>

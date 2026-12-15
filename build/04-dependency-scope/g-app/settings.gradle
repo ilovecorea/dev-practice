@@ -1,0 +1,2 @@
+// Gradle 실습 프로젝트 이름. WAR 파일 이름(build/libs/g-app-1.0.war)이 이 이름에서 정해진다.
+rootProject.name = 'g-app'

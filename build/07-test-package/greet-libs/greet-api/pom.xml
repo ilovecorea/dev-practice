@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 인사말 인터페이스 greet.Greeter 만 들어 있는 라이브러리다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- groupId, version, 컴파일 설정, 플러그인 버전은 greet-libs 에서 물려받는다 -->
+  <parent>
+    <groupId>demo</groupId>
+    <artifactId>greet-libs</artifactId>
+    <version>1.0</version>
+  </parent>
+
+  <artifactId>greet-api</artifactId>
+</project>

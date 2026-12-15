@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  hello/ 프로젝트를 Maven 으로도 빌드할 수 있게 둔 POM.
+  글에는 Gradle 빌드 파일만 나오지만, 같은 Hello.java 를 Maven 래퍼로도 컴파일해
+  Maven 을 실행한 JDK 로 컴파일되는지 확인한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>hello</artifactId>
+  <version>1.0</version>
+  <properties>
+    <!-- 컴파일 대상 Java 버전. Maven 을 Java 25 로 실행하므로 25 로 맞춘다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+  </properties>
+</project>

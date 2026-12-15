@@ -1,0 +1,15 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>hello</artifactId>
+  <version>1.0</version>
+  <properties>
+    <!-- 컴파일 대상 Java 버전. Maven 을 실행한 JDK(25)의 javac 가 이 값으로 컴파일한다. -->
+    <maven.compiler.release>25</maven.compiler.release>
+  </properties>
+  <!--
+    Maven 래퍼 실습용 최소 POM.
+    래퍼 파일(mvnw, mvnw.cmd, .mvn/wrapper/maven-wrapper.properties)은 이 폴더에서
+    mvn wrapper:wrapper 로 만들었고, 설정 파일에는 배포 파일의 SHA-256 체크섬을 추가했다.
+  -->
+</project>

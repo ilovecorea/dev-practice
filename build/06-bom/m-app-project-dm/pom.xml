@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 애플리케이션 m-app: 프로젝트 dependencyManagement 에 util 1.0 을 적고 그다음 demo-bom 을 가져온다. 프로젝트에 적은 1.0 이 우선해 NoSuchMethodError 가 발생한다(표 2의 2번).
+  실습 라이브러리와 BOM 은 ../install-libs.sh 로 repo/ 에 먼저 설치한다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- 폴더 이름과 상관없이 artifactId 를 m-app 으로 둔다. -->
+  <groupId>demo</groupId>
+  <artifactId>m-app</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- 프로젝트에 직접 적은 버전이다. 가져온 BOM 보다 우선한다. -->
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>util</artifactId>
+        <version>1.0</version>
+      </dependency>
+      <!-- util 을 2.0 으로 정하는 BOM 을 가져온다. -->
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>demo-bom</artifactId>
+        <version>1.0</version>
+        <!-- JAR 파일이 아니라 POM 파일을 가져온다. -->
+        <type>pom</type>
+        <!-- 이 POM 의 dependencyManagement 목록을 이 자리에 넣는다. -->
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- lib-near 는 util:1.0 을, lib-mid 는 lib-deep 을 거쳐 util:2.0 을 요구한다. -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-near</artifactId>
+      <version>1.0</version>
+    </dependency>
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>lib-mid</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- dependency:tree, dependency:build-classpath 에 쓰는 플러그인 버전을 고정한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

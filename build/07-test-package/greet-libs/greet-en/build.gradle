@@ -1,0 +1,33 @@
+// greet-en 라이브러리. Maven 의 greet-en/pom.xml 과 같은 좌표(demo:greet-en:1.0)로 발행한다.
+plugins {
+    id 'java-library'   // api 구성을 쓰려고 java 대신 java-library 를 적용한다
+    id 'maven-publish'  // publishToMavenLocal 태스크로 ~/.m2/repository 에 설치한다
+}
+
+group = 'demo'
+version = '1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 구현체는 greet.Greeter 인터페이스가 있는 greet-api 에 의존한다.
+    // 앱이 greet-ko 만 선언해도 greet-api 를 함께 받도록 api 로 선언한다(발행한 POM 에서는 compile 범위가 된다).
+    api project(':greet-api')
+}
+
+publishing {
+    publications {
+        // 컴파일 결과 JAR 와 POM 을 demo:greet-en:1.0 으로 발행한다
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  실습 BOM demo-bom:1.0
+  util 을 높은 버전(2.0)으로 맞추는 BOM 이다.
+  packaging 이 pom 이고 dependencyManagement 에 util 의 버전 하나만 적었다.
+  dependencyManagement 는 의존성을 추가하지 않고, util 이 트리에 들어오면 그 버전을 정할 뿐이다.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>demo</groupId>
+  <artifactId>demo-bom</artifactId>
+  <version>1.0</version>
+  <!-- 코드가 없는 POM 파일만 저장소에 올린다. -->
+  <packaging>pom</packaging>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- 이 BOM 을 가져온 프로젝트에서는 util 의 버전이 2.0 으로 정해진다. -->
+      <dependency>
+        <groupId>demo</groupId>
+        <artifactId>util</artifactId>
+        <version>2.0</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+</project>

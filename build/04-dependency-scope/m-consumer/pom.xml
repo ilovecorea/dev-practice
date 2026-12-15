@@ -1,0 +1,44 @@
+<!--
+  m-lib 하나만 compile 범위로 선언한 프로젝트다.
+  ./mvnw dependency:tree 로 m-lib 의 의존성이 어느 범위로 전달되었는지 확인한다.
+  m-lib 를 로컬 저장소에 먼저 설치해야 빌드된다(m-lib 폴더에서 ./mvnw install).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId>
+  <artifactId>m-consumer</artifactId>
+  <version>1.0</version>
+
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!--
+      m-lib 만 선언하고 commons-lang3는 일부러 선언하지 않았다.
+      코드에서 직접 쓰는 의존성은 전이 의존성에 기대지 말고 여기에 직접 선언하는 것이 권장된다.
+    -->
+    <dependency>
+      <groupId>demo</groupId>
+      <artifactId>m-lib</artifactId>
+      <version>1.0</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+        </plugin>
+        <!-- dependency:tree 와 dependency:analyze 골을 제공한다. -->
+        <plugin>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
