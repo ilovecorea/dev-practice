@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- heap-check.sh 가 이클립스를 화면 없이 30초 동안 띄워 두는 데 쓰는 Ant 빌드 파일 -->
+<project name="sleep" default="sleep">
+  <target name="sleep">
+    <sleep seconds="30"/>
+  </target>
+</project>

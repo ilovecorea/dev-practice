@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  플러그인 업데이트 사이트를 내부망에 옮길 p2 저장소로 내려받는다.
+  인터넷에 연결된 PC의 이클립스로 실행한다(README.md 참고).
+
+  site : 플러그인 업데이트 사이트 주소
+  deps : 플러그인이 참조하는 저장소 주소(빠진 의존 플러그인을 가져올 곳)
+  iu   : 설치할 기능 ID(.feature.group 으로 끝난다)
+  dest : 내려받을 폴더의 전체 경로
+-->
+<project name="plugin-mirror" default="mirror">
+  <target name="mirror">
+    <!-- 1. 플러그인 업데이트 사이트 전체(분류 항목 포함)를 그대로 내려받는다. -->
+    <p2.mirror ignoreErrors="false">
+      <source>
+        <repository location="${site}"/>
+      </source>
+      <destination location="file:${dest}"/>
+    </p2.mirror>
+    <!-- 2. 같은 폴더에 기능이 필요로 하는 플러그인을 모두 더한다. -->
+    <p2.mirror ignoreErrors="false">
+      <source>
+        <repository location="${site}"/>
+        <repository location="${deps}"/>
+      </source>
+      <destination location="file:${dest}"/>
+      <iu id="${iu}"/>
+      <slicingOptions followStrict="false" includeOptional="false" includeNonGreedy="false" latestVersionOnly="true"/>
+    </p2.mirror>
+  </target>
+</project>
