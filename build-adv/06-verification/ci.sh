@@ -58,11 +58,9 @@ echo "== 2. 기본 정책(warn)과 fail 정책"
 printf 'x' >> "$D/tax-util-1.0.0.jar"
 # 기본 정책은 경고만 출력하고 깨진 JAR 를 받아, 컴파일 단계에서 실패한다.
 out=$(./mvnw -B -Dmaven.repo.local="$WORK/m2-warn" compile 2>&1) && { echo "실패: 깨진 JAR 로 컴파일이 성공했다"; exit 1; }
-# 문구가 다르면 원인을 볼 수 있게 체크섬 관련 출력을 먼저 보여 준다.
-if ! echo "$out" | grep -F '[WARNING] Checksum validation failed' | grep -qF '(REMOTE_EXTERNAL)'; then
-  echo "$out" | grep -i -E 'checksum|integrity|WARNING|ERROR' | head -30
-fi
-echo "$out" | grep -F '[WARNING] Checksum validation failed' | has '(REMOTE_EXTERNAL)'
+# 경고는 한 줄([WARNING] Checksum validation failed …)로 나오기도 하고, GitHub 러너처럼
+# 예외(ChecksumFailureException …)와 함께 여러 줄로 나오기도 한다. 그래서 REMOTE_EXTERNAL 표시만 확인한다.
+echo "$out" | grep -F 'Checksum validation failed' | has '(REMOTE_EXTERNAL)'
 echo "$out" | has '[WARNING] Could not validate integrity of download from'
 expect_fail "Checksum validation failed, expected '$(cat "$D/tax-util-1.0.0.jar.sha1")' (REMOTE_EXTERNAL)" \
   ./mvnw -B -C -Dmaven.repo.local="$WORK/m2-strict" compile
