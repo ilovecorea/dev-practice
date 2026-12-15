@@ -45,7 +45,7 @@ java VersionInfo
 | `ch07` | 컬렉션, 문자열, 파일 API의 대체 코드와 기본 문자 집합 | `CollectionFactoryDemo`, `CollectionMethodDemo`, `StringDemo`, `FileDemo`, `CharsetDemo` |
 | `ch08` | 스레드 풀, Future, 공유 변수의 동기화, CompletableFuture와 Java 8에 없는 메서드의 대체 코드 | `ExecutorDemo`, `PoolSizeDemo`, `SharedStateDemo`, `CompletableFutureDemo`, `CfMissingDemo` |
 | `ch09` | JVM 기본값, 메타스페이스, GC 로그, OutOfMemoryError 재현 | `GcDemo`, `HeapOomDemo`, `OomThreadDemo`, `MetaspaceOomDemo` |
-| `ch10` | 스레드 덤프, 힙 히스토그램, 힙 덤프, jstat, jcmd, jinfo로 진단할 대상 프로그램 | `DiagDemo` |
+| `ch10` | 스레드 덤프, 힙 히스토그램, 힙 덤프, jstat, jcmd, jinfo로 진단할 대상 프로그램. `loader/` 는 클래스 로더 계층, 같은 클래스를 두 로더로 읽는 예제, 버전이 다른 라이브러리 충돌 예제 | `DiagDemo`, `loader/run.sh` |
 
 `ch02` 는 두 폴더의 같은 이름 클래스를 각 JDK로 컴파일해 출력을 비교합니다.
 
@@ -69,4 +69,11 @@ java -XX:MaxMetaspaceSize=16m -cp out MetaspaceOomDemo
 cd ../ch10
 javac -encoding UTF-8 -d out DiagDemo.java
 java -Xms256m -Xmx256m -cp out DiagDemo
+```
+
+`ch10/loader` 의 예제는 `run.sh` 가 컴파일과 실행을 모두 합니다. 두 번째와 세 번째 예제는 일부러 `ClassCastException` 과 `NoSuchMethodError` 를 냅니다.
+
+```bash
+cd ch10/loader
+./run.sh
 ```

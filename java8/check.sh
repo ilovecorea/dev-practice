@@ -111,5 +111,12 @@ for ch in ch09 ch10; do
   compile "$J8" "$ch" "$work/$ch" || true
 done
 
+echo "== ch10/loader (클래스 로더 예제)"
+loader_out=$( (cd ch10/loader && J8="$J8" ./run.sh) 2>&1 )
+for want in "같은 클래스인가: false" "B의 count: 1" "Counter cannot be cast to Counter" \
+            "NoSuchMethodError: com.example.lib.Fee.calc(JI)J" "Loaded com.example.lib.Fee from" "fee-1.0.jar]"; do
+  printf '%s\n' "$loader_out" | grep -qF "$want" || { echo "[실패] ch10/loader: $want"; fail=1; }
+done
+
 if [ "$fail" = 1 ]; then echo "실패한 항목이 있습니다."; exit 1; fi
 echo "모두 통과했습니다."
