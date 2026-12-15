@@ -1,0 +1,13 @@
+# 전환 작업 목록. 찾을 정규식과 일치하는 곳이 대상 폴더에 하나도 없으면 그 작업을 마친 것으로 센다
+# ID	작업	처리 편	찾을 파일	찾을 정규식
+W-01	javax.annotation 참조 바꾸기	6편, 7편	*.java	import javax\.annotation
+W-02	JDK 내부 API 바꾸기	6편	*.java	sun\.misc\.
+W-03	Java 8 컴파일 설정 바꾸기	6편	pom.xml	<maven\.compiler\.(source|target)>1\.8<
+W-04	공유 SimpleDateFormat 고치기	6편	*.java	static (final )?SimpleDateFormat [A-Za-z_]+ *=
+W-05	Spring XML 설정 옮기기	7편	*.xml	<beans
+W-06	web.xml 옮기기	7편	*.xml	<web-app
+W-07	거래 코드 매핑 파일 옮기기	8편	*.properties	^DP[0-9]+=
+W-08	빈 이름으로 서비스 찾기 바꾸기	8편	*.java	getBean\(
+W-09	@Resource 필드 주입 바꾸기	8편, 9편	*.java	@Resource\(
+W-10	iBATIS API 바꾸기	9편	*.java	com\.ibatis
+W-11	iBATIS SQL 맵 문법 바꾸기	9편	*.xml	<sqlMap|#[A-Za-z]+#

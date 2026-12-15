@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: ${db.url:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: legacy
+    password: legacy123
+    hikari:
+      maximum-pool-size: 10
+  servlet:
+    encoding:
+      force: true
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    jdbc-type-for-null: "NULL"
+    call-setters-on-nulls: true

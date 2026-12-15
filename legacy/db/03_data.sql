@@ -1,0 +1,10 @@
+-- 실습 데이터. LEGACY로 접속해 실행한다.
+INSERT INTO cmm_cd VALUES ('PROD_CD', '01', '보통예금');
+INSERT INTO cmm_cd VALUES ('PROD_CD', '07', '정기예금');
+INSERT INTO cmm_cd VALUES ('ACCT_ST', '1', '정상');
+INSERT INTO cmm_cd VALUES ('ACCT_ST', '9', '해지');
+
+INSERT INTO acct_mst VALUES ('11012345678901', '홍길동', '01',    350000, '20250310', NULL,       '1', '20261201');
+INSERT INTO acct_mst VALUES ('12012345678902', '김영희', '07', 10000000, '20260101', '20270101', '1', '20260101');
+INSERT INTO acct_mst VALUES ('12012345678903', '이철수', '08',  5000000, '20260601', '20270601', '1', '20260601');
+COMMIT;

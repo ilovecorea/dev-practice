@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${db.url:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: legacy
+    password: legacy123
+    hikari:
+      maximum-pool-size: 10
+  servlet:
+    encoding:
+      force: true

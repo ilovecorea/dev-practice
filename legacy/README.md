@@ -1,0 +1,75 @@
+# 레거시 소스 전환 실습
+
+Java 8, Spring 4.3, iBATIS 2.3으로 만든 작은 수신 업무 레거시 프로젝트를 Java 25, Spring Boot 4.2, MyBatis 3.5로 단계별로 옮기는 실습 파일입니다. 폴더마다 전환 단계 하나의 결과가 들어 있습니다.
+
+## 준비물
+
+- JDK 8(레거시 프로젝트 실행용)과 JDK 25
+- Docker(Docker Compose 포함). 실습 DB로 Oracle Database Free를 띄웁니다.
+- Maven은 설치하지 않아도 됩니다. 폴더의 Maven Wrapper(`mvnw`)가 Maven 3.10.2를 내려받습니다.
+
+명령의 `$(/usr/libexec/java_home -v 25)` 는 macOS에서 JDK 경로를 찾는 명령입니다. 다른 운영체제에서는 JDK 설치 경로로 바꿉니다.
+
+비밀번호 파일은 저장소에 넣지 않습니다. `oracle_pwd.txt` 는 실습용 Oracle 관리자 비밀번호 파일이고, `oracle_pwd.txt.example` 을 복사해 만듭니다.
+
+```bash
+(umask 077; cp oracle_pwd.txt.example oracle_pwd.txt)
+```
+
+## 실습 DB
+
+DB가 준비되면 로그에 `DATABASE IS READY TO USE!` 가 나옵니다. 이 줄이 나온 뒤 사용자, 테이블, 데이터를 만듭니다.
+
+```bash
+docker compose up -d
+docker compose logs oracle | grep READY
+docker exec -i legacy-oracle sqlplus -s / as sysdba < db/01_create_user.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/FREEPDB1 < db/02_schema.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/FREEPDB1 < db/03_data.sql
+```
+
+## 단계별 폴더
+
+애플리케이션은 모두 `http://localhost:8080/tx.do` 로 거래를 받습니다. 한 번에 하나만 실행합니다.
+
+| 폴더 | 단계 | 실행 |
+| --- | --- | --- |
+| `.`(루트) | 레거시 프로젝트(Java 8, Spring 4.3, iBATIS 2.3) | `JAVA_HOME=$(/usr/libexec/java_home -v 1.8) ./mvnw -B jetty:run` |
+| `java25` | Java 25로 컴파일하고 실행 | `cd java25 && JAVA_HOME=$(/usr/libexec/java_home -v 25) ../mvnw -B jetty:run` |
+| `boot` | Spring Boot 4.2로 전환 | `cd boot && JAVA_HOME=$(/usr/libexec/java_home -v 25) ../mvnw -B -q clean package && java -jar target/legacy-deposit.jar` |
+| `framework` | 공통 모듈을 새 프레임워크 기능으로 이식 | `boot` 와 같음(`framework` 폴더에서) |
+| `mybatis` | iBATIS SQL 맵을 MyBatis 매퍼로 이식 | `boot` 와 같음(`mybatis` 폴더에서) |
+
+거래 하나를 보내 확인합니다.
+
+```bash
+curl -s -X POST http://localhost:8080/tx.do -d txCode=DP1001 -d acctNo=11012345678901
+```
+
+## 도구
+
+`tools` 폴더의 Java 파일은 JDK 25의 `java` 로 바로 실행합니다(예: `java tools/Regression.java`). 명령은 실습 폴더에서 실행합니다.
+
+| 파일 | 내용 |
+| --- | --- |
+| `tools/extract-rules.sh` | 업무 규칙 후보와 오류 코드 찾기 |
+| `tools/trace-tx.sh` | 거래 코드에서 호출 흐름 따라가기 |
+| `tools/http-check.sh`, `tools/http-check-fw.sh` | 전환 전후 응답 비교용 요청 보내기 |
+| `tools/TxServiceConvert.java` | 거래 코드 매핑을 `@TxCode` 어노테이션으로 바꾸기 |
+| `tools/SqlMapConvert.java` | iBATIS SQL 맵을 MyBatis 매퍼로 바꾸기 |
+| `tools/ConcurrentCall.java`, `tools/ConcurrentDeposit.java` | 동시 요청 보내기 |
+| `tools/Regression.java` | 회귀 검증 입력 보내기(`run`)와 결과 대조(`compare`) |
+| `tools/reset-data.sh` | DB 데이터를 처음 상태로 되돌리기 |
+| `tools/progress.sh` | 전환 작업 진척과 회귀 검증 진척 세기 |
+
+`tools/DateCompare.java` 와 `tools/TxKeyCheck.java` 는 실습 프로젝트의 클래스를 쓰므로, 빌드한 폴더의 클래스를 클래스 경로에 넣어 실행합니다.
+
+```bash
+java -cp java25/target/classes tools/DateCompare.java
+```
+
+## 정리
+
+```bash
+docker compose down -v
+```

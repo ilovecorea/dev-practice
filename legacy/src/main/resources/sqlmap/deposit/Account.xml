@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sqlMap PUBLIC "-//ibatis.apache.org//DTD SQL Map 2.0//EN"
+        "http://ibatis.apache.org/dtd/sql-map-2.dtd">
+<sqlMap namespace="Account">
+
+    <select id="selectAccount" parameterClass="java.util.Map" resultClass="java.util.HashMap">
+        SELECT a.acct_no   AS "acctNo",
+               a.cust_nm   AS "custNm",
+               a.prod_cd   AS "prodCd",
+               NVL(c.cd_nm, '미등록') AS "prodNm",
+               a.bal       AS "bal",
+               a.open_dt   AS "openDt",
+               a.mtrt_dt   AS "mtrtDt",
+               a.acct_st   AS "acctSt"
+          FROM acct_mst a, cmm_cd c
+         WHERE a.acct_no = #acctNo#
+           AND c.cd_grp(+) = 'PROD_CD'
+           AND c.cd(+) = a.prod_cd
+        <isNotEmpty property="lock">
+           FOR UPDATE
+        </isNotEmpty>
+    </select>
+
+    <update id="updateBalance" parameterClass="java.util.Map">
+        UPDATE acct_mst
+           SET bal = bal + #txAmt#,
+               last_tx_dt = #txDt#
+         WHERE acct_no = #acctNo#
+    </update>
+
+    <select id="selectNextTxSeq" parameterClass="java.util.Map" resultClass="java.lang.Long">
+        SELECT NVL(MAX(tx_seq), 0) + 1 FROM tx_hst WHERE acct_no = #acctNo#
+    </select>
+
+    <insert id="insertTxHistory" parameterClass="java.util.Map">
+        INSERT INTO tx_hst (acct_no, tx_seq, tx_dt, tx_tm, tx_cd, tx_amt, aft_bal, tx_key)
+        VALUES (#acctNo#, #txSeq#, #txDt#, #txTm#, #txCd#, #txAmt#, #aftBal#, #txKey#)
+    </insert>
+</sqlMap>

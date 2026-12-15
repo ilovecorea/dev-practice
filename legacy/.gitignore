@@ -1,0 +1,4 @@
+target/
+oracle_pwd.txt
+jetty.log
+result/
