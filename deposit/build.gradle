@@ -1,0 +1,103 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.oracle.database.jdbc:ojdbc17:23.26.4.0.0'
+    implementation 'com.oracle.database.jdbc:ucp17:23.26.4.0.0'
+}
+
+application {
+    mainClass = 'com.example.deposit.DbCheck'
+}
+
+tasks.register('openDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.account.AccountOpenDemo'
+}
+
+tasks.register('txnDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.txn.TxnDemo'
+}
+
+tasks.register('raceDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.txn.RaceDemo'
+}
+
+tasks.register('cancelDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.txn.CancelDemo'
+}
+
+tasks.register('doubleDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.interest.DoubleDemo'
+}
+
+tasks.register('interestDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.interest.InterestDemo'
+}
+
+tasks.register('mistakeDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.interest.MistakeDemo'
+}
+
+tasks.register('settleDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.settle.SettleDemo'
+}
+
+tasks.register('timeDepositDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.time.TimeDepositDemo'
+}
+
+tasks.register('installmentDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.installment.InstallmentDemo'
+}
+
+tasks.register('taxDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.tax.TaxDemo'
+}
+
+tasks.register('restrictionDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.restrict.RestrictionDemo'
+}
+
+tasks.register('closingDemo', JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.deposit.closing.ClosingDemo'
+}

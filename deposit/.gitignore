@@ -1,0 +1,5 @@
+.gradle/
+build/
+oracle_pwd.txt
+keys.env
+target/
