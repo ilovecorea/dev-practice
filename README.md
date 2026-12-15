@@ -25,6 +25,8 @@
 | 17 | [`spring-mid/`](spring-mid/) | Spring Boot 실습 중급 | JDK 25, Docker |
 | 18 | [`spring-adv/`](spring-adv/) | Spring Boot 실습 고급 | JDK 25, Docker(11편 변환 전 프로젝트는 JDK 17) |
 | 19 | [`eclipse/`](eclipse/) | 이클립스 실습 | Eclipse IDE 2026-12, JDK 8. 이클립스 프로젝트는 빌드 도구 없이 가져오고, `maven8/` 은 Maven, `gradle8/` 은 Gradle Wrapper로 빌드한다 |
+| 20 | [`build/`](build/) | 빌드 도구 실습 | JDK 25. 편마다 Maven과 Gradle 프로젝트를 함께 두고, 각 프로젝트의 Wrapper로 빌드한다 |
+| 21 | [`build-adv/`](build-adv/) | 빌드 도구 실습 심화 | JDK 25. 3·4편의 사내 저장소 실습은 Docker로 띄운 Nexus가 필요하다 |
 | 22 | [`aa/`](aa/) | AA 산출물 실습 | JDK 25. 9편의 동기 복제 검증은 Docker가 필요하다 |
 | 23 | [`infra/`](infra/) | 금융 시스템 인프라 실습 | Docker, Docker Compose. Java 코드도 컨테이너 안에서 실행한다. 3편 RAID 실습은 Lima 가상 머신이 필요하다 |
 

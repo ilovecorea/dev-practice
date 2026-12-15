@@ -30,6 +30,9 @@ node_modules/
 certs/
 !*.example
 
+# 시리즈 폴더 build/ 는 빌드 결과물이 아니다(그 안의 build/ 는 계속 뺀다)
+!/build/
+
 # 패키지 이름이 build 인 소스 폴더는 빌드 결과물이 아니다
 !**/src/**/build/
 
