@@ -65,6 +65,23 @@ docker exec spring-pg psql -U app -d member -c "create database tx42;"
 ./gradlew :ch08-jpa:bootRun --args='--spring.jpa.hibernate.ddl-auto=create --spring.jpa.show-sql=true'
 ```
 
+## 11편의 앱 실행
+
+11편의 마지막 절에서 만드는 `logback-spring.xml` 은 `ch11-logging/src/test/resources` 에 있습니다. 이 파일이 있으면 `logging.file.name` 같은 로그 속성이 적용되지 않으므로, 테스트에만 쓰고 jar에는 넣지 않았습니다. 글 앞쪽의 로그 파일과 구조화 로그 실습은 jar를 만들어 글의 명령대로 실행합니다.
+
+```bash
+./gradlew :ch11-logging:bootJar
+cd ch11-logging
+java -jar build/libs/demo-0.0.1-SNAPSHOT.jar --server.port=18080
+```
+
+프로필별 설정 실습은 `src/test/resources/logback-spring.xml` 을 `src/main/resources` 로 복사한 뒤 jar를 다시 만들어 실행합니다.
+
+```bash
+cp ch11-logging/src/test/resources/logback-spring.xml ch11-logging/src/main/resources/
+./gradlew :ch11-logging:bootJar
+```
+
 ## 5편의 secret.properties
 
 `ch05-config` 는 실행 폴더에 `secret.properties` 가 있으면 가져옵니다. `secret.properties.example` 을 `secret.properties` 로 복사해 값을 고칩니다. `secret.properties` 는 저장소에 넣지 않습니다.
