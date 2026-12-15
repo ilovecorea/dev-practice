@@ -6,7 +6,7 @@ Java 8, Spring 4.3, iBATIS 2.3으로 만든 작은 수신 업무 레거시 프�
 
 - JDK 8(레거시 프로젝트 실행용)과 JDK 25
 - Docker(Docker Compose 포함). 실습 DB로 Oracle Database Free를 띄웁니다.
-- Maven은 설치하지 않아도 됩니다. 폴더의 Maven Wrapper(`mvnw`)가 Maven 3.10.2를 내려받습니다.
+- Maven과 Gradle은 설치하지 않아도 됩니다. Maven Wrapper(`mvnw`)는 Maven 3.10.2를, Gradle Wrapper(`gradlew`)는 Gradle 9.9.3을 내려받습니다.
 
 명령의 `$(/usr/libexec/java_home -v 25)` 는 macOS에서 JDK 경로를 찾는 명령입니다. 다른 운영체제에서는 JDK 설치 경로로 바꿉니다.
 
@@ -40,6 +40,16 @@ docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s le
 | `framework` | 공통 모듈을 새 프레임워크 기능으로 이식 | `boot` 와 같음(`framework` 폴더에서) |
 | `mybatis` | iBATIS SQL 맵을 MyBatis 매퍼로 이식 | `boot` 와 같음(`mybatis` 폴더에서) |
 
+Gradle로도 같은 결과물을 만들 수 있습니다. 실습 폴더에서 한 번 실행하면 다섯 프로젝트를 모두 빌드하고, Gradle이 설치된 JDK 8과 JDK 25를 찾아 프로젝트마다 맞는 JDK로 컴파일합니다. 글은 Maven 명령으로 설명하고, Jetty 실행(`jetty:run`)은 Maven으로만 합니다.
+
+| 할 일 | Maven | Gradle |
+| --- | --- | --- |
+| 레거시 프로젝트 빌드 | `JAVA_HOME=$(/usr/libexec/java_home -v 1.8) ./mvnw -B package` | `./gradlew build` 로 다섯 프로젝트를 함께 빌드 |
+| 단계 폴더 빌드 | `JAVA_HOME=$(/usr/libexec/java_home -v 25) ./mvnw -B -f boot/pom.xml package` | `./gradlew :boot:build` |
+| 결과물 위치 | `target/legacy-deposit.war`, `boot/target/legacy-deposit.jar` | `build/libs/legacy-deposit.war`, `boot/build/libs/legacy-deposit.jar` |
+
+두 도구가 만든 WAR, JAR 파일에는 같은 클래스와 같은 버전의 라이브러리가 들어 있습니다. Spring Boot가 관리하는 `ojdbc8` 버전은 Maven 설정과 같은 19.33.0.0으로 고정했습니다.
+
 거래 하나를 보내 확인합니다.
 
 ```bash
@@ -60,7 +70,7 @@ curl -s -X POST http://localhost:8080/tx.do -d txCode=DP1001 -d acctNo=110123456
 | `tools/ConcurrentCall.java`, `tools/ConcurrentDeposit.java` | 동시 요청 보내기 |
 | `tools/Regression.java` | 회귀 검증 입력 보내기(`run`)와 결과 대조(`compare`) |
 | `tools/reset-data.sh` | DB 데이터를 처음 상태로 되돌리기 |
-| `tools/progress.sh` | 전환 작업 진척과 회귀 검증 진척 세기 |
+| `tools/progress.sh` | 작업 진척률과 검증 진척률 계산하기 |
 
 `tools/DateCompare.java` 와 `tools/TxKeyCheck.java` 는 실습 프로젝트의 클래스를 쓰므로, 빌드한 폴더의 클래스를 클래스 경로에 넣어 실행합니다.
 

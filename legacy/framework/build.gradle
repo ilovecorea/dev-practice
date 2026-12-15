@@ -1,0 +1,31 @@
+// 8편: 공통 모듈을 새 프레임워크 기능으로 이식한 단계. pom.xml 과 같은 라이브러리로 실행 가능한 JAR 파일을 만든다.
+plugins {
+    id 'java'
+    id 'org.springframework.boot'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+dependencies {
+    // Maven의 spring-boot-starter-parent 처럼 Spring Boot가 관리하는 버전을 쓴다
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.apache.ibatis:ibatis-sqlmap:2.3.4.726'
+    // Spring Boot BOM은 ojdbc8 을 더 높은 버전으로 관리한다. Maven에서는 직접 적은 버전이 이기지만,
+    // Gradle에서는 높은 버전이 이기므로 !! 로 버전을 고정해 pom.xml 과 같게 맞춘다
+    implementation 'com.oracle.database.jdbc:ojdbc8:19.33.0.0!!'
+}
+
+tasks.named('bootJar') {
+    archiveFileName = 'legacy-deposit.jar'
+}
+
+// 실행 가능한 JAR 파일 하나만 만든다(Maven과 같게)
+tasks.named('jar') {
+    enabled = false
+}

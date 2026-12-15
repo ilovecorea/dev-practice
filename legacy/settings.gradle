@@ -1,0 +1,3 @@
+// 실습 폴더 루트는 전환 전 레거시 프로젝트이고, 전환 단계 폴더 네 개를 하위 프로젝트로 함께 빌드한다.
+rootProject.name = 'legacy-deposit'
+include 'java25', 'boot', 'framework', 'mybatis'
