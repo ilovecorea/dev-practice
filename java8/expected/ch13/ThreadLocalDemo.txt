@@ -1,0 +1,6 @@
+== remove 없음
+pool-1-thread-1 요청(kim) 처리 사용자 = kim
+pool-1-thread-1 요청(null) 처리 사용자 = kim
+== finally 에서 remove
+pool-2-thread-1 요청(kim) 처리 사용자 = kim
+pool-2-thread-1 요청(null) 처리 사용자 = null

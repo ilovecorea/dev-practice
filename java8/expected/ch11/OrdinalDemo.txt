@@ -1,0 +1,2 @@
+저장한 값 = 1 (DORMANT)
+다음 배포에서 읽은 값 = SUSPENDED

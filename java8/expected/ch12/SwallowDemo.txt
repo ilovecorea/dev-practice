@@ -1,0 +1,2 @@
+빈 catch 결과 = true, 잔액 = 10000
+finally return 결과 = true, 잔액 = 10000

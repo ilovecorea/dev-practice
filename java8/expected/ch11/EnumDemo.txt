@@ -1,0 +1,11 @@
+잔액 = 17000
+건수 = {DEPOSIT=2, WITHDRAWAL=1, TRANSFER_OUT=1}
+출금 제한 대상 = [WITHDRAWAL, TRANSFER_OUT], 03 포함 = true
+이체입금 -> 입금 계열
+0 DEPOSIT 01
+1 WITHDRAWAL 02
+2 TRANSFER_OUT 03
+3 TRANSFER_IN 04
+입금
+valueOf: No enum constant TxType.01
+fromCode: 알 수 없는 거래 구분 코드: 99

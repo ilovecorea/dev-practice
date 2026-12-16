@@ -1,0 +1,12 @@
+BizException: 금리 조회 실패
+	at CauseDemo.loseCause(CauseDemo.java:14)
+	at CauseDemo.main(CauseDemo.java:28)
+----
+코드 = E501
+BizException: 금리 조회 실패: DEP01
+	at CauseDemo.keepCause(CauseDemo.java:22)
+	at CauseDemo.main(CauseDemo.java:34)
+Caused by: java.io.IOException: rate.dat 읽기 실패: 파일이 없습니다
+	at CauseDemo.readRate(CauseDemo.java:7)
+	at CauseDemo.keepCause(CauseDemo.java:20)
+	... 1 more

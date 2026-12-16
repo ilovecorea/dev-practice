@@ -1,0 +1,3 @@
+main 시작
+RateTable 생성: worker-0
+같은 객체 = true

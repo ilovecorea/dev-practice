@@ -10,6 +10,7 @@
 #   3. macOS 의 /usr/libexec/java_home -v 1.8
 # JDK 25(J25, JAVA_HOME_25_X64, java_home -v 25)가 있으면 ch02/java25 도 컴파일하고 실행한다.
 # ch09 는 메모리 부족을 일부러 일으키고 ch10 은 끝나지 않으므로 컴파일만 한다.
+# ch11~ch13 은 결과가 일정한 예제만 실행하고, ch14 는 DB가 필요해 드라이버가 있을 때 컴파일만 한다.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -42,9 +43,20 @@ POST_JDK8="1.8.0_514"
 # run_all <JDK> <클래스 폴더> <기대 출력 폴더>: main 메서드가 있는 클래스를 모두 실행한다.
 # 종료 코드를 확인하고, 기대 출력 파일이 있으면 출력을 비교한다.
 run_all() {
-  local c exp
+  local c
   for c in $(cd "$2" && ls *.class | grep -v '\$' | sed 's/\.class$//'); do
     "$1/bin/javap" -cp "$2" "$c" | grep -q 'public static void main' || continue
+    run_one "$1" "$2" "$3" "$c"
+  done
+}
+
+# run_one <JDK> <클래스 폴더> <기대 출력 폴더> <클래스>: 클래스 하나를 실행하고 출력을 비교한다.
+run_one() {
+  local c="$4" exp
+  if [ -n "${SKIP_RUN:-}" ] && printf ' %s ' "$SKIP_RUN" | grep -qF " $c "; then
+    echo "   실행 건너뜀 $c (예외로 끝나는 예제)"; return
+  fi
+  for _ in 1; do
     if ! (cd "$work" && "$1/bin/java" -cp "$2" "$c" > "$work/run.out" 2>&1); then
       tail -5 "$work/run.out"; echo "[실패] 실행: $c"; fail=1; continue
     fi
@@ -117,6 +129,30 @@ for want in "같은 클래스인가: false" "B의 count: 1" "Counter cannot be c
             "NoSuchMethodError: com.example.lib.Fee.calc(JI)J" "Loaded com.example.lib.Fee from" "fee-1.0.jar]"; do
   printf '%s\n' "$loader_out" | grep -qF "$want" || { echo "[실패] ch10/loader: $want"; fail=1; }
 done
+
+echo "== ch11 (RawTypeDemo 는 ClassCastException 으로 끝나는 예제라 실행하지 않는다)"
+compile "$J8" ch11 "$work/ch11" && SKIP_RUN="RawTypeDemo" run_all "$J8" "$work/ch11" ch11
+for f in ch11/errors/InvariantError.java ch11/errors/ExtendsAddError.java ch11/errors/ErasureError.java; do must_fail "$J8" "$f"; done
+
+echo "== ch12"
+compile "$J8" ch12 "$work/ch12" && run_all "$J8" "$work/ch12" ch12
+
+# ch13 의 VisibilityDemo, SingletonFieldDemo, SharedMapDemo, PerfDemo, LeakDemo 는
+# 결과가 실행할 때마다 달라지거나(스레드, 시간) 운영체제 설정이 필요하므로 컴파일만 한다.
+echo "== ch13 (결과가 일정한 예제만 실행)"
+if compile "$J8" ch13 "$work/ch13"; then
+  for c in LazyInitDemo ThreadLocalDemo SuppressedDemo; do run_one "$J8" "$work/ch13" ch13 "$c"; done
+fi
+
+# ch14 는 Oracle Database 와 JDBC 드라이버가 필요하다. 드라이버 jar 가 있으면 컴파일만 한다.
+if ls ch14/lib/ojdbc8-*.jar > /dev/null 2>&1; then
+  echo "== ch14 (컴파일만, 실행은 ch14/run.sh)"
+  mkdir -p "$work/ch14"
+  "$J8/bin/javac" -encoding UTF-8 -nowarn -cp "$(ls ch14/lib/ojdbc8-*.jar | head -1)" -d "$work/ch14" ch14/*.java \
+    || { echo "[실패] 컴파일: ch14"; fail=1; }
+else
+  echo "== ch14 는 JDBC 드라이버(ch14/lib/ojdbc8-*.jar)가 없어 건너뜁니다."
+fi
 
 if [ "$fail" = 1 ]; then echo "실패한 항목이 있습니다."; exit 1; fi
 echo "모두 통과했습니다."

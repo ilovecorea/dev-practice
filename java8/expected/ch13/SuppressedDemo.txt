@@ -1,0 +1,2 @@
+finally: java.lang.IllegalStateException: close 실패, suppressed 0개
+try-with-resources: java.lang.IllegalArgumentException: 조회 실패, suppressed = java.lang.IllegalStateException: close 실패

@@ -10,7 +10,7 @@
 
 ## 전체 확인
 
-`check.sh` 는 모든 예제를 JDK 8로 컴파일하고, 스스로 끝나는 예제(`ch01`~`ch08`)를 실행해 종료 코드를 확인합니다. 실행한 출력은 `expected/` 의 기대 출력과 비교합니다. 기대 출력은 글에 실린 출력과 같습니다. `ch01` 의 예제는 JDK 판과 보안 설정을 출력하므로, 글과 같은 8u514일 때만 출력을 비교합니다. 일부러 컴파일 오류를 내는 예제(`ch01/Blank.java`, `ch04/errors/`)는 오류가 나는지 확인합니다.
+`check.sh` 는 모든 예제를 JDK 8로 컴파일하고, 스스로 끝나는 예제(`ch01`~`ch08`, `ch11`, `ch12`, `ch13` 의 일부)를 실행해 종료 코드를 확인합니다. `ch14` 는 JDBC 드라이버가 `ch14/lib` 에 있을 때만 컴파일합니다. 실행한 출력은 `expected/` 의 기대 출력과 비교합니다. 기대 출력은 글에 실린 출력과 같습니다. `ch01` 의 예제는 JDK 판과 보안 설정을 출력하므로, 글과 같은 8u514일 때만 출력을 비교합니다. 일부러 컴파일 오류를 내는 예제(`ch01/Blank.java`, `ch04/errors/`)는 오류가 나는지 확인합니다.
 
 ```bash
 ./check.sh
@@ -46,6 +46,10 @@ java VersionInfo
 | `ch08` | 스레드 풀, Future, 공유 변수의 동기화, CompletableFuture와 Java 8에 없는 메서드의 대체 코드 | `ExecutorDemo`, `PoolSizeDemo`, `SharedStateDemo`, `CompletableFutureDemo`, `CfMissingDemo` |
 | `ch09` | JVM 기본값, 메타스페이스, GC 로그, OutOfMemoryError 재현 | `GcDemo`, `HeapOomDemo`, `OomThreadDemo`, `MetaspaceOomDemo` |
 | `ch10` | 스레드 덤프, 힙 히스토그램, 힙 덤프, jstat, jcmd, jinfo로 진단할 대상 프로그램. `loader/` 는 클래스 로더 계층, 같은 클래스를 두 로더로 읽는 예제, 버전이 다른 라이브러리 충돌 예제 | `DiagDemo`, `loader/run.sh` |
+| `ch11` | 제네릭 클래스와 메서드, 와일드카드, enum 코드 값, 어노테이션과 리플렉션. `RawTypeDemo` 는 `ClassCastException` 으로 끝나는 예제, `errors/` 는 컴파일 오류(`UncheckedWarn.java` 는 경고)를 내는 예제 | `GenericDemo`, `RawTypeDemo`, `WildcardDemo`, `EnumDemo`, `OrdinalDemo`, `AnnotationDemo`, `RepeatableDemo` |
+| `ch12` | 정적 팩터리 메서드와 빌더, 상속과 감싸기, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API | `CreationDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `PitfallDemo`, `AsListDemo` |
+| `ch13` | 가시성과 volatile, 공유 객체의 필드, 지연 초기화, ThreadLocal, 공유 HashMap, 반복 비용, 자원 누수. 스레드와 시간에 따라 결과가 달라지는 예제가 있다. `LeakDemo` 는 `bash -c "ulimit -n 256; java -cp out LeakDemo leak"` 으로 실행한다 | `VisibilityDemo`, `SingletonFieldDemo`, `LazyInitDemo`, `ThreadLocalDemo`, `SharedMapDemo`, `PerfDemo`, `LeakDemo`, `SuppressedDemo` |
+| `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh` |
 
 `ch02` 는 두 폴더의 같은 이름 클래스를 각 JDK로 컴파일해 출력을 비교합니다.
 
@@ -77,3 +81,20 @@ java -Xms256m -Xmx256m -cp out DiagDemo
 cd ch10/loader
 ./run.sh
 ```
+
+## ch14 실행
+
+`ch14` 는 Docker로 띄운 Oracle Database Free와 JDBC 드라이버 jar가 필요합니다. 드라이버는 저장소에 넣지 않았으므로 Maven Central에서 받습니다.
+
+```bash
+cd ch14
+mkdir -p lib
+curl -o lib/ojdbc8-23.26.4.0.0.jar \
+  https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc8/23.26.4.0.0/ojdbc8-23.26.4.0.0.jar
+docker run -d --name java8-oracle -p 1581:1521 \
+  -e ORACLE_PASSWORD=oracle -e APP_USER=bank -e APP_USER_PASSWORD=bank \
+  gvenzl/oracle-free:23.26.4-slim-faststart
+./run.sh
+```
+
+`run.sh` 는 `SetupDemo` 로 테이블을 다시 만든 뒤 나머지 예제를 실행합니다. 다른 드라이버로 실행하려면 `OJDBC` 에 jar 경로를 지정합니다. 접속 정보는 `-Ddb.url`, `-Ddb.user`, `-Ddb.password` 시스템 속성으로 바꿉니다.

@@ -1,2 +1,3 @@
 *.class
 out*/
+ch14/lib/*.jar

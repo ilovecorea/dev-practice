@@ -1,0 +1,3 @@
+입금 합계 = 35000
+출금 합계 = 2000
+all = [Deposit(10000)], deposits = [Deposit(30000), Deposit(5000), Deposit(10000)]
