@@ -1,0 +1,5 @@
+sum         185000
+average     30833.333333333332
+summary     LongSummaryStatistics{count=6, sum=185000, min=5000, average=30833.333333, max=70000}
+reduce      185000
+range       [1, 2, 3, 4, 5]
