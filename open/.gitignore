@@ -1,0 +1,4 @@
+# 실습 중 만드는 비밀번호 파일, 내려받는 드라이버, 리허설 로그는 저장소에 넣지 않는다
+oracle_pwd.txt
+lib/*.jar
+rehearsal/logs/

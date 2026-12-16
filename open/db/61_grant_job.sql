@@ -1,0 +1,3 @@
+-- TOBE 계정이 배치 작업(DBMS_SCHEDULER)을 만들 수 있게 권한을 준다. SYS로 접속해 실행한다.
+ALTER SESSION SET CONTAINER = FREEPDB1;
+GRANT CREATE JOB TO tobe;
