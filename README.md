@@ -34,6 +34,7 @@
 | 26 | [`core/`](core/) | 코어뱅킹 계정계 아키텍처 실습 | JDK 25, Docker(Oracle Database Free) |
 | 27 | [`docker-adv/`](docker-adv/) | Docker 실습 심화 | Docker. 실습 대부분은 `--privileged` 컨테이너 안에서 진행한다 |
 | 28 | [`loan/`](loan/) | 코어뱅킹 여신 연동 실습 | JDK 25, Docker(Oracle Database Free). 통합 테스트는 Testcontainers로 Oracle을 띄운다 |
+| 29 | [`gitops/`](gitops/) | GitOps로 쿠버네티스 운영 환경 만들기 | Docker, kind, kubectl, Helm. CI는 YAML 문법, kustomize 결과, `hello-app` 빌드만 확인한다 |
 
 ## 사용 방법
 
