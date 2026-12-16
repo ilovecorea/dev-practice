@@ -9,7 +9,7 @@ public class ThisDemo {
                 System.out.println("익명 클래스의 this: " + this.getClass().getName());
             }
         };
-        Runnable lambda = () -> System.out.println("람다의 this       : " + this.getClass().getName() + ", name=" + this.name);
+        Runnable lambda = () -> System.out.println("람다의 this: " + this.getClass().getName() + ", name=" + this.name);
 
         anonymous.run();
         lambda.run();
