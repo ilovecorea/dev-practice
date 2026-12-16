@@ -1,2 +1,5 @@
 account.equals(vip): true
 vip.equals(account): false
+gold.equals(account): true
+account.equals(silver): true
+gold.equals(silver): false
