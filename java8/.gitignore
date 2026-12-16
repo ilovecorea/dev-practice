@@ -1,3 +1,4 @@
 *.class
 out*/
 ch14/lib/*.jar
+ch12/tools/lib/*.jar

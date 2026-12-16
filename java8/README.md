@@ -47,7 +47,7 @@ java VersionInfo
 | `ch09` | JVM 기본값, 메타스페이스, GC 로그, OutOfMemoryError 재현 | `GcDemo`, `HeapOomDemo`, `OomThreadDemo`, `MetaspaceOomDemo` |
 | `ch10` | 스레드 덤프, 힙 히스토그램, 힙 덤프, jstat, jcmd, jinfo로 진단할 대상 프로그램. `loader/` 는 클래스 로더 계층, 같은 클래스를 두 로더로 읽는 예제, 버전이 다른 라이브러리 충돌 예제 | `DiagDemo`, `loader/run.sh` |
 | `ch11` | 제네릭 클래스와 메서드, 와일드카드, enum 코드 값, 어노테이션과 리플렉션. `RawTypeDemo` 는 `ClassCastException` 으로 끝나는 예제, `errors/` 는 컴파일 오류(`UncheckedWarn.java` 는 경고)를 내는 예제 | `GenericDemo`, `RawTypeDemo`, `WildcardDemo`, `EnumDemo`, `OrdinalDemo`, `AnnotationDemo`, `RepeatableDemo` |
-| `ch12` | 정적 팩터리 메서드와 빌더, 상속과 감싸기, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API | `CreationDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `PitfallDemo`, `AsListDemo` |
+| `ch12` | 정적 팩터리 메서드와 빌더, 상속과 컴포지션, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API. `tools/` 는 equals와 hashCode를 Objects, Lombok, Commons Lang으로 만드는 예제다(아래 "ch12/tools 실행") | `CreationDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `PitfallDemo`, `AsListDemo` |
 | `ch13` | 가시성과 volatile, 공유 객체의 필드, 지연 초기화, ThreadLocal, 공유 HashMap, 반복 비용, 자원 누수. 스레드와 시간에 따라 결과가 달라지는 예제가 있다. `LeakDemo` 는 `bash -c "ulimit -n 256; java -cp out LeakDemo leak"` 으로 실행한다 | `VisibilityDemo`, `SingletonFieldDemo`, `LazyInitDemo`, `ThreadLocalDemo`, `SharedMapDemo`, `PerfDemo`, `LeakDemo`, `SuppressedDemo` |
 | `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh` |
 
@@ -79,6 +79,20 @@ java -Xms256m -Xmx256m -cp out DiagDemo
 
 ```bash
 cd ch10/loader
+./run.sh
+```
+
+## ch12/tools 실행
+
+`ch12/tools` 는 Lombok과 Commons Lang jar가 필요합니다. jar는 저장소에 넣지 않았으므로 Maven Central에서 받습니다.
+
+```bash
+cd ch12/tools
+mkdir -p lib
+curl -o lib/lombok-1.18.48.jar \
+  https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar
+curl -o lib/commons-lang3-3.22.0.jar \
+  https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar
 ./run.sh
 ```
 

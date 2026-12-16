@@ -70,9 +70,9 @@ run_one() {
     if [ "$c" = CharsetDemo ] && ! head -1 "$work/run.out" | grep -q 'UTF-8$'; then
       echo "   실행 $c (기본 문자 집합이 UTF-8이 아니라 출력 비교를 건너뜀)"; continue
     fi
-    # ExecutorDemo 는 작업을 맡은 스레드의 번호가 실행할 때마다 바뀐다.
-    if diff <(sed -E 's/pool-N-thread-[0-9]+/pool-N-thread-?/' "$exp") \
-            <(sed -E 's/pool-N-thread-[0-9]+/pool-N-thread-?/' "$work/run.out") > "$work/diff.out"; then
+    # ExecutorDemo, LazyInitDemo 는 작업을 맡은 스레드의 번호가 실행할 때마다 바뀐다.
+    if diff <(sed -E 's/pool-N-thread-[0-9]+/pool-N-thread-?/; s/worker-[0-9]+/worker-?/' "$exp") \
+            <(sed -E 's/pool-N-thread-[0-9]+/pool-N-thread-?/; s/worker-[0-9]+/worker-?/' "$work/run.out") > "$work/diff.out"; then
       echo "   실행 $c (출력 같음)"
     else
       cat "$work/diff.out"; echo "[실패] 출력이 다름: $c"; fail=1
@@ -136,6 +136,16 @@ for f in ch11/errors/InvariantError.java ch11/errors/ExtendsAddError.java ch11/e
 
 echo "== ch12"
 compile "$J8" ch12 "$work/ch12" && run_all "$J8" "$work/ch12" ch12
+
+# ch12/tools 는 Lombok, Commons Lang jar 가 필요하다. jar 가 있으면 컴파일만 한다(실행 시간이 매번 달라 출력은 비교하지 않는다).
+if ls ch12/tools/lib/lombok-*.jar ch12/tools/lib/commons-lang3-*.jar > /dev/null 2>&1; then
+  echo "== ch12/tools (컴파일만, 실행은 ch12/tools/run.sh)"
+  mkdir -p "$work/ch12-tools"
+  "$J8/bin/javac" -encoding UTF-8 -nowarn -cp "$(ls ch12/tools/lib/*.jar | tr '\n' ':')" -d "$work/ch12-tools" ch12/tools/*.java \
+    || { echo "[실패] 컴파일: ch12/tools"; fail=1; }
+else
+  echo "== ch12/tools 는 Lombok, Commons Lang jar(ch12/tools/lib)가 없어 건너뜁니다."
+fi
 
 # ch13 의 VisibilityDemo, SingletonFieldDemo, SharedMapDemo, PerfDemo, LeakDemo 는
 # 결과가 실행할 때마다 달라지거나(스레드, 시간) 운영체제 설정이 필요하므로 컴파일만 한다.
