@@ -1,0 +1,9 @@
+[반사성] rate.equals(rate): false
+[반사성] list.contains: false, list.remove: false
+[반사성] set.contains: true
+[추이성] a=b: true, b=c: true, a=c: false
+[추이성] a, b, c 순서: [100, 102]
+[추이성] b, a, c 순서: [101]
+[일관성] 기준일 2026-12-16: true
+[일관성] 기준일 2027-01-01: false
+[null-아님] Objects.equals(branch, null): NullPointerException
