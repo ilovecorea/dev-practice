@@ -1,0 +1,53 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: hello-pr
+  namespace: ci
+spec:
+  params:
+    - name: repo-url
+    - name: repo
+    - name: revision
+    - name: pr-number
+  resourcetemplates:
+    - apiVersion: tekton.dev/v1
+      kind: PipelineRun
+      metadata:
+        generateName: hello-pr-
+        labels:
+          gitops.test/trigger: gitea-pr
+          gitops.test/pr: "$(tt.params.pr-number)"
+      spec:
+        pipelineRef:
+          name: hello-pr
+        params:
+          - name: repo-url
+            value: $(tt.params.repo-url)
+          - name: repo
+            value: $(tt.params.repo)
+          - name: revision
+            value: $(tt.params.revision)
+        workspaces:
+          - name: source
+            volumeClaimTemplate:
+              spec:
+                accessModes:
+                  - ReadWriteOnce
+                resources:
+                  requests:
+                    storage: 256Mi
+          - name: git-auth
+            secret:
+              secretName: gitea-read
+          - name: maven-settings
+            secret:
+              secretName: maven-settings
+          - name: ca
+            configMap:
+              name: gitops-ca
+          - name: status-token
+            secret:
+              secretName: gitea-status
+          - name: sonar-token
+            secret:
+              secretName: sonarqube-token-pr

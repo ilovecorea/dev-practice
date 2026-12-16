@@ -1,0 +1,73 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-promote
+  namespace: ci
+spec:
+  description: 검증한 이미지 태그를 운영 환경 overlay에 적는 PR을 엽니다. 이미지는 다시 빌드하지 않습니다.
+  params:
+    - name: tag
+      type: string
+      description: 승격할 이미지 태그
+    - name: image-repo
+      type: string
+      default: harbor.gitops.test:8443/apps/hello-app
+    - name: deploy-repo-url
+      type: string
+      default: https://gitea.gitops.test:8443/platform/deploy.git
+    - name: overlay
+      type: string
+      default: apps/hello/overlays/prod
+  workspaces:
+    - name: status-token
+    - name: ca
+    - name: deploy-repo
+    - name: deploy-auth
+  results:
+    - name: source-commit
+      value: $(tasks.promote-check.results.SOURCE_COMMIT)
+    - name: pr-number
+      value: $(tasks.open-pr.results.PR_NUMBER)
+  tasks:
+    - name: promote-check
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: promote-check
+      params:
+        - name: tag
+          value: $(params.tag)
+        - name: image-repo
+          value: $(params.image-repo)
+      workspaces:
+        - name: token
+          workspace: status-token
+        - name: ca
+          workspace: ca
+    - name: open-pr
+      runAfter:
+        - promote-check
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: deploy-pr
+      params:
+        - name: repo-url
+          value: $(params.deploy-repo-url)
+        - name: overlay
+          value: $(params.overlay)
+        - name: image-name
+          value: $(params.image-repo)
+        - name: tag
+          value: $(params.tag)
+        - name: source-commit
+          value: $(tasks.promote-check.results.SOURCE_COMMIT)
+      workspaces:
+        - name: output
+          workspace: deploy-repo
+        - name: git-auth
+          workspace: deploy-auth
+        - name: ca
+          workspace: ca

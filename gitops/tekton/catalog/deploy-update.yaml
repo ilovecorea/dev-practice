@@ -1,0 +1,104 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: deploy-update
+spec:
+  description: 배포 저장소 overlay의 이미지 태그를 바꿔 커밋하고 push합니다.
+  params:
+    - name: repo-url
+      type: string
+    - name: branch
+      type: string
+      default: main
+    - name: overlay
+      type: string
+      description: kustomization.yaml이 있는 폴더
+    - name: image-name
+      type: string
+    - name: tag
+      type: string
+    - name: source-commit
+      type: string
+      description: 이미지를 빌드한 앱 커밋
+    - name: gitImage
+      type: string
+      default: harbor.gitops.test:8443/library/git-clone:v1.7.1
+    - name: yqImage
+      type: string
+      default: harbor.gitops.test:8443/library/yq:4.55.1
+  workspaces:
+    - name: output
+      description: 배포 저장소를 받을 빈 폴더
+    - name: git-auth
+      description: .git-credentials와 .gitconfig가 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    - name: COMMIT
+      description: 배포 저장소에 만든 커밋
+  stepTemplate:
+    securityContext:
+      runAsUser: 65532
+    env:
+      - name: HOME
+        value: /tmp/home
+      - name: GIT_SSL_CAINFO
+        value: $(workspaces.ca.path)/ca.crt
+  steps:
+    - name: clone
+      image: $(params.gitImage)
+      env:
+        - name: REPO_URL
+          value: $(params.repo-url)
+        - name: BRANCH
+          value: $(params.branch)
+      script: |
+        #!/bin/sh
+        set -e
+        mkdir -p "$HOME"
+        cp "$(workspaces.git-auth.path)/.git-credentials" "$HOME/.git-credentials"
+        cp "$(workspaces.git-auth.path)/.gitconfig" "$HOME/.gitconfig"
+        git clone --branch "$BRANCH" "$REPO_URL" "$(workspaces.output.path)/repo"
+    - name: set-tag
+      image: $(params.yqImage)
+      env:
+        - name: IMAGE_NAME
+          value: $(params.image-name)
+        - name: TAG
+          value: $(params.tag)
+      script: |
+        #!/bin/sh
+        set -e
+        cd "$(workspaces.output.path)/repo/$(params.overlay)"
+        yq -i '(.images[] | select(.name == strenv(IMAGE_NAME))).newTag = strenv(TAG)' kustomization.yaml
+        yq '.images' kustomization.yaml
+    - name: commit-push
+      image: $(params.gitImage)
+      env:
+        - name: BRANCH
+          value: $(params.branch)
+        - name: OVERLAY
+          value: $(params.overlay)
+        - name: TAG
+          value: $(params.tag)
+        - name: SOURCE_COMMIT
+          value: $(params.source-commit)
+      script: |
+        #!/bin/sh
+        set -e
+        mkdir -p "$HOME"
+        cp "$(workspaces.git-auth.path)/.git-credentials" "$HOME/.git-credentials"
+        cp "$(workspaces.git-auth.path)/.gitconfig" "$HOME/.gitconfig"
+        cd "$(workspaces.output.path)/repo"
+        git config user.name tekton
+        git config user.email tekton@gitops.test
+        git add "$OVERLAY/kustomization.yaml"
+        if git diff --cached --quiet; then
+          echo "이미 $TAG 입니다. 커밋하지 않습니다."
+          git rev-parse HEAD | tr -d '\n' > $(results.COMMIT.path)
+          exit 0
+        fi
+        git commit -q -m "$OVERLAY 이미지를 $TAG 로 변경" -m "앱 커밋: $SOURCE_COMMIT"
+        git push origin "HEAD:$BRANCH"
+        git rev-parse HEAD | tr -d '\n' > $(results.COMMIT.path)
+        git log --oneline -1

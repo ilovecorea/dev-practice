@@ -1,0 +1,42 @@
+# 관리용 클러스터에 적용한다. Tekton이 보내는 CloudEvents의 시각, 종류, 실행 이름을 로그로 남기는 시험용 수신기(28편)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-log
+  namespace: mail
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: event-log}
+  template:
+    metadata:
+      labels: {app: event-log}
+    spec:
+      containers:
+        - name: log
+          image: python:3.13-alpine
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              import json
+              from http.server import BaseHTTPRequestHandler, HTTPServer
+              class H(BaseHTTPRequestHandler):
+                  def do_POST(self):
+                      body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                      run = body.get("pipelineRun") or body.get("taskRun") or {}
+                      print(self.headers["Ce-Time"], self.headers["Ce-Type"], run.get("metadata", {}).get("name"))
+                      self.send_response(202); self.end_headers()
+                  def log_message(self, *a): pass
+              HTTPServer(("", 8080), H).serve_forever()
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-log
+  namespace: mail
+spec:
+  selector: {app: event-log}
+  ports:
+    - port: 8080

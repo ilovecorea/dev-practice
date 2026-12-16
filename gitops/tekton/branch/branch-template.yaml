@@ -1,0 +1,50 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerTemplate
+metadata:
+  name: hello-branch
+  namespace: ci
+spec:
+  params:
+    - name: repo-url
+    - name: ref
+    - name: revision
+  resourcetemplates:
+    - apiVersion: tekton.dev/v1
+      kind: PipelineRun
+      metadata:
+        generateName: hello-branch-
+        labels:
+          gitops.test/trigger: gitea-branch
+        annotations:
+          gitops.test/ref: $(tt.params.ref)
+      spec:
+        pipelineRef:
+          name: hello-branch
+        params:
+          - name: repo-url
+            value: $(tt.params.repo-url)
+          - name: ref
+            value: $(tt.params.ref)
+          - name: revision
+            value: $(tt.params.revision)
+        workspaces:
+          - name: source
+            volumeClaimTemplate:
+              spec:
+                accessModes:
+                  - ReadWriteOnce
+                resources:
+                  requests:
+                    storage: 256Mi
+          - name: git-auth
+            secret:
+              secretName: gitea-read
+          - name: maven-settings
+            secret:
+              secretName: maven-settings
+          - name: ca
+            configMap:
+              name: gitops-ca
+          - name: docker-config
+            secret:
+              secretName: harbor-push-branch

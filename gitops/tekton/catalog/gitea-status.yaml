@@ -1,0 +1,63 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: gitea-status
+spec:
+  description: Gitea 커밋에 빌드 상태를 표시합니다.
+  params:
+    - name: api-url
+      type: string
+      default: https://gitea.gitops.test:8443/api/v1
+    - name: repo
+      type: string
+      description: 조직/저장소
+    - name: sha
+      type: string
+    - name: state
+      type: string
+      description: pending, success, failure, error 또는 Task 상태(Succeeded, Failed, Completed, None)
+    - name: context
+      type: string
+      default: tekton/hello-pr
+    - name: description
+      type: string
+      default: ""
+    - name: curlImage
+      type: string
+      default: harbor.gitops.test:8443/library/curl:8.24.0
+  workspaces:
+    - name: token
+      description: token 키가 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  steps:
+    - name: post
+      image: $(params.curlImage)
+      env:
+        - name: API_URL
+          value: $(params.api-url)
+        - name: REPO
+          value: $(params.repo)
+        - name: SHA
+          value: $(params.sha)
+        - name: STATE
+          value: $(params.state)
+        - name: CONTEXT
+          value: $(params.context)
+        - name: DESCRIPTION
+          value: $(params.description)
+      script: |
+        #!/bin/sh
+        set -e
+        case "$STATE" in
+          Succeeded|Completed) STATE=success ;;
+          Failed) STATE=failure ;;
+          None) STATE=error ;;
+        esac
+        BODY=$(printf '{"state":"%s","context":"%s","description":"%s"}' "$STATE" "$CONTEXT" "$DESCRIPTION")
+        curl -sS -f -o /dev/null -w "status %{http_code}\n" \
+          --cacert "$(workspaces.ca.path)/ca.crt" \
+          -H "Authorization: token $(cat $(workspaces.token.path)/token)" \
+          -H 'Content-Type: application/json' -d "$BODY" \
+          "$API_URL/repos/$REPO/statuses/$SHA"
+        echo "$SHA $CONTEXT $STATE"

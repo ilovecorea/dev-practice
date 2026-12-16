@@ -1,0 +1,25 @@
+# SonarQube Community Build를 내장 데이터베이스(H2)로 실행한다. 실습용 설정이다 (19편)
+community:
+  enabled: true
+  buildNumber: "26.12.0.136340"
+monitoringPasscodeSecretName: sonarqube-monitoring
+monitoringPasscodeSecretKey: passcode
+persistence:
+  enabled: true
+  size: 5Gi
+resources:
+  requests:
+    cpu: 500m
+    memory: 2Gi
+  limits:
+    cpu: 2
+    memory: 4Gi
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - name: sonar.gitops.test
+      path: /
+  tls:
+    - hosts:
+        - sonar.gitops.test

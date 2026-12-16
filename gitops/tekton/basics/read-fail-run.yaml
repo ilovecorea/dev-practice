@@ -1,0 +1,10 @@
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata:
+  generateName: read-fail-
+spec:
+  taskRef:
+    name: read-file
+  workspaces:
+    - name: input
+      emptyDir: {}

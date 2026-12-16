@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: greet
+spec:
+  params:
+    - name: name
+      type: string
+      default: world
+  results:
+    - name: greeting
+      description: 만든 인사말
+  steps:
+    - name: make
+      image: docker.io/library/alpine:3.22
+      script: |
+        #!/bin/sh
+        printf 'hello, %s' "$(params.name)" | tee $(results.greeting.path)
+    - name: show
+      image: docker.io/library/alpine:3.22
+      script: |
+        #!/bin/sh
+        echo
+        echo "result file: $(results.greeting.path)"
+        cat $(results.greeting.path)

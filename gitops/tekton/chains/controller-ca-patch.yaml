@@ -1,0 +1,17 @@
+# Chains 컨트롤러가 Harbor의 인증서를 실습용 CA로 확인하게 한다(31편)
+spec:
+  template:
+    spec:
+      containers:
+        - name: tekton-chains-controller
+          env:
+            - name: SSL_CERT_DIR
+              value: /etc/ssl/certs:/etc/gitops-ca
+          volumeMounts:
+            - name: gitops-ca
+              mountPath: /etc/gitops-ca
+              readOnly: true
+      volumes:
+        - name: gitops-ca
+          configMap:
+            name: gitops-ca

@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-dev
+  namespace: argocd
+  annotations:
+    # 개발자에게 상태 이상과 동기화 실패를 메일로 알린다
+    notifications.argoproj.io/subscribe.on-health-degraded.email: dev@gitops.test
+    notifications.argoproj.io/subscribe.on-sync-failed.email: dev@gitops.test
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: hello
+  source:
+    repoURL: https://gitea.gitops.test:8443/platform/deploy.git
+    targetRevision: main
+    path: apps/hello/overlays/dev
+  destination:
+    name: work
+    namespace: hello-dev
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: hello
+      jsonPointers:
+        - /spec/replicas

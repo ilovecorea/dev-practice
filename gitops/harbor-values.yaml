@@ -1,0 +1,17 @@
+# 관리용 클러스터의 Harbor 설정
+expose:
+  type: ingress
+  tls:
+    enabled: true
+    certSource: secret
+    secret:
+      secretName: gitops-test-tls   # *.gitops.test 와일드카드 인증서
+  ingress:
+    className: traefik
+    hosts:
+      core: harbor.gitops.test
+externalURL: https://harbor.gitops.test:8443
+existingSecretAdminPassword: harbor-admin   # HARBOR_ADMIN_PASSWORD 키를 가진 Secret
+# 이미지 취약점 검사는 이번 실습에서 쓰지 않으므로 끈다.
+trivy:
+  enabled: false

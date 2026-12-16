@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-prod
+  namespace: argocd
+  annotations:
+    # 운영 담당에게 배포 완료, 승인 대기, 상태 이상, 동기화 실패를 메일로 알린다
+    notifications.argoproj.io/subscribe.on-deployed.email: ops@gitops.test
+    notifications.argoproj.io/subscribe.on-rollout-paused.email: ops@gitops.test
+    notifications.argoproj.io/subscribe.on-health-degraded.email: ops@gitops.test
+    notifications.argoproj.io/subscribe.on-sync-failed.email: ops@gitops.test
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: hello
+  source:
+    repoURL: https://gitea.gitops.test:8443/platform/deploy.git
+    targetRevision: main
+    path: apps/hello/overlays/prod
+  destination:
+    name: work
+    namespace: hello-prod

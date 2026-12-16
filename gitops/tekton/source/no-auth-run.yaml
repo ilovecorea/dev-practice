@@ -1,0 +1,21 @@
+apiVersion: tekton.dev/v1
+kind: TaskRun
+metadata:
+  generateName: no-auth-
+spec:
+  taskRef:
+    resolver: cluster
+    params:
+      - name: name
+        value: git-clone
+  params:
+    - name: url
+      value: https://gitea.gitops.test:8443/platform/hello-app.git
+    - name: crtFileName
+      value: ca.crt
+  workspaces:
+    - name: output
+      emptyDir: {}
+    - name: ssl-ca-directory
+      configMap:
+        name: gitops-ca

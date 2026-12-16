@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: hello
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  analysis:
+    successfulRunHistoryLimit: 2      # 성공한 검증 기록은 최근 2개만 남긴다
+    unsuccessfulRunHistoryLimit: 1    # 실패한 검증 기록은 최근 1개만 남긴다
+  selector:
+    matchLabels:
+      app: hello
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: hello
+    scaleDown: never
+  strategy:
+    blueGreen:
+      activeService: hello
+      previewService: hello-preview
+      autoPromotionEnabled: false
+      scaleDownDelaySeconds: 600
+      prePromotionAnalysis:
+        templates:
+          - templateName: hello-preview-check
+        args:
+          - name: url
+            value: http://hello-preview.hello-prod.svc
+          - name: expect
+            value: "(prod)"

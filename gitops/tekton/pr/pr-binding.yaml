@@ -1,0 +1,15 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: TriggerBinding
+metadata:
+  name: gitea-pr
+  namespace: ci
+spec:
+  params:
+    - name: repo-url
+      value: $(body.repository.clone_url)
+    - name: repo
+      value: $(body.repository.full_name)
+    - name: revision
+      value: $(body.pull_request.head.sha)
+    - name: pr-number
+      value: $(body.number)

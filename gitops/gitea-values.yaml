@@ -1,0 +1,45 @@
+# 관리용 클러스터의 Gitea 설정
+# 실습용이라 DB는 SQLite 하나로 두고, PostgreSQL과 Valkey는 띄우지 않는다.
+# SQLite와 leveldb 큐 파일은 Pod 하나만 잠글 수 있으므로, 새 Pod는 이전 Pod가 끝난 뒤 띄운다 (16편)
+strategy:
+  type: Recreate
+  rollingUpdate: null
+gitea:
+  admin:
+    existingSecret: gitea-admin   # username, password 키를 가진 Secret
+    email: admin@gitops.test
+    passwordMode: initialOnlyNoReset
+  config:
+    server:
+      DOMAIN: gitea.gitops.test
+      ROOT_URL: https://gitea.gitops.test:8443/
+    database:
+      DB_TYPE: sqlite3
+    session:
+      PROVIDER: memory
+    cache:
+      ADAPTER: memory
+    queue:
+      TYPE: level
+    security:
+      ALLOWED_HOST_LIST: "*.ci.svc.cluster.local"   # webhook은 ci 네임스페이스의 Service로만 보낸다 (16편)
+ingress:
+  enabled: true
+  className: traefik
+  hosts:
+    - host: gitea.gitops.test
+      paths:
+        - path: /
+  tls:
+    - hosts:
+        - gitea.gitops.test
+persistence:
+  size: 5Gi
+postgresql-ha:
+  enabled: false
+postgresql:
+  enabled: false
+valkey-cluster:
+  enabled: false
+valkey:
+  enabled: false

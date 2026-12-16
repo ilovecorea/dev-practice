@@ -1,0 +1,71 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: send-mail
+spec:
+  description: Pipeline의 결과를 SMTP 메일로 보냅니다. finally에서 $(tasks.status)를 받아 제목에 성공과 실패를 적습니다.
+  params:
+    - name: to
+      type: string
+      description: 받는 사람 주소. 여럿이면 쉼표로 구분한다
+    - name: pipeline-run
+      type: string
+    - name: status
+      type: string
+      description: $(tasks.status) 값(Succeeded, Completed, Failed, None)
+    - name: revision
+      type: string
+      description: 빌드한 커밋
+    - name: detail
+      type: string
+      default: ""
+      description: 본문에 덧붙일 내용
+    - name: smtp-url
+      type: string
+      default: smtp://mailpit.mail.svc.cluster.local:1025
+    - name: from
+      type: string
+      default: tekton@gitops.test
+    - name: curlImage
+      type: string
+      default: harbor.gitops.test:8443/library/curl:8.24.0
+  steps:
+    - name: send
+      image: $(params.curlImage)
+      env:
+        - name: TO
+          value: $(params.to)
+        - name: RUN
+          value: $(params.pipeline-run)
+        - name: STATUS
+          value: $(params.status)
+        - name: REVISION
+          value: $(params.revision)
+        - name: DETAIL
+          value: $(params.detail)
+        - name: SMTP_URL
+          value: $(params.smtp-url)
+        - name: FROM
+          value: $(params.from)
+      script: |
+        #!/bin/sh
+        set -e
+        case "$STATUS" in
+          Succeeded|Completed) LABEL="빌드 성공" ;;
+          Failed) LABEL="빌드 실패" ;;
+          *) LABEL="빌드 결과 확인 필요" ;;
+        esac
+        SUBJECT="[$LABEL] $RUN $(echo "$REVISION" | cut -c1-7)"
+        # 메일 제목의 한글은 RFC 2047 형식(UTF-8, Base64)으로 바꿔 넣는다
+        ENC="=?UTF-8?B?$(printf '%s' "$SUBJECT" | base64 | tr -d '\n')?="
+        {
+          printf 'From: %s\r\nTo: %s\r\nSubject: %s\r\n' "$FROM" "$TO" "$ENC"
+          printf 'MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n'
+          printf 'PipelineRun: %s\r\n결과: %s\r\n커밋: %s\r\n' "$RUN" "$STATUS" "$REVISION"
+          [ -n "$DETAIL" ] && printf '%s\r\n' "$DETAIL"
+          printf '로그: tkn -n ci pipelinerun logs %s\r\n' "$RUN"
+        } > /tmp/mail.txt
+        RCPT=""
+        for R in $(echo "$TO" | tr ',' ' '); do RCPT="$RCPT --mail-rcpt $R"; done
+        curl -sS --url "$SMTP_URL" --mail-from "$FROM" $RCPT --upload-file /tmp/mail.txt
+        echo "sent: $SUBJECT -> $TO"

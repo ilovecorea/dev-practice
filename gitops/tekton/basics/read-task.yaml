@@ -1,0 +1,13 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: read-file
+spec:
+  workspaces:
+    - name: input
+  steps:
+    - name: read
+      image: docker.io/library/alpine:3.22
+      script: |
+        #!/bin/sh
+        cat $(workspaces.input.path)/message.txt

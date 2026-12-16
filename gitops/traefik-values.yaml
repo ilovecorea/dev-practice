@@ -1,0 +1,19 @@
+# 관리용 클러스터의 Traefik 설정
+# kind의 extraPortMappings가 호스트 8080/8443을 노드 30080/30443으로 연결한다.
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+  websecure:
+    nodePort: 30443
+    # 요청 본문을 읽는 시간 제한. 기본값 60초로는 큰 이미지 레이어를 Harbor에 올리다 끊긴다(21편).
+    transport:
+      respondingTimeouts:
+        readTimeout: 600s
+# 인증서를 지정하지 않은 Ingress에는 *.gitops.test 와일드카드 인증서를 쓴다.
+tlsStore:
+  default:
+    defaultCertificate:
+      secretName: gitops-test-tls

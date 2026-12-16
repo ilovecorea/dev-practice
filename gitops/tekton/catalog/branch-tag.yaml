@@ -1,0 +1,32 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: branch-tag
+spec:
+  description: 브랜치 이름과 커밋 해시로 기능 브랜치 이미지의 태그를 만듭니다.
+  params:
+    - name: ref
+      type: string
+      description: push 이벤트의 ref (refs/heads/<브랜치>)
+    - name: commit
+      type: string
+  results:
+    - name: TAG
+      description: <브랜치 이름을 바꾼 값>-<커밋 앞 7자리>
+  steps:
+    - name: make-tag
+      image: docker.io/library/alpine:3.22
+      env:
+        - name: REF
+          value: $(params.ref)
+        - name: COMMIT
+          value: $(params.commit)
+      script: |
+        #!/bin/sh
+        set -e
+        BRANCH=${REF#refs/heads/}
+        # 태그에 쓸 수 없는 글자(/ 등)는 -로 바꾸고, 소문자로 맞추고, 앞 40자만 쓴다
+        SLUG=$(printf '%s' "$BRANCH" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9.-' '-' | cut -c1-40)
+        TAG="${SLUG}-$(printf '%s' "$COMMIT" | cut -c1-7)"
+        printf '%s' "$TAG" | tee $(results.TAG.path)
+        echo

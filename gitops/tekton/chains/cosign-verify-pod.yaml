@@ -1,0 +1,81 @@
+# 클러스터 안에서 cosign으로 서명과 출처 증명을 확인하는 Pod(31편)
+# IMAGE 값을 바꿔 적용한 뒤 컨테이너별로 kubectl logs를 본다
+# cosign 이미지에는 셸이 없으므로 명령마다 컨테이너를 하나씩 둔다
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cosign-verify
+  namespace: ci
+spec:
+  restartPolicy: Never
+  initContainers:
+    - name: verify
+      image: ghcr.io/sigstore/cosign/cosign:v3.1.6
+      env:
+        - name: DOCKER_CONFIG
+          value: /docker
+        - name: SSL_CERT_DIR
+          value: /etc/ssl/certs:/etc/gitops-ca
+      args:
+        - verify
+        - --key=/keys/cosign.pub
+        - --insecure-ignore-tlog=true
+        - harbor.gitops.test:8443/apps/hello-app@sha256:a5d570316060908ce9fc841169b9a48b9cb0fa4546448fc49a829c09b1583806
+      volumeMounts:
+        - name: docker
+          mountPath: /docker
+        - name: keys
+          mountPath: /keys
+        - name: ca
+          mountPath: /etc/gitops-ca
+    - name: verify-attestation
+      image: ghcr.io/sigstore/cosign/cosign:v3.1.6
+      env:
+        - name: DOCKER_CONFIG
+          value: /docker
+        - name: SSL_CERT_DIR
+          value: /etc/ssl/certs:/etc/gitops-ca
+      args:
+        - verify-attestation
+        - --key=/keys/cosign.pub
+        - --insecure-ignore-tlog=true
+        - --type=slsaprovenance1
+        - harbor.gitops.test:8443/apps/hello-app@sha256:a5d570316060908ce9fc841169b9a48b9cb0fa4546448fc49a829c09b1583806
+      volumeMounts:
+        - name: docker
+          mountPath: /docker
+        - name: keys
+          mountPath: /keys
+        - name: ca
+          mountPath: /etc/gitops-ca
+  containers:
+    - name: tree
+      image: ghcr.io/sigstore/cosign/cosign:v3.1.6
+      env:
+        - name: DOCKER_CONFIG
+          value: /docker
+        - name: SSL_CERT_DIR
+          value: /etc/ssl/certs:/etc/gitops-ca
+      args:
+        - tree
+        - harbor.gitops.test:8443/apps/hello-app@sha256:a5d570316060908ce9fc841169b9a48b9cb0fa4546448fc49a829c09b1583806
+      volumeMounts:
+        - name: docker
+          mountPath: /docker
+        - name: keys
+          mountPath: /keys
+        - name: ca
+          mountPath: /etc/gitops-ca
+  volumes:
+    - name: docker
+      secret:
+        secretName: harbor-chains
+        items:
+          - key: .dockerconfigjson
+            path: config.json
+    - name: keys
+      configMap:
+        name: cosign-pub
+    - name: ca
+      configMap:
+        name: gitops-ca

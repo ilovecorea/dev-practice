@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: write-file
+spec:
+  params:
+    - name: text
+      type: string
+  workspaces:
+    - name: output
+  steps:
+    - name: write
+      image: docker.io/library/alpine:3.22
+      script: |
+        #!/bin/sh
+        echo "$(params.text)" > $(workspaces.output.path)/message.txt
+        ls -l $(workspaces.output.path)

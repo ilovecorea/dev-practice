@@ -1,0 +1,53 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: image-copy
+spec:
+  description: 검사를 통과한 이미지를 digest로 지정해 배포용 프로젝트로 복사합니다. digest는 바뀌지 않습니다.
+  params:
+    - name: source
+      type: string
+      description: 복사할 이미지(이름@digest)
+    - name: destination
+      type: string
+      description: 복사할 위치(이름:태그)
+    - name: craneImage
+      type: string
+      default: harbor.gitops.test:8443/library/crane:v0.22.1
+  workspaces:
+    - name: docker-config
+      description: config.json이 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    # Tekton Chains는 이름이 IMAGE_URL, IMAGE_DIGEST로 끝나는 결과를 보고 서명할 이미지를 찾는다(31편)
+    - name: IMAGE_URL
+      description: 복사한 이미지 이름과 태그
+    - name: IMAGE_DIGEST
+      description: 복사한 이미지의 digest(원본과 같다)
+  steps:
+    - name: copy
+      image: $(params.craneImage)
+      env:
+        - name: DOCKER_CONFIG
+          value: $(workspaces.docker-config.path)
+        - name: SSL_CERT_FILE
+          value: $(workspaces.ca.path)/ca.crt
+      command:
+        - crane
+      args:
+        - copy
+        - $(params.source)
+        - $(params.destination)
+    - name: write-results
+      image: harbor.gitops.test:8443/library/curl:8.24.0
+      env:
+        - name: SOURCE
+          value: $(params.source)
+        - name: DESTINATION
+          value: $(params.destination)
+      script: |
+        #!/bin/sh
+        set -e
+        printf '%s' "$DESTINATION" > $(results.IMAGE_URL.path)
+        printf '%s' "${SOURCE#*@}" > $(results.IMAGE_DIGEST.path)

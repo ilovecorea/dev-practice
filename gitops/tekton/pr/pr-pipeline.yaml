@@ -1,0 +1,122 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-pr
+spec:
+  description: PR의 커밋을 빌드하고 테스트한 뒤 결과를 Gitea에 표시합니다.
+  params:
+    - name: repo-url
+      type: string
+    - name: repo
+      type: string
+      description: 조직/저장소
+    - name: revision
+      type: string
+      description: PR의 최신 커밋
+  workspaces:
+    - name: source
+    - name: git-auth
+    - name: maven-settings
+    - name: ca
+    - name: status-token
+    - name: sonar-token
+  tasks:
+    - name: report-pending
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: gitea-status
+      params:
+        - name: repo
+          value: $(params.repo)
+        - name: sha
+          value: $(params.revision)
+        - name: state
+          value: pending
+        - name: description
+          value: $(context.pipelineRun.name) 실행 중
+      workspaces:
+        - name: token
+          workspace: status-token
+        - name: ca
+          workspace: ca
+    - name: fetch-source
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: git-clone
+      params:
+        - name: url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+        - name: crtFileName
+          value: ca.crt
+      workspaces:
+        - name: output
+          workspace: source
+        - name: basic-auth
+          workspace: git-auth
+        - name: ssl-ca-directory
+          workspace: ca
+    - name: maven-verify
+      runAfter:
+        - fetch-source
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: maven-build
+      params:
+        - name: goals
+          value: verify
+      workspaces:
+        - name: source
+          workspace: source
+        - name: maven-settings
+          workspace: maven-settings
+        - name: ca
+          workspace: ca
+    - name: sonar-scan
+      runAfter:
+        - maven-verify
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: sonar-scan
+      params:
+        - name: project-key
+          value: hello-app-pr
+      workspaces:
+        - name: source
+          workspace: source
+        - name: maven-settings
+          workspace: maven-settings
+        - name: ca
+          workspace: ca
+        - name: sonar-token
+          workspace: sonar-token
+  finally:
+    - name: report-result
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: gitea-status
+      params:
+        - name: repo
+          value: $(params.repo)
+        - name: sha
+          value: $(params.revision)
+        - name: state
+          value: $(tasks.status)
+        - name: description
+          value: $(context.pipelineRun.name) $(tasks.status)
+      workspaces:
+        - name: token
+          workspace: status-token
+        - name: ca
+          workspace: ca

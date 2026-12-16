@@ -1,0 +1,44 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: maven-build
+spec:
+  description: Nexus를 거쳐 라이브러리를 받고 Maven으로 빌드합니다.
+  params:
+    - name: goals
+      type: string
+      default: package
+    - name: image
+      type: string
+      default: harbor.gitops.test:8443/library/maven:3.10.2-eclipse-temurin-25
+  workspaces:
+    - name: source
+    - name: maven-settings
+      description: settings.xml이 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    - name: VERSION
+      description: pom.xml의 프로젝트 버전
+  steps:
+    - name: build
+      image: $(params.image)
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: HOME
+          value: /tmp/home
+        - name: GOALS
+          value: $(params.goals)
+      script: |
+        #!/bin/sh
+        set -e
+        mkdir -p "$HOME"
+        cp "$JAVA_HOME/lib/security/cacerts" /tmp/cacerts
+        keytool -importcert -noprompt -alias gitops-ca \
+          -file "$(workspaces.ca.path)/ca.crt" -keystore /tmp/cacerts -storepass changeit
+        export MAVEN_OPTS="-Djavax.net.ssl.trustStore=/tmp/cacerts"
+        mvn -B -ntp -s "$(workspaces.maven-settings.path)/settings.xml" $GOALS
+        ls -l target/*.jar
+        mvn -B -ntp -q -s "$(workspaces.maven-settings.path)/settings.xml" \
+          help:evaluate -Dexpression=project.version -DforceStdout > $(results.VERSION.path)
+        echo "version: $(cat $(results.VERSION.path))"

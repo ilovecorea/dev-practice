@@ -1,0 +1,55 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: sonar-scan
+spec:
+  description: 빌드가 끝난 작업 공간을 SonarQube로 분석하고, 품질 게이트 결과를 기다립니다.
+  params:
+    - name: host-url
+      type: string
+      default: http://sonarqube-sonarqube.sonarqube.svc.cluster.local:9000
+    - name: project-key
+      type: string
+    - name: plugin-version
+      type: string
+      default: 5.9.0.7382
+    - name: image
+      type: string
+      default: harbor.gitops.test:8443/library/maven:3.10.2-eclipse-temurin-25
+  workspaces:
+    - name: source
+    - name: maven-settings
+      description: settings.xml이 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+    - name: sonar-token
+      description: token 키가 든 Secret
+  steps:
+    - name: scan
+      image: $(params.image)
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: HOME
+          value: /tmp/home
+        - name: HOST_URL
+          value: $(params.host-url)
+        - name: PROJECT_KEY
+          value: $(params.project-key)
+        - name: PLUGIN_VERSION
+          value: $(params.plugin-version)
+      script: |
+        #!/bin/sh
+        set -e
+        mkdir -p "$HOME"
+        cp "$JAVA_HOME/lib/security/cacerts" /tmp/cacerts
+        keytool -importcert -noprompt -alias gitops-ca \
+          -file "$(workspaces.ca.path)/ca.crt" -keystore /tmp/cacerts -storepass changeit
+        export MAVEN_OPTS="-Djavax.net.ssl.trustStore=/tmp/cacerts"
+        # 토큰은 환경 변수로 넘겨 명령줄과 로그에 남지 않게 한다
+        export SONAR_TOKEN="$(cat $(workspaces.sonar-token.path)/token)"
+        mvn -B -ntp -s "$(workspaces.maven-settings.path)/settings.xml" \
+          "org.sonarsource.scanner.maven:sonar-maven-plugin:${PLUGIN_VERSION}:sonar" \
+          -Dsonar.host.url="$HOST_URL" \
+          -Dsonar.projectKey="$PROJECT_KEY" \
+          -Dsonar.qualitygate.wait=true \
+          -Dsonar.qualitygate.timeout=300

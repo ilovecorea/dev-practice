@@ -1,0 +1,24 @@
+# 운영 승격 실행: TAG 를 바꿔 kubectl create -f 로 만든다
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: hello-promote-
+  namespace: ci
+spec:
+  pipelineRef:
+    name: hello-promote
+  params:
+    - name: tag
+      value: TAG
+  workspaces:
+    - name: status-token
+      secret:
+        secretName: gitea-status
+    - name: ca
+      configMap:
+        name: gitops-ca
+    - name: deploy-repo
+      emptyDir: {}
+    - name: deploy-auth
+      secret:
+        secretName: gitea-deploy

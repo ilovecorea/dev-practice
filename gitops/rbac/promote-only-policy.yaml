@@ -1,0 +1,35 @@
+# 운영 담당이 만드는 PipelineRun은 승격 Pipeline hello-promote만 참조하게 한다(29편)
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: operators-promote-only
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: ["tekton.dev"]
+        apiVersions: ["*"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pipelineruns"]
+  matchConditions:
+    - name: operators-only
+      expression: "'gitops:operators' in request.userInfo.groups"
+  validations:
+    - expression: "!has(object.spec.pipelineSpec)"
+      message: "운영 담당은 pipelineSpec을 직접 적은 PipelineRun을 만들 수 없습니다"
+    - expression: "has(object.spec.pipelineRef) && has(object.spec.pipelineRef.name) && object.spec.pipelineRef.name == 'hello-promote'"
+      message: "운영 담당은 hello-promote를 참조하는 PipelineRun만 만들 수 있습니다"
+    - expression: "!has(object.spec.workspaces) || object.spec.workspaces.all(w, !has(w.secret) || w.secret.secretName in ['gitea-status', 'gitea-deploy'])"
+      message: "승격 PipelineRun에는 gitea-status, gitea-deploy 외의 Secret을 연결할 수 없습니다"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: operators-promote-only
+spec:
+  policyName: operators-promote-only
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: ci

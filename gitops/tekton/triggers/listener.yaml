@@ -1,0 +1,78 @@
+apiVersion: triggers.tekton.dev/v1beta1
+kind: EventListener
+metadata:
+  name: gitea
+  namespace: ci
+spec:
+  serviceAccountName: tekton-triggers
+  triggers:
+    - name: hello-app-main
+      interceptors:
+        - ref:
+            name: github
+          params:
+            - name: secretRef
+              value:
+                secretName: gitea-webhook
+                secretKey: token
+            - name: eventTypes
+              value:
+                - push
+        - ref:
+            name: cel
+          params:
+            - name: filter
+              value: >-
+                body.ref == 'refs/heads/main' &&
+                body.repository.full_name == 'platform/hello-app'
+      bindings:
+        - ref: gitea-push
+      template:
+        ref: hello-build
+    - name: hello-app-pr
+      interceptors:
+        - ref:
+            name: github
+          params:
+            - name: secretRef
+              value:
+                secretName: gitea-webhook
+                secretKey: token
+            - name: eventTypes
+              value:
+                - pull_request
+        - ref:
+            name: cel
+          params:
+            - name: filter
+              value: >-
+                body.action in ['opened', 'synchronized', 'reopened'] &&
+                body.pull_request.base.ref == 'main' &&
+                body.repository.full_name == 'platform/hello-app'
+      bindings:
+        - ref: gitea-pr
+      template:
+        ref: hello-pr
+    - name: hello-app-branch
+      interceptors:
+        - ref:
+            name: github
+          params:
+            - name: secretRef
+              value:
+                secretName: gitea-webhook
+                secretKey: token
+            - name: eventTypes
+              value:
+                - push
+        - ref:
+            name: cel
+          params:
+            - name: filter
+              value: >-
+                body.ref.startsWith('refs/heads/feature/') &&
+                body.repository.full_name == 'platform/hello-app'
+      bindings:
+        - ref: gitea-branch
+      template:
+        ref: hello-branch

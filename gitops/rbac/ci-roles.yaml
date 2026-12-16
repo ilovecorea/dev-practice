@@ -1,0 +1,57 @@
+# 관리용 클러스터 ci 네임스페이스의 사람 권한(29편)
+# 개발자(gitops:developers)는 실행 기록과 로그만 본다.
+# 운영 담당(gitops:operators)은 여기에 PipelineRun 만들기가 더해진다.
+# Pipeline, Task, ConfigMap, Secret을 고치는 권한은 플랫폼 관리자에게만 있다.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ci-viewer
+  namespace: ci
+rules:
+  - apiGroups: ["tekton.dev"]
+    resources: ["pipelines", "tasks", "pipelineruns", "taskruns"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "events"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ci-promoter
+  namespace: ci
+rules:
+  - apiGroups: ["tekton.dev"]
+    resources: ["pipelineruns"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-viewer
+  namespace: ci
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ci-viewer
+subjects:
+  - kind: Group
+    name: gitops:developers
+    apiGroup: rbac.authorization.k8s.io
+  - kind: Group
+    name: gitops:operators
+    apiGroup: rbac.authorization.k8s.io
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-promoter
+  namespace: ci
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ci-promoter
+subjects:
+  - kind: Group
+    name: gitops:operators
+    apiGroup: rbac.authorization.k8s.io

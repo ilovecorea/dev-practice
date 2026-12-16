@@ -1,0 +1,138 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: deploy-pr
+spec:
+  description: 배포 저장소 overlay의 이미지 태그를 바꾼 브랜치를 push하고, main으로 PR을 엽니다. 병합은 사람이 승인한 뒤에 합니다.
+  params:
+    - name: repo-url
+      type: string
+    - name: api-url
+      type: string
+      default: https://gitea.gitops.test:8443/api/v1
+    - name: repo
+      type: string
+      default: platform/deploy
+      description: 조직/저장소
+    - name: base
+      type: string
+      default: main
+    - name: overlay
+      type: string
+      description: kustomization.yaml이 있는 폴더
+    - name: image-name
+      type: string
+    - name: tag
+      type: string
+    - name: source-commit
+      type: string
+      description: 이미지를 빌드한 앱 커밋
+    - name: gitImage
+      type: string
+      default: harbor.gitops.test:8443/library/git-clone:v1.7.1
+    - name: yqImage
+      type: string
+      default: harbor.gitops.test:8443/library/yq:4.55.1
+    - name: curlImage
+      type: string
+      default: harbor.gitops.test:8443/library/curl:8.24.0
+  workspaces:
+    - name: output
+      description: 배포 저장소를 받을 빈 폴더
+    - name: git-auth
+      description: .git-credentials와 .gitconfig가 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    - name: BRANCH
+      description: push한 브랜치
+    - name: PR_NUMBER
+      description: 연 PR의 번호
+  stepTemplate:
+    securityContext:
+      runAsUser: 65532
+    env:
+      - name: HOME
+        value: /tmp/home
+      - name: GIT_SSL_CAINFO
+        value: $(workspaces.ca.path)/ca.crt
+      - name: BRANCH
+        value: promote/$(params.tag)
+  steps:
+    - name: clone
+      image: $(params.gitImage)
+      env:
+        - name: REPO_URL
+          value: $(params.repo-url)
+        - name: BASE
+          value: $(params.base)
+      script: |
+        set -e
+        mkdir -p "$HOME"
+        cp "$(workspaces.git-auth.path)/.git-credentials" "$HOME/.git-credentials"
+        cp "$(workspaces.git-auth.path)/.gitconfig" "$HOME/.gitconfig"
+        git clone --branch "$BASE" "$REPO_URL" "$(workspaces.output.path)/repo"
+    - name: set-tag
+      image: $(params.yqImage)
+      env:
+        - name: IMAGE_NAME
+          value: $(params.image-name)
+        - name: TAG
+          value: $(params.tag)
+      script: |
+        set -e
+        cd "$(workspaces.output.path)/repo/$(params.overlay)"
+        yq -i '(.images[] | select(.name == strenv(IMAGE_NAME))).newTag = strenv(TAG)' kustomization.yaml
+        yq '.images' kustomization.yaml
+    - name: commit-push
+      image: $(params.gitImage)
+      env:
+        - name: OVERLAY
+          value: $(params.overlay)
+        - name: TAG
+          value: $(params.tag)
+        - name: SOURCE_COMMIT
+          value: $(params.source-commit)
+      script: |
+        set -e
+        mkdir -p "$HOME"
+        cp "$(workspaces.git-auth.path)/.git-credentials" "$HOME/.git-credentials"
+        cp "$(workspaces.git-auth.path)/.gitconfig" "$HOME/.gitconfig"
+        cd "$(workspaces.output.path)/repo"
+        git config user.name tekton
+        git config user.email tekton@gitops.test
+        git add "$OVERLAY/kustomization.yaml"
+        if git diff --cached --quiet; then
+          echo "$OVERLAY 는 이미 $TAG 입니다. PR을 만들지 않습니다."
+          exit 1
+        fi
+        git checkout -q -b "$BRANCH"
+        git commit -q -m "$OVERLAY 이미지를 $TAG 로 승격" -m "앱 커밋: $SOURCE_COMMIT"
+        git push origin "$BRANCH"
+        git log --oneline -1
+        printf '%s' "$BRANCH" > "$(results.BRANCH.path)"
+    - name: open-pr
+      image: $(params.curlImage)
+      env:
+        - name: API_URL
+          value: $(params.api-url)
+        - name: REPO
+          value: $(params.repo)
+        - name: BASE
+          value: $(params.base)
+        - name: TAG
+          value: $(params.tag)
+        - name: SOURCE_COMMIT
+          value: $(params.source-commit)
+      script: |
+        #!/bin/sh
+        set -e
+        # .git-credentials 의 https://<사용자>:<토큰>@<주소> 에서 토큰만 꺼낸다
+        TOKEN=$(sed -E 's#https://[^:]+:([^@]+)@.*#\1#' "$(workspaces.git-auth.path)/.git-credentials")
+        BODY=$(printf '{"head":"%s","base":"%s","title":"운영 환경 hello를 %s 로 승격","body":"앱 커밋: %s"}' \
+          "$BRANCH" "$BASE" "$TAG" "$SOURCE_COMMIT")
+        curl -sS -f --cacert "$(workspaces.ca.path)/ca.crt" -H "Authorization: token $TOKEN" \
+          -H 'Content-Type: application/json' -d "$BODY" "$API_URL/repos/$REPO/pulls" > /tmp/pr.json
+        N=$(sed -n 's/^{"id":[0-9]*,"url":"[^"]*","number":\([0-9]*\).*/\1/p' /tmp/pr.json)
+        echo "PR #$N $BRANCH -> $BASE"
+        printf '%s' "$N" > "$(results.PR_NUMBER.path)"

@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  description: hello 앱의 개발 환경과 운영 환경
+  sourceRepos:
+    - https://gitea.gitops.test:8443/platform/deploy.git
+  destinations:
+    - name: work
+      namespace: hello-dev
+    - name: work
+      namespace: hello-prod

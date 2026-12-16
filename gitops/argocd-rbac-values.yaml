@@ -1,0 +1,24 @@
+# ArgoCD 계정과 권한(29편). 기존 값에 덧붙여 helm upgrade --reuse-values -f 로 적용한다
+configs:
+  cm:
+    accounts.dev1: login                        # 개발자 계정. 화면과 CLI로 로그인한다
+    accounts.ops1: login                        # 운영 담당 계정
+    server.rbac.rollback.enforce.enable: "true" # 롤백을 sync와 따로 rollback 권한으로 검사한다
+    application.sync.requireOverridePrivilegeForRevisionSync: "true"  # 다른 커밋으로 동기화하려면 override 권한이 필요하다
+  rbac:
+    policy.default: ""
+    policy.csv: |
+      p, tekton, applications, get, hello/hello-dev, allow
+      p, role:developer, applications, get, hello/*, allow
+      p, role:developer, projects, get, hello, allow
+      p, role:developer, logs, get, hello/*, allow
+      p, role:operator, applications, get, hello/*, allow
+      p, role:operator, projects, get, hello, allow
+      p, role:operator, logs, get, hello/*, allow
+      p, role:operator, applications, sync, hello/*, allow
+      p, role:operator, applications, rollback, hello/hello-prod, allow
+      p, role:operator, applications, action/argoproj.io/Rollout/*, hello/hello-prod, allow
+      g, dev1, role:developer
+      g, ops1, role:operator
+      g, platform:developers, role:developer
+      g, platform:operators, role:operator

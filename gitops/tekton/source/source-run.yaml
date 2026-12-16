@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: source-check-
+spec:
+  pipelineRef:
+    name: source-check
+  params:
+    - name: repo-url
+      value: https://gitea.gitops.test:8443/platform/hello-app.git
+  workspaces:
+    - name: source
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 64Mi
+    - name: git-auth
+      secret:
+        secretName: gitea-read
+    - name: ca
+      configMap:
+        name: gitops-ca

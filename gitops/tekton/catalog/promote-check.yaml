@@ -1,0 +1,97 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: promote-check
+spec:
+  description: 승격할 이미지 태그의 앱 커밋에 main 빌드 성공 상태가 있는지, 이미지가 배포용 프로젝트에 있는지 확인합니다.
+  params:
+    - name: tag
+      type: string
+      description: 승격할 이미지 태그(<버전>-<커밋 7자리>)
+    - name: image-repo
+      type: string
+      default: harbor.gitops.test:8443/apps/hello-app
+    - name: api-url
+      type: string
+      default: https://gitea.gitops.test:8443/api/v1
+    - name: repo
+      type: string
+      default: platform/hello-app
+    - name: context
+      type: string
+      default: tekton/hello-build
+      description: 확인할 커밋 상태의 이름
+    - name: curlImage
+      type: string
+      default: harbor.gitops.test:8443/library/curl:8.24.0
+    - name: yqImage
+      type: string
+      default: harbor.gitops.test:8443/library/yq:4.55.1
+    - name: craneImage
+      type: string
+      default: harbor.gitops.test:8443/library/crane:v0.22.1
+  workspaces:
+    - name: token
+      description: token 키가 든 Secret(Gitea 읽기)
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    - name: SOURCE_COMMIT
+      description: 이미지를 빌드한 앱 커밋(40자리)
+  volumes:
+    - name: data
+      emptyDir: {}
+  steps:
+    - name: get-status
+      image: $(params.curlImage)
+      volumeMounts:
+        - name: data
+          mountPath: /data
+      env:
+        - name: TAG
+          value: $(params.tag)
+        - name: API_URL
+          value: $(params.api-url)
+        - name: REPO
+          value: $(params.repo)
+      script: |
+        #!/bin/sh
+        set -e
+        # 태그의 마지막 - 뒤가 앱 커밋의 앞 7자리다
+        SHORT=${TAG##*-}
+        curl -sS -f -o /data/statuses.json --cacert "$(workspaces.ca.path)/ca.crt" \
+          -H "Authorization: token $(cat $(workspaces.token.path)/token)" \
+          "$API_URL/repos/$REPO/commits/$SHORT/statuses?sort=recentupdate"
+    - name: check-status
+      image: $(params.yqImage)
+      volumeMounts:
+        - name: data
+          mountPath: /data
+      env:
+        - name: TAG
+          value: $(params.tag)
+        - name: CONTEXT
+          value: $(params.context)
+      script: |
+        #!/bin/sh
+        set -e
+        # 같은 이름의 상태 가운데 가장 최근 것을 본다
+        STATE=$(yq -p json -oy '[.[] | select(.context == strenv(CONTEXT))][0].status // "없음"' /data/statuses.json)
+        DESC=$(yq -p json -oy '[.[] | select(.context == strenv(CONTEXT))][0].description // ""' /data/statuses.json)
+        SHA=$(yq -p json -oy '[.[] | select(.context == strenv(CONTEXT))][0].url // "" | sub(".*/", "")' /data/statuses.json)
+        echo "태그 $TAG 커밋 ${SHA:-${TAG##*-}} 상태 $CONTEXT=$STATE $DESC"
+        if [ "$STATE" != success ]; then
+          echo "$CONTEXT 상태가 success가 아니므로 승격하지 않습니다."
+          exit 1
+        fi
+        printf '%s' "$SHA" > "$(results.SOURCE_COMMIT.path)"
+    - name: check-image
+      image: $(params.craneImage)
+      env:
+        - name: SSL_CERT_FILE
+          value: $(workspaces.ca.path)/ca.crt
+      command:
+        - crane
+      args:
+        - digest
+        - $(params.image-repo):$(params.tag)

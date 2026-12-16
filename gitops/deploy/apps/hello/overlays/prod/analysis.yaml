@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: hello-preview-check
+spec:
+  args:
+    - name: url
+    - name: expect
+  metrics:
+    - name: preview-response
+      count: 3
+      interval: 10s
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: check
+                    image: harbor.gitops.test:8443/library/curl:8.24.0
+                    env:
+                      - name: URL
+                        value: "{{args.url}}"
+                      - name: EXPECT
+                        value: "{{args.expect}}"
+                    command:
+                      - sh
+                      - -c
+                      - |
+                        set -e
+                        # Pod가 막 시작한 경우를 고려해 3초 간격으로 10번까지 다시 시도한다
+                        curl -sS -f --retry 10 --retry-delay 3 --retry-connrefused "$URL/actuator/health/readiness"; echo
+                        BODY=$(curl -sS -f "$URL/")
+                        echo "$BODY"
+                        case "$BODY" in
+                          *"$EXPECT"*) echo "응답에 $EXPECT 가 있습니다" ;;
+                          *) echo "응답에 $EXPECT 가 없습니다"; exit 1 ;;
+                        esac

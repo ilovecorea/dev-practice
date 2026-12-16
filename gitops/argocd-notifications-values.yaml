@@ -1,0 +1,58 @@
+# ArgoCD 알림 설정(28편). 기존 값에 덧붙여 helm upgrade --reuse-values -f 로 적용한다
+notifications:
+  enabled: true
+  argocdUrl: https://argocd.gitops.test:8443
+  notifiers:
+    # 관리용 클러스터의 시험용 메일 서버 Mailpit으로 보낸다
+    service.email: |
+      host: mailpit.mail.svc.cluster.local
+      port: 1025
+      from: argocd@gitops.test
+  templates:
+    template.app-deployed: |
+      email:
+        subject: "[배포 완료] {{.app.metadata.name}} {{.app.status.operationState.syncResult.revision | trunc 7}}"
+      message: |
+        {{.app.metadata.name}} 을 커밋 {{.app.status.operationState.syncResult.revision | trunc 7}} 로 배포했습니다.
+        {{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}
+    template.app-rollout-paused: |
+      email:
+        subject: "[승인 대기] {{.app.metadata.name}} {{.app.status.operationState.syncResult.revision | trunc 7}}"
+      message: |
+        {{.app.metadata.name}} 의 새 버전이 검증을 통과하고 승인을 기다립니다.
+        preview 주소: http://hello-preview.gitops.test/
+        {{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}
+    template.app-health-degraded: |
+      email:
+        subject: "[상태 이상] {{.app.metadata.name}} {{.app.status.health.status}}"
+      message: |
+        {{.app.metadata.name}} 의 상태가 {{.app.status.health.status}} 입니다.
+        {{range .app.status.resources}}{{if and .health (ne .health.status "Healthy")}}- {{.kind}} {{.name}}: {{.health.status}} {{.health.message}}
+        {{end}}{{end}}
+        {{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}
+    template.app-sync-failed: |
+      email:
+        subject: "[동기화 실패] {{.app.metadata.name}}"
+      message: |
+        {{.app.metadata.name}} 의 동기화가 실패했습니다.
+        {{.app.status.operationState.message}}
+        {{.context.argocdUrl}}/applications/argocd/{{.app.metadata.name}}
+  triggers:
+    trigger.on-deployed: |
+      - description: 동기화가 끝나고 앱이 Healthy가 되면 동기화마다 한 번 보낸다
+        oncePer: app.status.operationState.finishedAt
+        send: [app-deployed]
+        when: app.status.operationState.phase in ['Succeeded'] and app.status.health.status == 'Healthy'
+    trigger.on-rollout-paused: |
+      - description: Rollout이 승인을 기다리면(Suspended) 동기화마다 한 번 보낸다
+        oncePer: app.status.operationState.finishedAt
+        send: [app-rollout-paused]
+        when: app.status.health.status == 'Suspended'
+    trigger.on-health-degraded: |
+      - description: 앱의 상태가 Degraded가 되면 보낸다
+        send: [app-health-degraded]
+        when: app.status.health.status == 'Degraded'
+    trigger.on-sync-failed: |
+      - description: 동기화가 실패하면 보낸다
+        send: [app-sync-failed]
+        when: app.status.operationState.phase in ['Error', 'Failed']

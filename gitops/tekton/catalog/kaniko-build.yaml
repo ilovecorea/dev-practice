@@ -1,0 +1,52 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: kaniko-build
+spec:
+  description: Dockerfile로 이미지를 만들어 이미지 저장소에 올립니다.
+  params:
+    - name: image
+      type: string
+      description: 올릴 이미지 이름과 태그
+    - name: dockerfile
+      type: string
+      default: ./Dockerfile
+    - name: context
+      type: string
+      default: .
+    - name: kanikoImage
+      type: string
+      default: harbor.gitops.test:8443/library/kaniko:v1.29.3
+  workspaces:
+    - name: source
+    - name: docker-config
+      description: config.json이 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+  results:
+    - name: IMAGE_DIGEST
+      description: 올린 이미지의 digest
+    - name: IMAGE_URL
+      description: 올린 이미지 이름과 태그
+  steps:
+    - name: build-and-push
+      image: $(params.kanikoImage)
+      workingDir: $(workspaces.source.path)
+      env:
+        - name: DOCKER_CONFIG
+          value: $(workspaces.docker-config.path)
+      command:
+        - /kaniko/executor
+      args:
+        - --dockerfile=$(params.dockerfile)
+        - --context=$(workspaces.source.path)/$(params.context)
+        - --destination=$(params.image)
+        - --digest-file=$(results.IMAGE_DIGEST.path)
+        - --registry-certificate=harbor.gitops.test:8443=$(workspaces.ca.path)/ca.crt
+    - name: write-url
+      image: docker.io/library/alpine:3.22
+      script: |
+        #!/bin/sh
+        printf '%s' "$(params.image)" | tee $(results.IMAGE_URL.path)
+        echo
+        echo "digest: $(cat $(results.IMAGE_DIGEST.path))"

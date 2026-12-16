@@ -1,0 +1,68 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: polaris-audit
+spec:
+  description: 배포 저장소의 overlay를 kustomize로 만들고 polaris로 검사합니다. danger 항목이 있으면 실패합니다.
+  params:
+    - name: repo-url
+      type: string
+    - name: branch
+      type: string
+      default: main
+    - name: overlay
+      type: string
+    - name: gitImage
+      type: string
+      default: harbor.gitops.test:8443/library/git-clone:v1.7.1
+    - name: kubectlImage
+      type: string
+      default: harbor.gitops.test:8443/library/kubectl:v1.37.0
+    - name: polarisImage
+      type: string
+      default: harbor.gitops.test:8443/library/polaris:v10.2.8
+  workspaces:
+    - name: output
+    - name: git-auth
+    - name: ca
+  stepTemplate:
+    securityContext:
+      runAsUser: 65532
+    env:
+      - name: HOME
+        value: /tmp/home
+      - name: GIT_SSL_CAINFO
+        value: $(workspaces.ca.path)/ca.crt
+  steps:
+    - name: clone
+      image: $(params.gitImage)
+      env:
+        - name: REPO_URL
+          value: $(params.repo-url)
+        - name: BRANCH
+          value: $(params.branch)
+      script: |
+        #!/bin/sh
+        set -e
+        mkdir -p "$HOME"
+        cp "$(workspaces.git-auth.path)/.git-credentials" "$HOME/.git-credentials"
+        cp "$(workspaces.git-auth.path)/.gitconfig" "$HOME/.gitconfig"
+        rm -rf "$(workspaces.output.path)/check"
+        git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$(workspaces.output.path)/check"
+        mkdir -p "$(workspaces.output.path)/rendered"
+    - name: render
+      image: $(params.kubectlImage)
+      command:
+        - kubectl
+      args:
+        - kustomize
+        - $(workspaces.output.path)/check/$(params.overlay)
+        - --output
+        - $(workspaces.output.path)/rendered/manifests.yaml
+    - name: audit
+      image: $(params.polarisImage)
+      script: |
+        #!/bin/sh
+        set -e
+        polaris audit --audit-path "$(workspaces.output.path)/rendered" \
+          --format pretty --color=false --only-show-failed-tests --set-exit-code-on-danger

@@ -1,0 +1,92 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: hello-branch
+spec:
+  description: 기능 브랜치의 커밋을 이미지로 만들어 apps-branch 프로젝트에 올립니다. 배포 저장소는 고치지 않습니다.
+  params:
+    - name: repo-url
+      type: string
+    - name: ref
+      type: string
+    - name: revision
+      type: string
+    - name: image-repo
+      type: string
+      default: harbor.gitops.test:8443/apps-branch/hello-app
+  workspaces:
+    - name: source
+    - name: git-auth
+    - name: maven-settings
+    - name: ca
+    - name: docker-config
+  results:
+    - name: image
+      value: $(tasks.image-build.results.IMAGE_URL)
+    - name: image-digest
+      value: $(tasks.image-build.results.IMAGE_DIGEST)
+  tasks:
+    - name: fetch-source
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: git-clone
+      params:
+        - name: url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+        - name: crtFileName
+          value: ca.crt
+      workspaces:
+        - name: output
+          workspace: source
+        - name: basic-auth
+          workspace: git-auth
+        - name: ssl-ca-directory
+          workspace: ca
+    - name: maven-build
+      runAfter:
+        - fetch-source
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: maven-build
+      workspaces:
+        - name: source
+          workspace: source
+        - name: maven-settings
+          workspace: maven-settings
+        - name: ca
+          workspace: ca
+    - name: branch-tag
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: branch-tag
+      params:
+        - name: ref
+          value: $(params.ref)
+        - name: commit
+          value: $(params.revision)
+    - name: image-build
+      runAfter:
+        - maven-build
+      taskRef:
+        resolver: cluster
+        params:
+          - name: name
+            value: kaniko-build
+      params:
+        - name: image
+          value: $(params.image-repo):$(tasks.branch-tag.results.TAG)
+      workspaces:
+        - name: source
+          workspace: source
+        - name: docker-config
+          workspace: docker-config
+        - name: ca
+          workspace: ca

@@ -1,0 +1,49 @@
+# ArgoCD 로그인을 Gitea 계정으로 하게 한다(30편)
+# client secret은 Secret argocd-gitea-oidc 에 따로 넣는다(Git에 올리지 않는다)
+configs:
+  cm:
+    url: https://argocd.gitops.test:8443
+    oidc.config: |
+      name: Gitea
+      issuer: https://gitea.gitops.test:8443
+      clientID: 9182e3c6-4097-4534-a598-93c28e705c53
+      clientSecret: $argocd-gitea-oidc:clientSecret
+      requestedScopes: ["openid", "profile", "email", "groups", "read:user"]
+      rootCA: |
+        -----BEGIN CERTIFICATE-----
+        MIIE8DCCAtigAwIBAgIUG0ebF/bJDLODMQm+KompXzcju4wwDQYJKoZIhvcNAQEL
+        BQAwGDEWMBQGA1UEAwwNR2l0T3BzIExhYiBDQTAeFw0yNjEyMDQwMTIyMTBaFw0z
+        NjEyMDEwMTIyMTBaMBgxFjAUBgNVBAMMDUdpdE9wcyBMYWIgQ0EwggIiMA0GCSqG
+        SIb3DQEBAQUAA4ICDwAwggIKAoICAQCohu/ymQ5vHfxPSpIVZTPf0MkcSjbYHnF2
+        cycXM0r9Z+4YdvnxjxIMPoIfpjkQ5RtbMIYsGBb4T8n9eimP3VvpWp37cgBxsIpY
+        Cmo50VmtmFVbiIIeUwRYKHnpPMMJWkDARzFLts9IiQfDmuIhpb/SYSxYwKzGTs/m
+        NLJtsePOKfpQIb1gABujtW7vP/Px3848pPWrn1ZHcK/NHAGpYj8MxcBxYWEnmNat
+        /jSo8UEfJh1fdpwd79QbJEWu8DXcWpvCnHLBLQ8i5MpeVQmguFKwQvmFkIQ2ON9M
+        PnCy/99aORIpeb4BODL9ZrEPJFfIB6liiU8xGne7XSU+CaAD8YiO1Td6F8oC6TCu
+        cVdllmKCebQhWNY6VcrJGhOErnxPONq0rmvWtVrOKskYsMdHfN4x0k5++pSqmMxD
+        RCn7pNpELRnlpsDtDPLMZB0j+QDmkeq7ka/AWOUoDHu9cZ/1Vd7rcqnIQNO4K/P+
+        7hWoTTAsHik9CCc6T5HzB6BCh6cUoS40qo/ODtQFAJNCI7/29v1ZKL0+tmC+G7zn
+        HI9IgJtBcCwg1IFd2NbOhBXDbLnWOr/XhV7hHJ2UAl0sJ8822TbHbeC+7hj0/1z+
+        eJNkPPhTQ21+bc9cCJoQDFQ0ndHpY5GbapNZK+x44eSCSWG8lGE7yjs5pYQPFf8F
+        EPXbgbV4cwIDAQABozIwMDAdBgNVHQ4EFgQUVHxGteYrd5RQFYpKt9ayWH/cuAIw
+        DwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAa7YOghYA1xfja63+
+        1O1oIJ2YdphCmxMnJ6yuCwsm98WTb6hI4/Jx2JKZsqaY01M+ub/Mmj8ugQ+wXl3E
+        ifUh73MYnQIUWKlh4sSA6ZI8F/iEKs5J0IwyMA6d+z2ocm1FiZDv9k6h4z6R/5RA
+        nEYa85uR5Pv7vf4hXBnIU0Ombe6wIE40IXRoOr5B5jJWRLjZXwVvQYcn96Z8t3yL
+        V6jHRh3eejPCEt+a/dwRSzpEHpty+2S6ZHny+DN120rwJOV5ELYfwj+cFyKf7P8k
+        QpoJUL3yN7Z2UjYqFHXEl17oUtVvi9F1O1JZeNng42zf/S8dFF3kp2D7AMl8RFkP
+        TnUYnjtEwKokfSCDKOYkEPWTgoTjl9Nov/St9fESqWRUBItTOTl5CgdcMcCEd4gb
+        U8WMayv4WLYU1T0aOtLvIQ4bxXT3sM7EeodI8WbzFR5FxzvQ2V6cTJbKBWxrxZey
+        cYjQTxKWQxApjXagip339QGKsuQ1+hGLowyC5fGxJUWLw4yY+cjm4pJO2thSi7AP
+        hUK+1s8sXCpCHHCWSRltSCugNdDs1/gcPMH5lqO8pDx9H0qn5ExAumO/3oak8psT
+        JKxgQWqQZ+Mh8kYQCTpn5MzgG3ZzQgBZMYEGyako3cZkq2Uv/GlUMmq8UO58/xpK
+        RRRanC+xqA0BQGHWp1i0M1+uCj8=
+        -----END CERTIFICATE-----
+server:
+  extensions:
+    enabled: true
+    extensionList:
+      - name: rollout-extension
+        env:
+          - name: EXTENSION_URL
+            value: https://github.com/argoproj-labs/rollout-extension/releases/download/v0.4.5/extension.tar

@@ -1,0 +1,97 @@
+# Tekton Dashboard 앞에 두는 로그인 프록시(30편)
+# Secret tekton-dashboard-oauth2 와 ConfigMap gitops-ca 는 README의 명령으로 따로 만든다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tekton-dashboard-oauth2
+  namespace: tekton-pipelines
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tekton-dashboard-oauth2
+  template:
+    metadata:
+      labels:
+        app: tekton-dashboard-oauth2
+    spec:
+      containers:
+        - name: oauth2-proxy
+          image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
+          args:
+            - --provider=oidc
+            - --oidc-issuer-url=https://gitea.gitops.test:8443
+            - --provider-ca-file=/etc/gitops-ca/ca.crt
+            - --client-id=406eae92-08a7-469a-9e39-eacdd072d2b2
+            - --redirect-url=https://tekton.gitops.test:8443/oauth2/callback
+            - --scope=openid profile email groups read:user
+            - --email-domain=*
+            - --allowed-group=platform:developers
+            - --allowed-group=platform:operators
+            - --upstream=http://tekton-dashboard.tekton-pipelines.svc:9097
+            - --http-address=0.0.0.0:4180
+            - --cookie-secure=true
+            - --skip-provider-button=true
+            - --code-challenge-method=S256
+          env:
+            - name: OAUTH2_PROXY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: tekton-dashboard-oauth2
+                  key: client-secret
+            - name: OAUTH2_PROXY_COOKIE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: tekton-dashboard-oauth2
+                  key: cookie-secret
+          ports:
+            - containerPort: 4180
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
+          volumeMounts:
+            - name: gitops-ca
+              mountPath: /etc/gitops-ca
+              readOnly: true
+      volumes:
+        - name: gitops-ca
+          configMap:
+            name: gitops-ca
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tekton-dashboard-oauth2
+  namespace: tekton-pipelines
+spec:
+  selector:
+    app: tekton-dashboard-oauth2
+  ports:
+    - port: 4180
+      targetPort: 4180
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tekton-dashboard
+  namespace: tekton-pipelines
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: ["tekton.gitops.test"]
+  rules:
+    - host: tekton.gitops.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: tekton-dashboard-oauth2
+                port:
+                  number: 4180

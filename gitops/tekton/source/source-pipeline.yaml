@@ -1,0 +1,63 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: source-check
+spec:
+  params:
+    - name: repo-url
+      type: string
+    - name: revision
+      type: string
+      default: main
+  workspaces:
+    - name: source
+    - name: git-auth
+    - name: ca
+  tasks:
+    - name: fetch-source
+      taskRef:
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: name
+            value: git-clone
+          - name: namespace
+            value: tekton-catalog
+      params:
+        - name: url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+        - name: crtFileName
+          value: ca.crt
+      workspaces:
+        - name: output
+          workspace: source
+        - name: basic-auth
+          workspace: git-auth
+        - name: ssl-ca-directory
+          workspace: ca
+    - name: show-source
+      runAfter:
+        - fetch-source
+      params:
+        - name: commit
+          value: $(tasks.fetch-source.results.commit)
+      workspaces:
+        - name: source
+          workspace: source
+      taskSpec:
+        params:
+          - name: commit
+            type: string
+        workspaces:
+          - name: source
+        steps:
+          - name: list
+            image: docker.io/library/alpine:3.22
+            script: |
+              #!/bin/sh
+              echo "commit: $(params.commit)"
+              cd $(workspaces.source.path)
+              find . -path ./.git -prune -o -type f -print | sort

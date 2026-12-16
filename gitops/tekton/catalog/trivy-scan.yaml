@@ -1,0 +1,42 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: trivy-scan
+spec:
+  description: Harbor에 올린 이미지를 trivy로 검사하고, 기준을 넘는 취약점이 있으면 실패합니다.
+  params:
+    - name: image
+      type: string
+      description: 검사할 이미지(태그 또는 다이제스트)
+    - name: severity
+      type: string
+      default: HIGH,CRITICAL
+    - name: trivyImage
+      type: string
+      default: harbor.gitops.test:8443/library/trivy:0.77.0
+  workspaces:
+    - name: docker-config
+      description: config.json이 든 Secret
+    - name: ca
+      description: ca.crt가 든 ConfigMap
+    - name: cache
+      description: 취약점 데이터베이스를 보관하는 PVC
+  steps:
+    - name: scan
+      image: $(params.trivyImage)
+      env:
+        - name: DOCKER_CONFIG
+          value: $(workspaces.docker-config.path)
+        - name: SSL_CERT_FILE
+          value: $(workspaces.ca.path)/ca.crt
+        - name: TRIVY_CACHE_DIR
+          value: $(workspaces.cache.path)
+        - name: IMAGE
+          value: $(params.image)
+        - name: SEVERITY
+          value: $(params.severity)
+      script: |
+        #!/bin/sh
+        set -e
+        trivy image --no-progress --scanners vuln \
+          --severity "$SEVERITY" --ignore-unfixed --exit-code 1 "$IMAGE"

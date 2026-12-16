@@ -1,0 +1,31 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: image-tag
+spec:
+  description: 버전과 커밋 해시로 이미지 태그를 만듭니다.
+  params:
+    - name: version
+      type: string
+    - name: commit
+      type: string
+  results:
+    - name: TAG
+      description: <버전>-<커밋 앞 7자리>
+  steps:
+    - name: make-tag
+      image: docker.io/library/alpine:3.22
+      env:
+        - name: VERSION
+          value: $(params.version)
+        - name: COMMIT
+          value: $(params.commit)
+      script: |
+        #!/bin/sh
+        set -e
+        case "$VERSION" in
+          *-SNAPSHOT) echo "SNAPSHOT 버전은 이미지로 만들지 않습니다: $VERSION" >&2; exit 1 ;;
+        esac
+        TAG="${VERSION}-$(echo "$COMMIT" | cut -c1-7)"
+        printf '%s' "$TAG" | tee $(results.TAG.path)
+        echo
