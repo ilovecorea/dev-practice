@@ -9,7 +9,7 @@ import java.util.List;
 public class AnonymousToLambda {
     public static void main(String[] args) {
         List<String> original = Arrays.asList("park", "kim", "choi", "lee");
-        System.out.println("정렬 전     : " + original);
+        System.out.println("정렬 전: " + original);
 
         // 1. 익명 클래스: Java 7까지 쓰던 방식
         List<String> owners = new ArrayList<>(original);
@@ -19,23 +19,23 @@ public class AnonymousToLambda {
                 return Integer.compare(a.length(), b.length());
             }
         });
-        System.out.println("익명 클래스 : " + owners);
+        System.out.println("익명 클래스: " + owners);
 
         // 2. 람다: 매개변수와 본문만 남긴다.
         owners = new ArrayList<>(original);
         Collections.sort(owners, (String a, String b) -> {
             return Integer.compare(a.length(), b.length());
         });
-        System.out.println("람다        : " + owners);
+        System.out.println("람다: " + owners);
 
         // 3. 람다 줄이기: 매개변수 타입, 중괄호, return 을 생략한다.
         owners = new ArrayList<>(original);
         Collections.sort(owners, (a, b) -> Integer.compare(a.length(), b.length()));
-        System.out.println("줄인 람다   : " + owners);
+        System.out.println("줄인 람다: " + owners);
 
         // 4. 메서드 참조: 길이를 꺼내는 람다 s -> s.length() 를 String::length 로 줄인다.
         owners = new ArrayList<>(original);
         owners.sort(Comparator.comparingInt(String::length));
-        System.out.println("메서드 참조 : " + owners);
+        System.out.println("메서드 참조: " + owners);
     }
 }
