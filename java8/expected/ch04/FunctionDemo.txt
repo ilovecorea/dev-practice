@@ -1,9 +1,9 @@
-Function       : 7
-BiFunction     : 50000
-UnaryOperator  : [kim]
-BinaryOperator : 30000
-Predicate      : true
-Supplier       : []
-Consumer       : kim
-Runnable       : 실행
-ToLongFunction : 10500
+Function: 7
+BiFunction: 50000
+UnaryOperator: [kim]
+BinaryOperator: 30000
+Predicate: true
+Supplier: []
+Consumer: kim
+Runnable: 실행
+ToLongFunction: 10500

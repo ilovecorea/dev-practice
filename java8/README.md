@@ -39,7 +39,7 @@ java VersionInfo
 | `ch01` | 버전 문자열과 업데이트 번호, 기능 확인. `Blank.java` 는 Java 8에서 컴파일 오류가 나는 예제 | `VersionInfo`, `UpdateNumber`, `FeatureCheck` |
 | `ch02` | Java 25 문법(`java25/`)과 Java 8 문법(`java8/`)으로 쓴 같은 프로그램 | `VarDemo`, `TextBlockDemo`, `SwitchDemo`, `RecordDemo`, `PatternDemo`, `InterfaceDemo`, `ApiDemo` |
 | `ch03` | record 없이 작성한 데이터 클래스와 `equals`, `hashCode`, `toString`, `compareTo` | `MissingDemo`, `AccountDemo`, `DefensiveCopyDemo`, `SymmetryDemo`, `HashCodeMissingDemo`, `MutableKeyDemo`, `ToStringDemo`, `CompareDemo` |
-| `ch04` | 람다, 함수형 인터페이스, 메서드 참조, 함수 조합. `errors/` 는 일부러 컴파일 오류를 내는 예제 | `AnonymousToLambda`, `ThisDemo`, `FeePolicyDemo`, `FunctionDemo`, `MethodRefDemo`, `ComposeDemo`, `CaptureDemo` |
+| `ch04` | 람다, 함수형 인터페이스, 메서드 참조, 함수 조합. `errors/` 는 일부러 컴파일 오류를 내는 예제 | `AnonymousToLambda`, `ThisDemo`, `FeePolicyDemo`, `FunctionDemo`, `PassFunctionDemo`, `MethodRefDemo`, `ComposeDemo`, `CaptureDemo` |
 | `ch05` | 스트림, Collectors, Java 8에 없는 스트림 연산의 대체 코드. 모든 예제는 `Tx.java` 와 함께 컴파일한다 | `LoopToStream`, `LazyDemo`, `OperationDemo`, `CollectorsDemo`, `MissingOpsDemo`, `PitfallDemo` |
 | `ch06` | Optional, 날짜·시간 API, Date·Calendar와의 변환 | `OptionalDemo`, `OptionalMissingDemo`, `DateTypeDemo`, `DateCalcDemo`, `FormatDemo`, `LegacyConvertDemo` |
 | `ch07` | 컬렉션, 문자열, 파일 API의 대체 코드와 기본 문자 집합 | `CollectionFactoryDemo`, `CollectionMethodDemo`, `StringDemo`, `FileDemo`, `CharsetDemo` |
