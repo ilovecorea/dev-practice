@@ -31,33 +31,33 @@ public class CollectionFactoryDemo {
     public static void main(String[] args) {
         // 1. Arrays.asList: 크기는 못 바꾸지만 set 으로 원소를 바꿀 수 있다.
         List<String> asList = Arrays.asList("D", "W", "T");
-        System.out.println("Arrays.asList        : " + tryAdd(asList));
+        System.out.println("Arrays.asList: " + tryAdd(asList));
         asList.set(0, "Z");
-        System.out.println("Arrays.asList.set    : " + asList);
+        System.out.println("Arrays.asList.set: " + asList);
 
         // 2. List.of 와 같은 결과: 수정할 수 없는 리스트
         List<String> fixed = Collections.unmodifiableList(Arrays.asList("D", "W", "T"));
-        System.out.println("unmodifiableList     : " + tryAdd(fixed));
+        System.out.println("unmodifiableList: " + tryAdd(fixed));
         try {
             fixed.set(0, "Z");
         } catch (UnsupportedOperationException e) {
-            System.out.println("unmodifiableList.set : UnsupportedOperationException");
+            System.out.println("unmodifiableList.set: UnsupportedOperationException");
         }
 
         // 3. 원소가 없거나 하나일 때
-        System.out.println("emptyList            : " + Collections.emptyList() + " " + tryAdd(Collections.<String>emptyList()));
-        System.out.println("singletonList        : " + Collections.singletonList("D"));
+        System.out.println("emptyList: " + Collections.emptyList() + " " + tryAdd(Collections.<String>emptyList()));
+        System.out.println("singletonList: " + Collections.singletonList("D"));
 
         // 4. Set.of 대신
         Set<String> types = Collections.unmodifiableSet(new HashSet<>(Arrays.asList("D", "W")));
-        System.out.println("unmodifiableSet      : " + types.contains("D") + " " + types.size());
+        System.out.println("unmodifiableSet: " + types.contains("D") + " " + types.size());
 
         // 5. Map.of 대신
-        System.out.println("unmodifiableMap      : " + TYPE_NAMES.get("D"));
+        System.out.println("unmodifiableMap: " + TYPE_NAMES.get("D"));
         try {
             TYPE_NAMES.put("T", "이체");
         } catch (UnsupportedOperationException e) {
-            System.out.println("unmodifiableMap.put  : UnsupportedOperationException");
+            System.out.println("unmodifiableMap.put: UnsupportedOperationException");
         }
 
         // 6. unmodifiableList 는 원본을 감싼 뷰다. 원본을 바꾸면 함께 바뀐다.
@@ -65,10 +65,10 @@ public class CollectionFactoryDemo {
         List<String> view = Collections.unmodifiableList(source);
         List<String> copy = Collections.unmodifiableList(new ArrayList<>(source));   // List.copyOf 대신
         source.add("T");
-        System.out.println("원본 변경 뒤 뷰      : " + view);
-        System.out.println("원본 변경 뒤 복사본  : " + copy);
+        System.out.println("원본 변경 뒤 뷰: " + view);
+        System.out.println("원본 변경 뒤 복사본: " + copy);
 
         // 7. Arrays.asList 는 null 을 담을 수 있다. List.of(null) 은 NullPointerException 이다.
-        System.out.println("asList(null 포함)    : " + Arrays.asList("D", null));
+        System.out.println("asList(null 포함): " + Arrays.asList("D", null));
     }
 }

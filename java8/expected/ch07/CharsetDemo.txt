@@ -1,5 +1,5 @@
-기본 문자 집합            : UTF-8
-new String(bytes)         : true
-getBytes() 길이           : 6
-new String(bytes, UTF_8)  : true
-Files.readAllLines(path)  : true
+기본 문자 집합: UTF-8
+new String(bytes): true
+getBytes() 길이: 6
+new String(bytes, UTF_8): true
+Files.readAllLines(path): true

@@ -1,15 +1,15 @@
-distinct   : [110-001, 110-002, 110-003]
-sorted     : [70000, 50000, 30000, 20000, 10000, 5000]
-skip/limit : [110-002:D:50000, 110-001:W:10000]
-flatMap    : [D, W, T]
-count      : 4
-anyMatch   : true
-allMatch   : true
-noneMatch  : true
-max        : 110-001:D:70000
-findFirst  : false
-reduce     : 185000
-sum        : 185000
-average    : 30833.333333333332
-summary    : LongSummaryStatistics{count=6, sum=185000, min=5000, average=30833.333333, max=70000}
-range      : [1, 2, 3, 4, 5]
+distinct: [110-001, 110-002, 110-003]
+sorted: [70000, 50000, 30000, 20000, 10000, 5000]
+skip/limit: [110-002:D:50000, 110-001:W:10000]
+flatMap: [D, W, T]
+count: 4
+anyMatch: true
+allMatch: true
+noneMatch: true
+max: 110-001:D:70000
+findFirst: false
+reduce: 185000
+sum: 185000
+average: 30833.333333333332
+summary: LongSummaryStatistics{count=6, sum=185000, min=5000, average=30833.333333, max=70000}
+range: [1, 2, 3, 4, 5]

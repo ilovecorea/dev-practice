@@ -1,10 +1,10 @@
-a == b          : false
-a.equals(b)     : true
+a == b: false
+a.equals(b): true
 list.contains(b): true
-set.size()      : 1
-grades.get(b)   : 일반
-toString        : Account{no=110-001, owner=kim, balance=50000}
-입금 뒤 a       : Account{no=110-001, owner=kim, balance=50000}
-입금 뒤 c       : Account{no=110-001, owner=kim, balance=60000}
-예외            : 잔액은 0 이상이어야 합니다: -1
-예외            : NullPointerException: no
+set.size(): 1
+grades.get(b): 일반
+toString: Account{no=110-001, owner=kim, balance=50000}
+입금 뒤 a: Account{no=110-001, owner=kim, balance=50000}
+입금 뒤 c: Account{no=110-001, owner=kim, balance=60000}
+예외: 잔액은 0 이상이어야 합니다: -1
+예외: NullPointerException: no

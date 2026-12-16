@@ -52,27 +52,27 @@ public class TransferDemo {
 
     public static void main(String[] args) throws SQLException {
         try (Connection con = Db.connect()) {
-            System.out.println("처음        : " + balances(con));
+            System.out.println("처음: " + balances(con));
             try {
                 transferAutoCommit(con, "110-001", "110-003", 30000);     // 110-003 은 해지한 계좌
             } catch (SQLException e) {
-                System.out.println("autoCommit  : " + e.getMessage());
+                System.out.println("autoCommit: " + e.getMessage());
             }
             System.out.println("autoCommit 뒤: " + balances(con));
             try {
                 transfer(con, "110-002", "110-003", 30000);
             } catch (SQLException e) {
-                System.out.println("트랜잭션    : " + e.getMessage());
+                System.out.println("트랜잭션: " + e.getMessage());
             }
-            System.out.println("트랜잭션 뒤 : " + balances(con));
+            System.out.println("트랜잭션 뒤: " + balances(con));
             transfer(con, "110-002", "110-001", 30000);
             System.out.println("정상 이체 뒤: " + balances(con));
             try {
                 transfer(con, "110-002", "110-001", 30000);                // 잔액 20000 에서 30000 출금
             } catch (SQLException e) {
-                System.out.println("잔액 부족   : " + e.getMessage().split("\n")[0]);
+                System.out.println("잔액 부족: " + e.getMessage().split("\n")[0]);
             }
-            System.out.println("마지막      : " + balances(con));
+            System.out.println("마지막: " + balances(con));
         }
     }
 }

@@ -42,8 +42,8 @@ public class CompareDemo {
     public static void main(String[] args) {
         BigDecimal x = new BigDecimal("2.0");
         BigDecimal y = new BigDecimal("2.00");
-        System.out.println("x.equals(y)    : " + x.equals(y));
-        System.out.println("x.compareTo(y) : " + x.compareTo(y));
+        System.out.println("x.equals(y): " + x.equals(y));
+        System.out.println("x.compareTo(y): " + x.compareTo(y));
 
         Set<BigDecimal> hashSet = new HashSet<>();
         hashSet.add(x);
@@ -51,12 +51,12 @@ public class CompareDemo {
         Set<BigDecimal> treeSet = new TreeSet<>();
         treeSet.add(x);
         treeSet.add(y);
-        System.out.println("HashSet 크기   : " + hashSet.size());
-        System.out.println("TreeSet 크기   : " + treeSet.size());
+        System.out.println("HashSet 크기: " + hashSet.size());
+        System.out.println("TreeSet 크기: " + treeSet.size());
 
         Money m1 = new Money("2.0");
         Money m2 = new Money("2.00");
-        System.out.println("m1.equals(m2)  : " + m1.equals(m2));
+        System.out.println("m1.equals(m2): " + m1.equals(m2));
         System.out.println("m1.compareTo(m2): " + m1.compareTo(m2));
 
         List<Account> accounts = new ArrayList<>();
@@ -66,10 +66,10 @@ public class CompareDemo {
 
         // 정렬 기준이 여러 가지면 Comparable 대신 Comparator 를 그때그때 만든다.
         Collections.sort(accounts, Comparator.comparing(Account::getNo));
-        System.out.println("계좌번호순     : " + names(accounts));
+        System.out.println("계좌번호순: " + names(accounts));
         accounts.sort(Comparator.comparingLong(Account::getBalance).reversed()
                 .thenComparing(Account::getOwner));
-        System.out.println("잔액 큰 순     : " + names(accounts));
+        System.out.println("잔액 큰 순: " + names(accounts));
     }
 
     private static List<String> names(List<Account> accounts) {

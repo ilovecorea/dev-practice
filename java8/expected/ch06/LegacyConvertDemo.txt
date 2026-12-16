@@ -1,13 +1,13 @@
-Date → Instant        : 2024-02-27T23:30:00Z
-Date → LocalDateTime  : 2024-02-28T08:30
-Date → LocalDate      : 2024-02-28
-같은 Date, 뉴욕 날짜  : 2024-02-27
-LocalDateTime → Date  : 1709076600000
-LocalDate → Date      : 1709046000000
-Calendar 의 월        : 1 (0부터 시작)
-Calendar → LocalDate  : 2024-02-28
-java.time → Calendar  : 2024-2-28
-sql.Date → LocalDate  : 2024-02-28
-Timestamp → LDT       : 2024-02-28T16:30
-sql.Date.toInstant()  : UnsupportedOperationException
-Date.setTime 뒤       : 1000
+Date → Instant: 2024-02-27T23:30:00Z
+Date → LocalDateTime: 2024-02-28T08:30
+Date → LocalDate: 2024-02-28
+같은 Date, 뉴욕 날짜: 2024-02-27
+LocalDateTime → Date: 1709076600000
+LocalDate → Date: 1709046000000
+Calendar 의 월: 1 (0부터 시작)
+Calendar → LocalDate: 2024-02-28
+java.time → Calendar: 2024-2-28
+sql.Date → LocalDate: 2024-02-28
+Timestamp → LDT: 2024-02-28T16:30
+sql.Date.toInstant(): UnsupportedOperationException
+Date.setTime 뒤: 1000

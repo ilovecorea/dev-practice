@@ -34,8 +34,8 @@ public class CompletableFutureDemo {
         ExecutorService pool = Executors.newFixedThreadPool(4);
         try {
             // 1. supplyAsync 에 풀을 넘기지 않으면 공용 풀(ForkJoinPool.commonPool)에서 실행된다.
-            System.out.println("1. 풀 생략 : " + CompletableFuture.supplyAsync(CompletableFutureDemo::threadName).get());
-            System.out.println("   풀 지정 : " + CompletableFuture.supplyAsync(CompletableFutureDemo::threadName, pool).get());
+            System.out.println("1. 풀 생략: " + CompletableFuture.supplyAsync(CompletableFutureDemo::threadName).get());
+            System.out.println("   풀 지정: " + CompletableFuture.supplyAsync(CompletableFutureDemo::threadName, pool).get());
 
             // 2. thenApply 로 결과를 바꾸고, thenCompose 로 다음 비동기 작업을 잇는다.
             CompletableFuture<String> message = CompletableFuture
@@ -62,7 +62,7 @@ public class CompletableFutureDemo {
             long fallback = CompletableFuture.supplyAsync(() -> balanceOf("999-999"), pool)
                     .thenApply(balance -> balance + 1L)
                     .exceptionally(e -> {
-                        System.out.println("5. exceptionally 가 받은 예외 : " + e.getClass().getSimpleName() + ", 원인 " + e.getCause().getMessage());
+                        System.out.println("5. exceptionally 가 받은 예외: " + e.getClass().getSimpleName() + ", 원인 " + e.getCause().getMessage());
                         return -1L;
                     })
                     .get();
@@ -72,19 +72,19 @@ public class CompletableFutureDemo {
             String handled = CompletableFuture.supplyAsync(() -> balanceOf("999-999"), pool)
                     .handle((balance, e) -> e == null ? "정상 " + balance : "실패")
                     .get();
-            System.out.println("6. handle : " + handled);
+            System.out.println("6. handle: " + handled);
 
             // 7. 예외를 처리하지 않으면 get 은 ExecutionException, join 은 CompletionException 을 던진다.
             CompletableFuture<Long> failed = CompletableFuture.supplyAsync(() -> balanceOf("999-999"), pool);
             try {
                 failed.get();
             } catch (ExecutionException e) {
-                System.out.println("7. get  : ExecutionException, 원인 " + e.getCause().getClass().getSimpleName());
+                System.out.println("7. get: ExecutionException, 원인 " + e.getCause().getClass().getSimpleName());
             }
             try {
                 failed.join();
             } catch (CompletionException e) {
-                System.out.println("   join : CompletionException, 원인 " + e.getCause().getClass().getSimpleName());
+                System.out.println("   join: CompletionException, 원인 " + e.getCause().getClass().getSimpleName());
             }
         } finally {
             pool.shutdown();

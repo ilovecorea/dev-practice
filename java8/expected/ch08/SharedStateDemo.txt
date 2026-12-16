@@ -1,7 +1,7 @@
-기대한 값         : 800000
-long++            : 다름(작음)
-synchronized      : 800000
-AtomicLong        : 800000
-LongAdder         : 800000
-ConcurrentHashMap : 800000
-ConcurrentHashMap.put(k, null) : NullPointerException
+기대한 값: 800000
+long++: 다름(작음)
+synchronized: 800000
+AtomicLong: 800000
+LongAdder: 800000
+ConcurrentHashMap: 800000
+ConcurrentHashMap.put(k, null): NullPointerException

@@ -38,12 +38,12 @@ public class SharedStateDemo {
         pool.awaitTermination(30, TimeUnit.SECONDS);
 
         long expected = (long) threads * loops;
-        System.out.println("기대한 값         : " + expected);
-        System.out.println("long++            : " + (plain == expected ? "같음" : "다름(" + (plain < expected ? "작음" : "큼") + ")"));
-        System.out.println("synchronized      : " + guarded);
-        System.out.println("AtomicLong        : " + ATOMIC.get());
-        System.out.println("LongAdder         : " + ADDER.sum());
-        System.out.println("ConcurrentHashMap : " + COUNTS.get("D"));
+        System.out.println("기대한 값: " + expected);
+        System.out.println("long++: " + (plain == expected ? "같음" : "다름(" + (plain < expected ? "작음" : "큼") + ")"));
+        System.out.println("synchronized: " + guarded);
+        System.out.println("AtomicLong: " + ATOMIC.get());
+        System.out.println("LongAdder: " + ADDER.sum());
+        System.out.println("ConcurrentHashMap: " + COUNTS.get("D"));
 
         // HashMap 은 null 키와 값을 허용하지만 ConcurrentHashMap 은 허용하지 않는다.
         Map<String, Long> hashMap = new HashMap<>();
@@ -51,7 +51,7 @@ public class SharedStateDemo {
         try {
             COUNTS.put("X", null);
         } catch (NullPointerException e) {
-            System.out.println("ConcurrentHashMap.put(k, null) : NullPointerException");
+            System.out.println("ConcurrentHashMap.put(k, null): NullPointerException");
         }
     }
 }

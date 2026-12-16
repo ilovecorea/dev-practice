@@ -12,21 +12,21 @@ public class OptionalMissingDemo {
         Optional<String> missing = Optional.empty();
 
         // 1. isEmpty() (Java 11) → !isPresent()
-        System.out.println("isEmpty          : " + !missing.isPresent());
+        System.out.println("isEmpty: " + !missing.isPresent());
 
         // 2. 인자 없는 orElseThrow() (Java 10) → 같은 예외를 만드는 공급자를 orElseThrow 에 넘긴다.
-        System.out.println("orElseThrow      : " + found.orElseThrow(NoSuchElementException::new));
+        System.out.println("orElseThrow: " + found.orElseThrow(NoSuchElementException::new));
 
         // 3. ifPresentOrElse(동작, 없을 때 동작) (Java 9) → if 와 else
         if (missing.isPresent()) {
-            System.out.println("ifPresentOrElse  : " + missing.get());
+            System.out.println("ifPresentOrElse: " + missing.get());
         } else {
-            System.out.println("ifPresentOrElse  : 값 없음");
+            System.out.println("ifPresentOrElse: 값 없음");
         }
 
         // 4. or(다른 Optional 공급자) (Java 9) → isPresent 로 나눈다.
         Optional<String> result = missing.isPresent() ? missing : Optional.of("기본 예금주");
-        System.out.println("or               : " + result.get());
+        System.out.println("or: " + result.get());
 
         // 5. stream() (Java 9) → filter 와 map
         List<Optional<String>> owners = Arrays.asList(found, missing, Optional.of("lee"));
@@ -34,10 +34,10 @@ public class OptionalMissingDemo {
                 .filter(Optional::isPresent)
                 .map(Optional::get)
                 .collect(Collectors.toList());
-        System.out.println("stream           : " + present);
+        System.out.println("stream: " + present);
 
         // Optional 은 Serializable 이 아니다.
         Object o = found;
-        System.out.println("Serializable     : " + (o instanceof Serializable));
+        System.out.println("Serializable: " + (o instanceof Serializable));
     }
 }

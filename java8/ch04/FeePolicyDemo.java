@@ -13,9 +13,9 @@ public class FeePolicyDemo {
             return 500L;
         };
 
-        System.out.println("정률       : " + charge(1_500_000L, rate));
-        System.out.println("구간       : " + charge(1_500_000L, tiered));
-        System.out.println("면제       : " + charge(1_500_000L, FeePolicy.free()));
-        System.out.println("정률 + 100 : " + charge(1_500_000L, rate.plus(100L)));
+        System.out.println("정률: " + charge(1_500_000L, rate));
+        System.out.println("구간: " + charge(1_500_000L, tiered));
+        System.out.println("면제: " + charge(1_500_000L, FeePolicy.free()));
+        System.out.println("정률 + 100: " + charge(1_500_000L, rate.plus(100L)));
     }
 }

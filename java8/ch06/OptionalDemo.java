@@ -26,13 +26,13 @@ public class OptionalDemo {
         Optional<String> found = findOwner("110-001");
         Optional<String> missing = findOwner("999-999");
 
-        System.out.println("isPresent        : " + found.isPresent() + " " + missing.isPresent());
-        System.out.println("orElse           : " + found.orElse("미등록") + " " + missing.orElse("미등록"));
+        System.out.println("isPresent: " + found.isPresent() + " " + missing.isPresent());
+        System.out.println("orElse: " + found.orElse("미등록") + " " + missing.orElse("미등록"));
 
         // map 과 filter 는 값이 있을 때만 실행된다.
-        System.out.println("map              : " + found.map(String::toUpperCase).orElse("미등록"));
-        System.out.println("map(없음)        : " + missing.map(String::toUpperCase).orElse("미등록"));
-        System.out.println("filter           : " + findOwner("110-002").filter(s -> !s.trim().isEmpty()).orElse("미등록"));
+        System.out.println("map: " + found.map(String::toUpperCase).orElse("미등록"));
+        System.out.println("map(없음): " + missing.map(String::toUpperCase).orElse("미등록"));
+        System.out.println("filter: " + findOwner("110-002").filter(s -> !s.trim().isEmpty()).orElse("미등록"));
 
         // orElse 의 인자는 값이 있어도 계산된다. orElseGet 은 값이 없을 때만 계산한다.
         System.out.println("orElse(메서드)");
@@ -44,12 +44,12 @@ public class OptionalDemo {
         try {
             missing.orElseThrow(() -> new IllegalArgumentException("없는 계좌: 999-999"));
         } catch (IllegalArgumentException e) {
-            System.out.println("orElseThrow      : " + e.getMessage());
+            System.out.println("orElseThrow: " + e.getMessage());
         }
         try {
             missing.get();
         } catch (NoSuchElementException e) {
-            System.out.println("get              : NoSuchElementException: " + e.getMessage());
+            System.out.println("get: NoSuchElementException: " + e.getMessage());
         }
         try {
             Optional.of(OWNERS.get("999-999"));
@@ -57,6 +57,6 @@ public class OptionalDemo {
             System.out.println("Optional.of(null): NullPointerException");
         }
 
-        found.ifPresent(owner -> System.out.println("ifPresent        : " + owner));
+        found.ifPresent(owner -> System.out.println("ifPresent: " + owner));
     }
 }

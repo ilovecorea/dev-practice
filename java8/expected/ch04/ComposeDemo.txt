@@ -1,7 +1,7 @@
-정렬          : [kim(50000), lee(50000), park(30000), choi(0)]
-and           : [kim(50000)]
-or            : [kim(50000), choi(0)]
-negate        : [choi(0)]
-andThen       : 3
-compose       : 3
-nullsLast     : [kim, lee, null]
+정렬: [kim(50000), lee(50000), park(30000), choi(0)]
+and: [kim(50000)]
+or: [kim(50000), choi(0)]
+negate: [choi(0)]
+andThen: 3
+compose: 3
+nullsLast: [kim, lee, null]

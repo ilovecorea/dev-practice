@@ -36,21 +36,21 @@ public class ComposeDemo {
         // Comparator: 잔액이 큰 순서, 잔액이 같으면 예금주 이름순
         Comparator<Account> byBalanceDesc = Comparator.comparingLong(Account::getBalance).reversed();
         accounts.sort(byBalanceDesc.thenComparing(Account::getOwner));
-        System.out.println("정렬          : " + accounts);
+        System.out.println("정렬: " + accounts);
 
         // Predicate: and, or, negate
         Predicate<Account> hasBalance = a -> a.getBalance() > 0;
         Predicate<Account> isKim = a -> a.getOwner().equals("kim");
-        System.out.println("and           : " + filter(accounts, hasBalance.and(isKim)));
-        System.out.println("or            : " + filter(accounts, isKim.or(hasBalance.negate())));
-        System.out.println("negate        : " + filter(accounts, hasBalance.negate()));
+        System.out.println("and: " + filter(accounts, hasBalance.and(isKim)));
+        System.out.println("or: " + filter(accounts, isKim.or(hasBalance.negate())));
+        System.out.println("negate: " + filter(accounts, hasBalance.negate()));
 
         // Function: andThen 은 앞의 함수부터, compose 는 뒤의 함수부터 실행한다.
         Function<String, String> trim = String::trim;
         Function<String, String> upper = String::toUpperCase;
         Function<String, Integer> length = String::length;
-        System.out.println("andThen       : " + trim.andThen(upper).andThen(length).apply("  kim  "));
-        System.out.println("compose       : " + length.compose(trim).apply("  kim  "));
+        System.out.println("andThen: " + trim.andThen(upper).andThen(length).apply("  kim  "));
+        System.out.println("compose: " + length.compose(trim).apply("  kim  "));
 
         // null 이 섞인 값을 정렬할 때는 nullsFirst 나 nullsLast 로 감싼다.
         List<String> names = new ArrayList<>();
@@ -58,7 +58,7 @@ public class ComposeDemo {
         names.add(null);
         names.add("kim");
         names.sort(Comparator.nullsLast(Comparator.naturalOrder()));
-        System.out.println("nullsLast     : " + names);
+        System.out.println("nullsLast: " + names);
     }
 
     static List<Account> filter(List<Account> accounts, Predicate<Account> condition) {

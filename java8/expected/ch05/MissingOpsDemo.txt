@@ -1,10 +1,10 @@
-toList               : [30000, 50000, 10000, 5000, 20000, 70000]
-toUnmodifiableList   : add 는 UnsupportedOperationException
-takeWhile(n < 10)    : [1, 2, 3]
-dropWhile(n < 10)    : [10, 4, 5]
-iterate + limit      : [1, 2, 4, 8, 16]
-ofNullable           : 0
-Optional.stream      : [kim, lee]
-filter 먼저          : {110-001=2, 110-002=1}
-그룹 안에서 세기     : {110-001=2, 110-002=1, 110-003=0}
-teeing(건수, 합계)   : 6, 185000
+toList: [30000, 50000, 10000, 5000, 20000, 70000]
+toUnmodifiableList: add 는 UnsupportedOperationException
+takeWhile(n < 10): [1, 2, 3]
+dropWhile(n < 10): [10, 4, 5]
+iterate + limit: [1, 2, 4, 8, 16]
+ofNullable: 0
+Optional.stream: [kim, lee]
+filter 먼저: {110-001=2, 110-002=1}
+그룹 안에서 세기: {110-001=2, 110-002=1, 110-003=0}
+teeing(건수, 합계): 6, 185000

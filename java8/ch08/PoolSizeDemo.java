@@ -29,9 +29,9 @@ public class PoolSizeDemo {
         for (int i = 1; i <= 7; i++) {
             try {
                 pool.execute(blocking);
-                System.out.println("작업 " + i + " : 스레드 " + pool.getPoolSize() + "개, 대기열 " + pool.getQueue().size() + "건");
+                System.out.println("작업 " + i + ": 스레드 " + pool.getPoolSize() + "개, 대기열 " + pool.getQueue().size() + "건");
             } catch (RejectedExecutionException e) {
-                System.out.println("작업 " + i + " : RejectedExecutionException");
+                System.out.println("작업 " + i + ": RejectedExecutionException");
             }
         }
 

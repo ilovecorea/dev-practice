@@ -1,12 +1,12 @@
-isPresent        : true false
-orElse           : kim 미등록
-map              : KIM
-map(없음)        : 미등록
-filter           : 미등록
+isPresent: true false
+orElse: kim 미등록
+map: KIM
+map(없음): 미등록
+filter: 미등록
 orElse(메서드)
   (defaultOwner 호출됨)
 orElseGet(메서드)
-orElseThrow      : 없는 계좌: 999-999
-get              : NoSuchElementException: No value present
+orElseThrow: 없는 계좌: 999-999
+get: NoSuchElementException: No value present
 Optional.of(null): NullPointerException
-ifPresent        : kim
+ifPresent: kim

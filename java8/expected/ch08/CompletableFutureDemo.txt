@@ -1,10 +1,10 @@
-1. 풀 생략 : ForkJoinPool.commonPool-worker-N
-   풀 지정 : pool-N-thread-1
+1. 풀 생략: ForkJoinPool.commonPool-worker-N
+   풀 지정: pool-N-thread-1
 2. 잔액 35000
 3. 합계 60000, 0.4초 안에 끝남 true
 4. [30000, 30000, 30000]
-5. exceptionally 가 받은 예외 : CompletionException, 원인 없는 계좌: 999-999
+5. exceptionally 가 받은 예외: CompletionException, 원인 없는 계좌: 999-999
    대신한 값 -1
-6. handle : 실패
-7. get  : ExecutionException, 원인 IllegalArgumentException
-   join : CompletionException, 원인 IllegalArgumentException
+6. handle: 실패
+7. get: ExecutionException, 원인 IllegalArgumentException
+   join: CompletionException, 원인 IllegalArgumentException

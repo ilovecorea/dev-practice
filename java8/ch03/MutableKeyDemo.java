@@ -31,11 +31,11 @@ public class MutableKeyDemo {
         Customer key = new Customer("kim");
         Map<Customer, String> grades = new HashMap<>();
         grades.put(key, "GOLD");
-        System.out.println("바꾸기 전 get(key)       : " + grades.get(key));
+        System.out.println("바꾸기 전 get(key): " + grades.get(key));
 
         key.setName("lee");
-        System.out.println("바꾼 뒤 get(key)         : " + grades.get(key));
-        System.out.println("바꾼 뒤 get(새 kim 객체) : " + grades.get(new Customer("kim")));
-        System.out.println("size()                   : " + grades.size());
+        System.out.println("바꾼 뒤 get(key): " + grades.get(key));
+        System.out.println("바꾼 뒤 get(새 kim 객체): " + grades.get(new Customer("kim")));
+        System.out.println("size(): " + grades.size());
     }
 }

@@ -46,20 +46,20 @@ public class CfMissingDemo {
         try {
             orTimeout(CompletableFuture.supplyAsync(CfMissingDemo::slow), 300, TimeUnit.MILLISECONDS).get();
         } catch (ExecutionException e) {
-            System.out.println("orTimeout          : " + e.getCause().getClass().getSimpleName());
+            System.out.println("orTimeout: " + e.getCause().getClass().getSimpleName());
         }
 
         long value = completeOnTimeout(CompletableFuture.supplyAsync(CfMissingDemo::slow), -1L, 300, TimeUnit.MILLISECONDS).get();
-        System.out.println("completeOnTimeout  : " + value);
+        System.out.println("completeOnTimeout: " + value);
 
         CompletableFuture<Long> failed = failedFuture(new IllegalStateException("점검 중"));
-        System.out.println("failedFuture       : " + failed.isCompletedExceptionally());
+        System.out.println("failedFuture: " + failed.isCompletedExceptionally());
 
         // get 에 제한 시간을 주는 방법은 Java 8 에도 있다. 기다리는 스레드만 풀려나고 작업은 계속 실행된다.
         try {
             CompletableFuture.supplyAsync(CfMissingDemo::slow).get(300, TimeUnit.MILLISECONDS);
         } catch (TimeoutException e) {
-            System.out.println("get(300ms)         : TimeoutException");
+            System.out.println("get(300ms): TimeoutException");
         }
     }
 }

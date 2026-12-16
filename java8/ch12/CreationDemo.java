@@ -5,7 +5,7 @@ public class CreationDemo {
         Money a = Money.won(30000);
         Money b = Money.parse("1,500");
         System.out.println(a + " + " + b + " = " + a.plus(b));
-        System.out.println("won(0) == ZERO : " + (Money.won(0) == Money.ZERO));
+        System.out.println("won(0) == ZERO: " + (Money.won(0) == Money.ZERO));
 
         TransferCommand cmd = TransferCommand.builder("110-001", "110-002", Money.won(50000))
                 .memo("월세")

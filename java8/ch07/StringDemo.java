@@ -45,36 +45,36 @@ public class StringDemo {
     public static void main(String[] args) {
         String ideographic = "　";   // 전각 공백(U+3000)
 
-        System.out.println("isBlank(\"  \")        : " + isBlank("  "));
-        System.out.println("isBlank(전각 공백)   : " + isBlank(ideographic) + ", 유니코드 검사 " + isBlankUnicode(ideographic));
-        System.out.println("trim(전각 공백 포함) : [" + (ideographic + "kim" + ideographic).trim() + "]");
+        System.out.println("isBlank(\"  \"): " + isBlank("  "));
+        System.out.println("isBlank(전각 공백): " + isBlank(ideographic) + ", 유니코드 검사 " + isBlankUnicode(ideographic));
+        System.out.println("trim(전각 공백 포함): [" + (ideographic + "kim" + ideographic).trim() + "]");
 
-        System.out.println("repeat               : " + repeat("-", 10));
-        System.out.println("leftPad              : " + leftPad("1234", 10, '0'));
-        System.out.println("String.format        : " + String.format("%010d", 1234));
+        System.out.println("repeat: " + repeat("-", 10));
+        System.out.println("leftPad: " + leftPad("1234", 10, '0'));
+        System.out.println("String.format: " + String.format("%010d", 1234));
 
         // lines 대신 split. 끝의 빈 문자열은 버려진다.
         String text = "첫째 줄\n둘째 줄\r\n셋째 줄\n";
-        System.out.println("split 줄 나누기      : " + Arrays.asList(text.split("\\r?\\n")));
+        System.out.println("split 줄 나누기: " + Arrays.asList(text.split("\\r?\\n")));
 
         // Java 8 에 추가된 String.join 과 StringJoiner
         List<String> accounts = Arrays.asList("110-001", "110-002", "110-003");
-        System.out.println("String.join          : " + String.join(", ", accounts));
+        System.out.println("String.join: " + String.join(", ", accounts));
         StringJoiner joiner = new StringJoiner(", ", "[", "]");
         joiner.setEmptyValue("없음");
-        System.out.println("StringJoiner(빈 값)  : " + joiner);
+        System.out.println("StringJoiner(빈 값): " + joiner);
         joiner.add("D").add("W");
-        System.out.println("StringJoiner         : " + joiner);
+        System.out.println("StringJoiner: " + joiner);
 
         // split 의 함정: 구분자는 정규식이고, 끝의 빈 칸은 버려진다.
-        System.out.println("split(\"|\")           : " + Arrays.asList("a|b".split("|")));
-        System.out.println("split(\"\\\\|\")         : " + Arrays.asList("a|b".split("\\|")));
-        System.out.println("split(\",\")           : " + Arrays.asList("a,b,,".split(",")).size() + "칸");
-        System.out.println("split(\",\", -1)       : " + Arrays.asList("a,b,,".split(",", -1)).size() + "칸");
+        System.out.println("split(\"|\"): " + Arrays.asList("a|b".split("|")));
+        System.out.println("split(\"\\\\|\"): " + Arrays.asList("a|b".split("\\|")));
+        System.out.println("split(\",\"): " + Arrays.asList("a,b,,".split(",")).size() + "칸");
+        System.out.println("split(\",\", -1): " + Arrays.asList("a,b,,".split(",", -1)).size() + "칸");
 
         // chars 는 IntStream 을 반환한다.
         List<Character> digits = new ArrayList<>();
         "110-001".chars().filter(Character::isDigit).forEach(c -> digits.add((char) c));
-        System.out.println("chars                : " + digits);
+        System.out.println("chars: " + digits);
     }
 }

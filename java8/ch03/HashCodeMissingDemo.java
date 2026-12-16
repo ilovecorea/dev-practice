@@ -24,8 +24,8 @@ public class HashCodeMissingDemo {
         Account a = new Account("110-001");
         Account b = new Account("110-001");
 
-        System.out.println("a.equals(b)     : " + a.equals(b));
-        System.out.println("해시 코드 같음  : " + (a.hashCode() == b.hashCode()));
+        System.out.println("a.equals(b): " + a.equals(b));
+        System.out.println("해시 코드 같음: " + (a.hashCode() == b.hashCode()));
 
         List<Account> list = new ArrayList<>();
         list.add(a);
@@ -33,8 +33,8 @@ public class HashCodeMissingDemo {
 
         Set<Account> set = new HashSet<>();
         set.add(a);
-        System.out.println("set.contains(b) : " + set.contains(b));
+        System.out.println("set.contains(b): " + set.contains(b));
         set.add(b);
-        System.out.println("set.size()      : " + set.size());
+        System.out.println("set.size(): " + set.size());
     }
 }

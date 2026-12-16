@@ -14,7 +14,7 @@ public class LoopToStream {
                 byLoop.add(tx.getAccountNo());
             }
         }
-        System.out.println("반복문 : " + byLoop);
+        System.out.println("반복문: " + byLoop);
 
         // 스트림
         List<String> byStream = txs.stream()
@@ -22,7 +22,7 @@ public class LoopToStream {
                 .filter(tx -> tx.getAmount() > 10_000L)
                 .map(Tx::getAccountNo)
                 .collect(Collectors.toList());
-        System.out.println("스트림 : " + byStream);
+        System.out.println("스트림: " + byStream);
 
         // 합계
         long total = 0L;
@@ -35,6 +35,6 @@ public class LoopToStream {
                 .filter(Tx::isDeposit)
                 .mapToLong(Tx::getAmount)
                 .sum();
-        System.out.println("입금 합계 : " + total + " " + totalByStream);
+        System.out.println("입금 합계: " + total + " " + totalByStream);
     }
 }
