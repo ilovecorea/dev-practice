@@ -35,6 +35,7 @@
 | 27 | [`docker-adv/`](docker-adv/) | Docker 실습 심화 | Docker. 실습 대부분은 `--privileged` 컨테이너 안에서 진행한다 |
 | 28 | [`loan/`](loan/) | 코어뱅킹 여신 연동 실습 | JDK 25, Docker(Oracle Database Free). 통합 테스트는 Testcontainers로 Oracle을 띄운다 |
 | 29 | [`gitops/`](gitops/) | GitOps로 쿠버네티스 운영 환경 만들기 | Docker, kind, kubectl, Helm. CI는 YAML 문법, kustomize 결과, `hello-app` 빌드만 확인한다 |
+| 30 | [`open/`](open/) | 차세대 전환과 오픈 실습 | Docker(Oracle Database Free). 3편의 Java 이행 프로그램은 JDK 25가 필요하다. CI는 Compose와 스크립트 문법, Java 컴파일만 확인한다 |
 
 ## 사용 방법
 
