@@ -1,4 +1,5 @@
+정렬 전     : [park, kim, choi, lee]
 익명 클래스 : [kim, lee, park, choi]
-람다        : [choi, kim, lee, park]
-줄인 람다   : [park, lee, kim, choi]
-메서드 참조 : [choi, kim, lee, park]
+람다        : [kim, lee, park, choi]
+줄인 람다   : [kim, lee, park, choi]
+메서드 참조 : [kim, lee, park, choi]
