@@ -7,7 +7,9 @@ import java.util.Set;
 // equals 규약을 하나씩 어긴 클래스로, 컬렉션과 비교 결과가 어떻게 틀리는지 확인한다.
 public class EqualsRulesDemo {
 
-    // 반사성: double 필드를 == 로 비교하면 NaN 인 객체는 자기 자신과도 다르다.
+    // 반사성: 자기 자신과 비교한 rate.equals(rate) 는 항상 true 여야 한다.
+    // value 에 NaN(0.0 / 0.0 처럼 숫자 하나로 정할 수 없는 계산 결과)이 들어 있으면,
+    // NaN == NaN 은 항상 false 이므로 rate.equals(rate) 도 false 가 된다.
     static final class Rate {
         final double value;
 
