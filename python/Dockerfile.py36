@@ -1,0 +1,9 @@
+# RHEL 8 계열 비교용 컨테이너: Rocky Linux 8, python3(3.6)
+FROM rockylinux/rockylinux:8
+RUN dnf install -y python3 diffutils glibc-langpack-ko gzip \
+ && dnf clean all \
+ && useradd -m ops
+ENV LANG=C.UTF-8 TZ=Asia/Seoul
+USER ops
+WORKDIR /home/ops
+CMD ["sleep", "infinity"]

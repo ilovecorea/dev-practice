@@ -37,6 +37,7 @@
 | 29 | [`gitops/`](gitops/) | GitOps로 쿠버네티스 운영 환경 만들기 | Docker, kind, kubectl, Helm. CI는 YAML 문법, kustomize 결과, `hello-app` 빌드만 확인한다 |
 | 30 | [`open/`](open/) | 차세대 전환과 오픈 실습 | Docker(Oracle Database Free). 3편의 Java 이행 프로그램은 JDK 25가 필요하다. CI는 Compose와 스크립트 문법, Java 컴파일만 확인한다 |
 | 31 | [`shell/`](shell/) | 셸 스크립트 실습 | Docker. 실습은 `Dockerfile` 로 만든 Rocky Linux 9 컨테이너(bash, ksh93, dash, ShellCheck)에서 진행한다. CI는 이미지 빌드와 스크립트 문법만 확인한다 |
+| 32 | [`python/`](python/) | 파이썬 실습 | Docker. 실습은 `Dockerfile` 로 만든 Rocky Linux 9 컨테이너(Python 3.9)에서 표준 라이브러리만으로 진행한다. 9편은 Oracle Database Free가 필요하다. CI는 이미지 빌드와 파이썬 문법, 10편 테스트만 확인한다 |
 
 ## 사용 방법
 

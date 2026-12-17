@@ -1,0 +1,19 @@
+ALTER SESSION SET CONTAINER = FREEPDB1;
+CREATE USER lab NO AUTHENTICATION QUOTA UNLIMITED ON users DEFAULT TABLESPACE users;
+ALTER SESSION SET CURRENT_SCHEMA = lab;
+CREATE TABLE account (
+  acct_no    VARCHAR2(12) PRIMARY KEY,
+  branch     VARCHAR2(4)  NOT NULL,
+  open_date  DATE         NOT NULL,
+  status     CHAR(1)      NOT NULL,
+  close_date DATE,
+  balance    NUMBER(15)   NOT NULL
+);
+CREATE TABLE tx (
+  tx_id   VARCHAR2(10) PRIMARY KEY,
+  acct_no VARCHAR2(12) NOT NULL,
+  tx_date DATE         NOT NULL,
+  tx_type CHAR(1)      NOT NULL,
+  amount  NUMBER(15)   NOT NULL
+);
+EXIT

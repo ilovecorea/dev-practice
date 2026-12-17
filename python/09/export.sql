@@ -1,0 +1,17 @@
+SET FEEDBACK OFF
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CONTAINER = FREEPDB1;
+ALTER SESSION SET CURRENT_SCHEMA = lab;
+ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';
+SET MARKUP CSV ON QUOTE ON
+SET NUMWIDTH 20
+SET TERMOUT OFF
+SPOOL /tmp/db_account.csv
+SELECT acct_no, branch, open_date, status, close_date, balance
+  FROM account ORDER BY acct_no;
+SPOOL OFF
+SPOOL /tmp/db_tx.csv
+SELECT tx_id, acct_no, tx_date, tx_type, amount
+  FROM tx ORDER BY tx_id;
+SPOOL OFF
+EXIT
