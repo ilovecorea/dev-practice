@@ -5,7 +5,8 @@ public class SwallowDemo {
 
     static void withdraw(long amount) {
         if (amount > balance) {
-            throw new BizException("E101", "잔액 부족: 잔액 " + balance + ", 요청 " + amount);
+            throw new BizException("E101",
+                    "잔액 부족: 잔액 " + balance + ", 요청 " + amount);
         }
         balance -= amount;
     }

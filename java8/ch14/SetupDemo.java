@@ -10,7 +10,8 @@ public class SetupDemo {
             "CREATE TABLE account (" +
             "  account_no VARCHAR2(20) PRIMARY KEY," +
             "  owner      VARCHAR2(50) NOT NULL," +
-            "  balance    NUMBER(15) NOT NULL CONSTRAINT ck_account_balance CHECK (balance >= 0)," +
+            "  balance    NUMBER(15) NOT NULL" +
+            "    CONSTRAINT ck_account_balance CHECK (balance >= 0)," +
             "  closed_at  DATE)",
             "CREATE TABLE tx_log (" +
             "  tx_id      NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY," +

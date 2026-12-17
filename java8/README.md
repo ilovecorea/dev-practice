@@ -89,10 +89,11 @@ cd ch10/loader
 ```bash
 cd ch12/tools
 mkdir -p lib
+M=https://repo1.maven.org/maven2
 curl -o lib/lombok-1.18.48.jar \
-  https://repo1.maven.org/maven2/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar
+  $M/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar
 curl -o lib/commons-lang3-3.22.0.jar \
-  https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar
+  $M/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar
 ./run.sh
 ```
 
@@ -103,8 +104,9 @@ curl -o lib/commons-lang3-3.22.0.jar \
 ```bash
 cd ch14
 mkdir -p lib
+M=https://repo1.maven.org/maven2
 curl -o lib/ojdbc8-23.26.4.0.0.jar \
-  https://repo1.maven.org/maven2/com/oracle/database/jdbc/ojdbc8/23.26.4.0.0/ojdbc8-23.26.4.0.0.jar
+  $M/com/oracle/database/jdbc/ojdbc8/23.26.4.0.0/ojdbc8-23.26.4.0.0.jar
 docker run -d --name java8-oracle -p 1581:1521 \
   -e ORACLE_PASSWORD=oracle -e APP_USER=bank -e APP_USER_PASSWORD=bank \
   gvenzl/oracle-free:23.26.4-slim-faststart
