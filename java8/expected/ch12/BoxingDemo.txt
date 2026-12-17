@@ -1,0 +1,6 @@
+1. 나쁜 코드: 127 == 127 true, 128 == 128 false
+   고친 코드: 128 equals 128 true
+2. 나쁜 코드: equals(1000) false, get(1000) null
+   고친 코드: equals(1000L) true, get(1000L) 보통예금
+3. 나쁜 코드: NullPointerException
+   고친 코드: 0

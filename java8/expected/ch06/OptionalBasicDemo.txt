@@ -1,0 +1,8 @@
+found: Optional[kim]
+missing: Optional.empty
+isPresent: true false
+orElse: kim 미등록
+map: KIM
+map(없음): 미등록
+filter: 미등록
+ifPresent: kim

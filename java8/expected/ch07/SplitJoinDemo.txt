@@ -1,0 +1,9 @@
+split 줄 나누기     [첫째 줄, 둘째 줄, 셋째 줄]
+split("|")          [a, |, b]
+split("\\|")        [a, b]
+split(",")          2칸
+split(",", -1)      4칸
+String.join         110-001, 110-002, 110-003
+StringJoiner(빈 값) 없음
+StringJoiner        [D, W]
+chars               [1, 1, 0, 0, 0, 1]

@@ -4,9 +4,3 @@ LocalDateTime: 2024-02-28T16:30
 ZonedDateTime: 2024-02-28T16:30+09:00[Asia/Seoul]
 Instant: 2024-02-28T07:30:00Z
 뉴욕 시각: 2024-02-28T02:30-05:00[America/New_York]
-요일: WEDNESDAY true
-윤년: true
-월(1부터): 2
-plusDays(2): 2024-03-01, 원래 값 2024-02-28
-Period: P1M1D = 1개월 1일
-Duration: PT7H30M = 450분

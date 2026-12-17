@@ -1,0 +1,7 @@
+parse yyyyMMdd: 2024-02-28
+parse ISO: 2024-02-28
+2023-02-30 (기본): 2023-02-28
+2023-02-30 (STRICT): Text '2023-02-30' could not be parsed: Invalid date 'FEBRUARY 30'
+yyyy + STRICT: Text '2023-02-28' could not be parsed: Unable to obtain LocalDate from TemporalAccessor:
+2023-02-32 (기본): Text '2023-02-32' could not be parsed: Invalid value for DayOfMonth (valid values 1 - 28/31): 32
+형식 다름: Text '2024/02/28' could not be parsed at index 4

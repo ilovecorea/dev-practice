@@ -1,0 +1,5 @@
+파일 크기                4바이트
+readAllLines(UTF_8)      MalformedInputException: Input length = 1
+newBufferedReader(UTF_8) MalformedInputException: Input length = 1
+new String(UTF_8)        3자, 깨진 문자 포함 true
+new String(EUC-KR)       입금

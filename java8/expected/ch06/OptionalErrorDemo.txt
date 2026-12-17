@@ -1,0 +1,4 @@
+orElseThrow: 없는 계좌: 999-999
+get: NoSuchElementException: No value present
+Optional.of(null): NullPointerException
+Optional.ofNullable(null): Optional.empty

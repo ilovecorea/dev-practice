@@ -1,0 +1,7 @@
+요일: WEDNESDAY true
+윤년: true
+월(1부터): 2
+반환값을 받지 않음: 2024-02-28
+plusDays(2): 2024-03-01, 원래 값 2024-02-28
+Period: P1M1D = 1개월 1일
+Duration: PT7H30M = 450분

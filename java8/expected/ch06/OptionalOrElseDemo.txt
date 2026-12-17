@@ -1,0 +1,6 @@
+값 있음, orElse
+  (defaultOwner 호출됨)
+값 있음, orElseGet
+값 없음, orElseGet
+  (defaultOwner 호출됨)
+결과: 미등록

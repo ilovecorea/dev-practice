@@ -36,20 +36,20 @@ java VersionInfo
 
 | 폴더 | 내용 | 실행할 클래스 |
 | --- | --- | --- |
-| `ch01` | 버전 문자열과 업데이트 번호, 기능 확인. `Blank.java` 는 Java 8에서 컴파일 오류가 나는 예제 | `VersionInfo`, `UpdateNumber`, `FeatureCheck` |
-| `ch02` | Java 25 문법(`java25/`)과 Java 8 문법(`java8/`)으로 쓴 같은 프로그램 | `VarDemo`, `TextBlockDemo`, `SwitchDemo`, `RecordDemo`, `PatternDemo`, `InterfaceDemo`, `ApiDemo` |
-| `ch03` | record 없이 작성한 데이터 클래스와 `equals`, `hashCode`, `toString`, `compareTo` | `MissingDemo`, `AccountDemo`, `DefensiveCopyDemo`, `SymmetryDemo`, `HashCodeMissingDemo`, `MutableKeyDemo`, `ToStringDemo`, `CompareDemo` |
-| `ch04` | 람다, 함수형 인터페이스, 메서드 참조, 함수 조합. `errors/` 는 일부러 컴파일 오류를 내는 예제 | `AnonymousToLambda`, `ThisDemo`, `FeePolicyDemo`, `FunctionDemo`, `PassFunctionDemo`, `MethodRefDemo`, `ComposeDemo`, `CaptureDemo` |
+| `ch01` | 버전 문자열과 업데이트 번호, 기능 확인. `Blank.java` 는 Java 8에서 컴파일 오류가 나는 예제 | `VersionInfo`, `UpdateNumber`, `FeatureCheck`, `ExerciseAnswer` |
+| `ch02` | Java 25 문법(`java25/`)과 Java 8 문법(`java8/`)으로 쓴 같은 프로그램 | `VarDemo`, `TextBlockDemo`, `SwitchDemo`, `RecordDemo`, `PatternDemo`, `InterfaceDemo`, `ApiDemo`, `AsListDemo`, `ExerciseAnswer` |
+| `ch03` | record 없이 작성한 데이터 클래스와 `equals`, `hashCode`, `toString`, `compareTo` | `MissingDemo`, `AccountDemo`, `DefensiveCopyDemo`, `ReflexiveNullDemo`, `TransitiveConsistentDemo`, `SymmetryDemo`, `HashCodeMissingDemo`, `MutableKeyDemo`, `CompareDemo`, `ToStringDemo`, `ExerciseAnswer` |
+| `ch04` | 람다, 함수형 인터페이스, 메서드 참조, 함수 조합. `errors/` 는 일부러 컴파일 오류를 내는 예제 | `AnonymousToLambda`, `DiamondDemo`, `ThisDemo`, `FeePolicyDemo`, `FunctionDemo`, `PassFunctionDemo`, `MethodRefStepDemo`, `MethodRefDemo`, `ComparatorDemo`, `ComposeDemo`, `CaptureDemo`, `ExerciseAnswer` |
 | `ch05` | 스트림, Collectors, Java 8에 없는 스트림 연산의 대체 코드. 모든 예제는 `Tx.java` 와 함께 컴파일한다 | `LoopToStream`, `StepDemo`, `LazyDemo`, `SelectDemo`, `MatchDemo`, `SumDemo`, `FlatMapDemo`, `CollectorsDemo`, `GroupingDemo`, `MissingOpsDemo`, `PitfallDemo`, `ExerciseAnswer` |
-| `ch06` | Optional, 날짜·시간 API, Date·Calendar와의 변환 | `OptionalDemo`, `OptionalMissingDemo`, `DateTypeDemo`, `DateCalcDemo`, `FormatDemo`, `LegacyConvertDemo` |
-| `ch07` | 컬렉션, 문자열, 파일 API의 대체 코드와 기본 문자 집합 | `CollectionFactoryDemo`, `CollectionMethodDemo`, `StringDemo`, `FileDemo`, `CharsetDemo` |
-| `ch08` | 스레드 풀, Future, 공유 변수의 동기화, CompletableFuture와 Java 8에 없는 메서드의 대체 코드 | `ExecutorDemo`, `PoolSizeDemo`, `SharedStateDemo`, `CompletableFutureDemo`, `CfMissingDemo` |
+| `ch06` | Optional, 날짜·시간 API, Date·Calendar와의 변환 | `OptionalBasicDemo`, `OptionalOrElseDemo`, `OptionalErrorDemo`, `OptionalMissingDemo`, `DateTypeDemo`, `DateFieldDemo`, `PlusMonthsDemo`, `DaysBetweenDemo`, `MonthBoundaryDemo`, `FormatDemo`, `ParseDemo`, `DateConvertDemo`, `CalendarConvertDemo`, `SqlDateConvertDemo`, `ExerciseAnswer` |
+| `ch07` | 컬렉션, 문자열, 파일 API의 대체 코드와 기본 문자 집합 | `CollectionFactoryDemo`, `ViewCopyDemo`, `MapMergeDemo`, `CollectionMethodDemo`, `StringDemo`, `SplitJoinDemo`, `FileDemo`, `StreamCopyDemo`, `CharsetMismatchDemo`, `CharsetDemo`, `ExerciseAnswer` |
+| `ch08` | 스레드 풀, Future, 공유 변수의 동기화, CompletableFuture와 Java 8에 없는 메서드의 대체 코드 | `ExecutorDemo`, `PoolSizeDemo`, `SharedStateDemo`, `CompletableFutureDemo`, `CfMissingDemo`, `ExerciseAnswer` |
 | `ch09` | JVM 기본값, 메타스페이스, GC 로그, OutOfMemoryError 재현 | `GcDemo`, `HeapOomDemo`, `OomThreadDemo`, `MetaspaceOomDemo` |
 | `ch10` | 스레드 덤프, 힙 히스토그램, 힙 덤프, jstat, jcmd, jinfo로 진단할 대상 프로그램. `loader/` 는 클래스 로더 계층, 같은 클래스를 두 로더로 읽는 예제, 버전이 다른 라이브러리 충돌 예제 | `DiagDemo`, `loader/run.sh` |
-| `ch11` | 제네릭 클래스와 메서드, 와일드카드, enum 코드 값, 어노테이션과 리플렉션. `RawTypeDemo` 는 `ClassCastException` 으로 끝나는 예제, `errors/` 는 컴파일 오류(`UncheckedWarn.java` 는 경고)를 내는 예제 | `GenericDemo`, `RawTypeDemo`, `WildcardDemo`, `EnumDemo`, `OrdinalDemo`, `AnnotationDemo`, `RepeatableDemo` |
-| `ch12` | 정적 팩터리 메서드와 빌더, 상속과 컴포지션, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API. `tools/` 는 equals와 hashCode를 Objects, Lombok, Commons Lang으로 만드는 예제다(아래 "ch12/tools 실행") | `CreationDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `PitfallDemo`, `AsListDemo` |
-| `ch13` | 가시성과 volatile, 공유 객체의 필드, 지연 초기화, ThreadLocal, 공유 HashMap, 반복 비용, 자원 누수. 스레드와 시간에 따라 결과가 달라지는 예제가 있다. `LeakDemo` 는 `bash -c "ulimit -n 256; java -cp out LeakDemo leak"` 으로 실행한다 | `VisibilityDemo`, `SingletonFieldDemo`, `LazyInitDemo`, `ThreadLocalDemo`, `SharedMapDemo`, `PerfDemo`, `LeakDemo`, `SuppressedDemo` |
-| `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh` |
+| `ch11` | 제네릭 클래스와 메서드, 와일드카드, enum 코드 값, 어노테이션과 리플렉션. `RawTypeDemo` 는 `ClassCastException` 으로 끝나는 예제, `errors/` 는 컴파일 오류(`UncheckedWarn.java` 는 경고)를 내는 예제 | `GenericDemo`, `RawTypeDemo`, `WildcardDemo`, `EnumCodeDemo`, `EnumUseDemo`, `OrdinalDemo`, `AnnotationDemo`, `RepeatableDemo`, `ExerciseAnswer` |
+| `ch12` | 정적 팩터리 메서드와 빌더, 상속과 컴포지션, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API. `tools/` 는 equals와 hashCode를 Objects, Lombok, Commons Lang으로 만드는 예제다(아래 "ch12/tools 실행") | `FactoryDemo`, `BuilderDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `BoxingDemo`, `NumberDemo`, `RemoveSplitDemo`, `AsListDemo`, `ExerciseAnswer` |
+| `ch13` | 가시성과 volatile, 공유 객체의 필드, 지연 초기화, ThreadLocal, 공유 HashMap, 반복 비용, 자원 누수. 스레드와 시간에 따라 결과가 달라지는 예제가 있다. `LeakDemo` 는 `bash -c "ulimit -n 256; java -cp out LeakDemo leak"` 으로 실행한다 | `VisibilityDemo`, `SingletonFieldDemo`, `LazyInitDemo`, `ThreadLocalDemo`, `SharedMapDemo`, `PerfDemo`, `LeakDemo`, `SuppressedDemo`, `ExerciseAnswer` |
+| `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh`, `ExerciseAnswer`(드라이버 없이 실행) |
 
 `ch02` 는 두 폴더의 같은 이름 클래스를 각 JDK로 컴파일해 출력을 비교합니다.
 

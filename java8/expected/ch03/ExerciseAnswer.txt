@@ -1,0 +1,5 @@
+1. size=1, get=GOLD
+2. 줄 수=1, 추가=UnsupportedOperationException
+3. equals=true, 해시 코드 같음=true
+4. Customer{name=kim, phone=010****5678}, Customer{name=lee, phone=null}
+5. 그대로=3, 자릿수 맞춤=1

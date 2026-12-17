@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -59,16 +58,5 @@ public class CollectionFactoryDemo {
         } catch (UnsupportedOperationException e) {
             System.out.println("unmodifiableMap.put: UnsupportedOperationException");
         }
-
-        // 6. unmodifiableList 는 원본을 감싼 뷰다. 원본을 바꾸면 함께 바뀐다.
-        List<String> source = new ArrayList<>(Arrays.asList("D", "W"));
-        List<String> view = Collections.unmodifiableList(source);
-        List<String> copy = Collections.unmodifiableList(new ArrayList<>(source));   // List.copyOf 대신
-        source.add("T");
-        System.out.println("원본 변경 뒤 뷰: " + view);
-        System.out.println("원본 변경 뒤 복사본: " + copy);
-
-        // 7. Arrays.asList 는 null 을 담을 수 있다. List.of(null) 은 NullPointerException 이다.
-        System.out.println("asList(null 포함): " + Arrays.asList("D", null));
     }
 }

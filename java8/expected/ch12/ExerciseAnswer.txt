@@ -1,0 +1,5 @@
+1. true
+2. 5
+3. 3000000000
+4. 0.3
+5. E201 NumberFormatException

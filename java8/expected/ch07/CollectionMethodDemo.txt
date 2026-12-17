@@ -1,8 +1,8 @@
-getOrDefault: 0
-putIfAbsent: {110-001=30000, 110-002=0}
-merge: {110-001=35000, 110-002=0, 110-003=7000}
-computeIfAbsent: {110-001=[30000, 5000]}
-compute: {110-001=35000, 110-002=100, 110-003=7000, 110-004=1}
-forEach: 110-001=70000 110-003=14000
-List: [KIM, LEE, PARK]
-merge(null 반환): false
+computeIfAbsent    {110-001=[30000, 5000], 110-002=[7000]}
+compute            {110-001=35000, 110-002=100, 110-003=1}
+replaceAll         {110-001=70000, 110-002=200, 110-003=2}
+removeIf           {110-001=70000}
+forEach            110-001=70000
+List.removeIf      [lee, kim, park]
+List.replaceAll    [LEE, KIM, PARK]
+List.sort          [KIM, LEE, PARK]

@@ -1,0 +1,7 @@
+Date → Instant: 2024-02-27T23:30:00Z
+Date → LocalDateTime: 2024-02-28T08:30
+Date → LocalDate: 2024-02-28
+같은 Date, 뉴욕 날짜: 2024-02-27
+LocalDateTime → Date: 1709076600000
+LocalDate → Date: 1709046000000
+Date.setTime 뒤: 1000

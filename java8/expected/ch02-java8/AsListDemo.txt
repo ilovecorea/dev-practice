@@ -1,0 +1,4 @@
+asList, set 뒤 = [X, W]
+asList, add = UnsupportedOperationException
+감싼 리스트, set = UnsupportedOperationException
+감싼 리스트 = [D, W]

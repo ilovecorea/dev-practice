@@ -1,0 +1,3 @@
+2. SELECT account_no, owner, balance FROM account ORDER BY balance
+2. 정렬할 수 없는 열: balance; DROP TABLE account
+3. SELECT account_no, balance FROM account WHERE account_no IN (?, ?, ?)

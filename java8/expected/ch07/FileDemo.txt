@@ -1,10 +1,5 @@
-readAllBytes: 50자
+readAllBytes: 50자, 62바이트
 readAllLines: 3줄, 첫 줄 110-001,입금,30000
 Files.lines: [110-001, 110-003]
 BufferedWriter: 62바이트
-readAllBytes(): 62바이트
-transferTo: 62바이트
-readAllLines: MalformedInputException: Input length = 1
-new String: 예외 없이 3자, 깨진 문자 포함 true
-EUC-KR 로 읽기: 입금
 정리: false

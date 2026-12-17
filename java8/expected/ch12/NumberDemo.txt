@@ -1,0 +1,7 @@
+4. 나쁜 코드: 0.1000000000000000055511151231257827021181583404541015625
+   고친 코드: 0.1, 0.1
+5. 나쁜 코드: -1794967296
+   고친 코드: 2500000000
+   multiplyExact: ArithmeticException integer overflow
+6. 나쁜 코드: -7 % 3 = -1, Math.abs(hash) % 3 = -2
+   고친 코드: floorMod(-7, 3) = 2, floorMod(hash, 3) = 1

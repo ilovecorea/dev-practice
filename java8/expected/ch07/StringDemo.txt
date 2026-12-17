@@ -4,12 +4,3 @@ trim(전각 공백 포함): [　kim　]
 repeat: ----------
 leftPad: 0000001234
 String.format: 0000001234
-split 줄 나누기: [첫째 줄, 둘째 줄, 셋째 줄]
-String.join: 110-001, 110-002, 110-003
-StringJoiner(빈 값): 없음
-StringJoiner: [D, W]
-split("|"): [a, |, b]
-split("\\|"): [a, b]
-split(","): 2칸
-split(",", -1): 4칸
-chars: [1, 1, 0, 0, 0, 1]

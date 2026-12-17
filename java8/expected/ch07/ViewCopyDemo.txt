@@ -1,0 +1,3 @@
+변경 전  원본 [D, W]  뷰 [D, W]  복사본 [D, W]
+변경 뒤  원본 [D, W, T]  뷰 [D, W, T]  복사본 [D, W]
+asList(null 포함): [D, null]

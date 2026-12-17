@@ -1,0 +1,7 @@
+일수(DAYS.between): 182
+종료일 포함 일수: 183
+개월(MONTHS.between): 6
+하루 모자란 개월: 5
+7/16 isAfter 만기일: true
+7/15 isAfter 만기일: false
+7/15 !isBefore 만기일: true

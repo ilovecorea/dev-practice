@@ -1,0 +1,6 @@
+[반사성] rate.equals(rate): false
+[반사성] list.contains: false, list.remove: false
+[반사성] set.contains: true
+[반사성 고침] list.contains: true
+[null-아님] Objects.equals(branch, null): NullPointerException
+[null-아님 고침] Objects.equals(branch, null): false

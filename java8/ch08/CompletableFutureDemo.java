@@ -44,7 +44,7 @@ public class CompletableFutureDemo {
                     .thenCompose(balance -> CompletableFuture.supplyAsync(() -> "잔액 " + balance, pool));
             System.out.println("2. " + message.get());
 
-            // 3. thenCombine: 서로 기대지 않는 두 작업의 결과를 합친다.
+            // 3. thenCombine: 서로 의존하지 않는 두 작업의 결과를 합친다.
             long start = System.currentTimeMillis();
             CompletableFuture<Long> a = CompletableFuture.supplyAsync(() -> balanceOf("110-001"), pool);
             CompletableFuture<Long> b = CompletableFuture.supplyAsync(() -> balanceOf("110-002"), pool);
