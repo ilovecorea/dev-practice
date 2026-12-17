@@ -19,6 +19,7 @@ public class OptionalOrElseDemo {
         System.out.println("값 있음, orElseGet");
         found.orElseGet(OptionalOrElseDemo::defaultOwner);
         System.out.println("값 없음, orElseGet");
-        System.out.println("결과: " + missing.orElseGet(OptionalOrElseDemo::defaultOwner));
+        System.out.println("결과: "
+                + missing.orElseGet(OptionalOrElseDemo::defaultOwner));
     }
 }

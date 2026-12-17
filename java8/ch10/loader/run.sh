@@ -21,4 +21,6 @@ echo "== 3. 버전이 다른 라이브러리 두 개"
 "$J8/bin/javac" -encoding UTF-8 -cp out/fee-2.0.jar -d out/app app/FeeApp.java
 "$J8/bin/java" -cp out/app:out/fee-2.0.jar:out/fee-1.0.jar FeeApp
 "$J8/bin/java" -cp out/app:out/fee-1.0.jar:out/fee-2.0.jar FeeApp || true
-"$J8/bin/java" -verbose:class -cp out/app:out/fee-1.0.jar:out/fee-2.0.jar FeeApp 2>&1 | grep -E "Loaded (FeeApp|com\.example)" || true
+"$J8/bin/java" -verbose:class \
+    -cp out/app:out/fee-1.0.jar:out/fee-2.0.jar FeeApp 2>&1 \
+    | grep -E "Loaded (FeeApp|com\.example)" || true

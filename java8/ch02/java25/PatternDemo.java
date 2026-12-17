@@ -12,7 +12,8 @@ public class PatternDemo {
         return switch (tx) {
             case Deposit d -> d.no() + " 입금 " + d.amount();
             case Withdrawal w -> w.no() + " 출금 " + w.amount();
-            case Transfer(String from, String to, long amount) -> from + " → " + to + " 이체 " + amount;
+            case Transfer(String from, String to, long amount) ->
+                    from + " → " + to + " 이체 " + amount;
         };
     }
 

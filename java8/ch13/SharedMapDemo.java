@@ -32,7 +32,9 @@ public class SharedMapDemo {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        System.out.println("HashMap 크기 = " + fill(new HashMap<>()) + " (기대 80000)");
-        System.out.println("ConcurrentHashMap 크기 = " + fill(new ConcurrentHashMap<>()) + " (기대 80000)");
+        System.out.println("HashMap 크기 = " + fill(new HashMap<>())
+                + " (기대 80000)");
+        System.out.println("ConcurrentHashMap 크기 = "
+                + fill(new ConcurrentHashMap<>()) + " (기대 80000)");
     }
 }

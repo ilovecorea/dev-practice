@@ -25,6 +25,7 @@ public class RepeatableDemo {
             System.out.println(role.value());
         }
         System.out.println(CancelTransaction.class.getAnnotation(Role.class));
-        System.out.println(CancelTransaction.class.getAnnotation(Roles.class).value().length);
+        System.out.println(
+                CancelTransaction.class.getAnnotation(Roles.class).value().length);
     }
 }

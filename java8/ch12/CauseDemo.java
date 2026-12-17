@@ -11,7 +11,7 @@ public class CauseDemo {
         try {
             return readRate(productCode);
         } catch (IOException e) {
-            throw new BizException("E501", "금리 조회 실패");               // cause 를 넘기지 않았다
+            throw new BizException("E501", "금리 조회 실패"); // cause 없음
         }
     }
 

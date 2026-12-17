@@ -3,11 +3,13 @@ public class LazyInitDemo {
 
     static class RateTable {
         RateTable() {
-            System.out.println("RateTable 생성: " + Thread.currentThread().getName());
+            System.out.println("RateTable 생성: "
+                    + Thread.currentThread().getName());
         }
     }
 
-    // RateTableHolder 클래스는 get() 이 처음 호출될 때 초기화되고, JVM 이 초기화를 한 번만 실행한다.
+    // RateTableHolder 클래스는 get() 이 처음 호출될 때 초기화되고,
+    // JVM 이 초기화를 한 번만 실행한다.
     static class RateTableHolder {
         static final RateTable INSTANCE = new RateTable();
     }

@@ -3,7 +3,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// equals 만 작성하고 hashCode 를 빠뜨리면, 해시를 쓰는 컬렉션에서만 객체를 찾지 못한다.
+// equals 만 작성하고 hashCode 를 빠뜨리면,
+// 해시를 쓰는 컬렉션에서만 객체를 찾지 못한다.
 public class HashCodeMissingDemo {
 
     static final class Account {

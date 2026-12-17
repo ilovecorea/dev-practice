@@ -22,13 +22,19 @@ public class OptionalBasicDemo {
 
         System.out.println("found: " + found);
         System.out.println("missing: " + missing);
-        System.out.println("isPresent: " + found.isPresent() + " " + missing.isPresent());
-        System.out.println("orElse: " + found.orElse("미등록") + " " + missing.orElse("미등록"));
+        System.out.println("isPresent: " + found.isPresent() + " "
+                + missing.isPresent());
+        System.out.println("orElse: " + found.orElse("미등록") + " "
+                + missing.orElse("미등록"));
 
         // map 과 filter 는 값이 있을 때만 실행된다.
-        System.out.println("map: " + found.map(String::toUpperCase).orElse("미등록"));
-        System.out.println("map(없음): " + missing.map(String::toUpperCase).orElse("미등록"));
-        System.out.println("filter: " + findOwner("110-002").filter(s -> !s.trim().isEmpty()).orElse("미등록"));
+        System.out.println("map: "
+                + found.map(String::toUpperCase).orElse("미등록"));
+        System.out.println("map(없음): "
+                + missing.map(String::toUpperCase).orElse("미등록"));
+        System.out.println("filter: " + findOwner("110-002")
+                .filter(s -> !s.trim().isEmpty())
+                .orElse("미등록"));
 
         found.ifPresent(owner -> System.out.println("ifPresent: " + owner));
         missing.ifPresent(owner -> System.out.println("ifPresent(없음): " + owner));

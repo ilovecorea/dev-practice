@@ -1,4 +1,5 @@
-// 클래스마다 어느 클래스 로더가 읽었는지, 그 클래스 로더의 부모가 무엇인지 출력한다.
+// 클래스마다 어느 클래스 로더가 읽었는지,
+// 그 클래스 로더의 부모가 무엇인지 출력한다.
 public class LoaderChain {
 
     public static void main(String[] args) throws Exception {

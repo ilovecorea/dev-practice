@@ -3,7 +3,8 @@
 public interface FeePolicy {
     long fee(long amount);
 
-    // default 메서드와 static 메서드는 추상 메서드가 아니므로 개수에 들어가지 않는다.
+    // default 메서드와 static 메서드는 추상 메서드가 아니므로
+    // 개수에 들어가지 않는다.
     default FeePolicy plus(long extra) {
         return amount -> fee(amount) + extra;
     }

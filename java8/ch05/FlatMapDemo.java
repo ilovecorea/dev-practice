@@ -24,7 +24,8 @@ public class FlatMapDemo {
                 .count();
         System.out.println("map 의 원소 수: " + streams);
 
-        // flatMap: 고객마다 계좌 스트림을 만들고, 그 스트림들을 이어 계좌를 원소로 하는 스트림 하나로 만든다.
+        // flatMap: 고객마다 계좌 스트림을 만들고,
+        // 그 스트림들을 이어 계좌를 원소로 하는 스트림 하나로 만든다.
         List<String> flat = customers.stream()
                 .flatMap(accounts -> accounts.stream())
                 .collect(Collectors.toList());

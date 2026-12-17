@@ -25,7 +25,8 @@ public class MetaspaceOomDemo {
 
     public static void main(String[] args) throws IOException {
         byte[] bytes;
-        try (InputStream in = MetaspaceOomDemo.class.getResourceAsStream("MetaspaceOomDemo$Payload.class");
+        try (InputStream in = MetaspaceOomDemo.class
+                        .getResourceAsStream("MetaspaceOomDemo$Payload.class");
              ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[4096];
             int n;
@@ -42,7 +43,8 @@ public class MetaspaceOomDemo {
         } catch (OutOfMemoryError e) {
             int count = classes.size();
             classes = null;
-            System.out.println("읽은 클래스 " + (count > 1000 ? "1000개 초과" : count + "개") + ", " + e);
+            System.out.println("읽은 클래스 "
+                    + (count > 1000 ? "1000개 초과" : count + "개") + ", " + e);
         }
     }
 }

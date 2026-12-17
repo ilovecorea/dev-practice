@@ -33,7 +33,8 @@ public class SetupDemo {
                 st.executeUpdate(sql);
             }
             System.out.println("드라이버 = " + con.getMetaData().getDriverVersion()
-                    + ", DB = " + con.getMetaData().getDatabaseProductVersion().split("\n")[0]);
+                    + ", DB = "
+                    + con.getMetaData().getDatabaseProductVersion().split("\n")[0]);
             System.out.println("autoCommit = " + con.getAutoCommit());
         }
     }

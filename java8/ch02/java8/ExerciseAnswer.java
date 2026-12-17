@@ -5,7 +5,8 @@ import java.util.List;
 // 연습 문제의 풀이. 주석에 바꾸기 전의 Java 25 코드를 적었다.
 public class ExerciseAnswer {
 
-    // 3. return switch (code) { case "D", "W" -> "입출금"; case "T" -> "이체"; default -> "기타"; };
+    // 3. return switch (code) { case "D", "W" -> "입출금"; case "T" -> "이체";
+    //            default -> "기타"; };
     static String kind(String code) {
         switch (code) {
             case "D":

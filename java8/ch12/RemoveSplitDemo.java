@@ -2,7 +2,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-// List<Integer> 에서 값을 지우는 코드와 구분자 데이터를 나누는 코드의 나쁜 코드와 고친 코드
+// List<Integer> 에서 값을 지우는 코드와 구분자 데이터를 나누는 코드의
+// 나쁜 코드와 고친 코드
 public class RemoveSplitDemo {
 
     public static void main(String[] args) {
@@ -16,7 +17,9 @@ public class RemoveSplitDemo {
 
         // 8. 끝에 빈 항목이 있는 구분자 데이터를 나눈다
         String row = "110-001|김민수||";
-        System.out.println("8. 나쁜 코드: " + row.split("\\|").length + "개 " + Arrays.toString(row.split("\\|")));
-        System.out.println("   고친 코드: " + row.split("\\|", -1).length + "개 " + Arrays.toString(row.split("\\|", -1)));
+        System.out.println("8. 나쁜 코드: " + row.split("\\|").length + "개 "
+                + Arrays.toString(row.split("\\|")));
+        System.out.println("   고친 코드: " + row.split("\\|", -1).length + "개 "
+                + Arrays.toString(row.split("\\|", -1)));
     }
 }

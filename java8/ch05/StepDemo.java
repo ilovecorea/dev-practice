@@ -2,7 +2,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 // 스트림의 단계마다 결과를 리스트로 모아 출력한다.
-// 실제 코드에서는 단계를 한 줄로 잇는다. 여기서는 단계마다 무엇이 남는지 보려고 나눴다.
+// 실제 코드에서는 단계를 한 줄로 잇는다.
+// 여기서는 단계마다 무엇이 남는지 보려고 나눴다.
 public class StepDemo {
     public static void main(String[] args) {
         List<Tx> txs = Tx.sample();
@@ -24,6 +25,7 @@ public class StepDemo {
         List<String> accountNos = large.stream()
                 .map(Tx::getAccountNo)
                 .collect(Collectors.toList());
-        System.out.println("map(계좌번호) " + accountNos.size() + "건 " + accountNos);
+        System.out.println("map(계좌번호) " + accountNos.size() + "건 "
+                + accountNos);
     }
 }

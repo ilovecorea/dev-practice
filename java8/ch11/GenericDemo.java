@@ -21,7 +21,8 @@ public class GenericDemo {
         Result<BigDecimal> missing = findBalance("999-001");
         System.out.println(found + ", " + missing);
 
-        BigDecimal balance = found.getValue();          // 형 변환 없이 BigDecimal 로 받는다
+        // 형 변환 없이 BigDecimal 로 받는다
+        BigDecimal balance = found.getValue();
         System.out.println("잔액 + 1000 = " + balance.add(new BigDecimal("1000")));
 
         String first = firstOrDefault(Arrays.asList("110-001", "110-002"), "없음");

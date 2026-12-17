@@ -53,6 +53,7 @@ public class PitfallDemo {
         // 5. Collectors.toList() 가 돌려주는 리스트는 바꿀 수 있다.
         List<String> collected = codes.stream().collect(Collectors.toList());
         collected.add("T");
-        System.out.println("5. toList 결과: " + collected + " " + collected.getClass().getSimpleName());
+        System.out.println("5. toList 결과: " + collected + " "
+                + collected.getClass().getSimpleName());
     }
 }

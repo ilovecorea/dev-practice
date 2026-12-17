@@ -40,6 +40,7 @@ public class FunctionDemo {
         // 기본 타입 전용 인터페이스는 long 을 Long 으로 바꾸지 않는다.
         ToLongFunction<String> parse = s -> Long.parseLong(s);
         LongUnaryOperator withFee = amount -> amount + 500L;
-        System.out.println("ToLongFunction: " + withFee.applyAsLong(parse.applyAsLong("10000")));
+        System.out.println("ToLongFunction: "
+                + withFee.applyAsLong(parse.applyAsLong("10000")));
     }
 }

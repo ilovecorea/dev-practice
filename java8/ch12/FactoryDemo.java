@@ -7,7 +7,8 @@ public class FactoryDemo {
 
         LooseMoney(long amount) {
             if (amount < 0) {
-                throw new IllegalArgumentException("금액은 0 이상이어야 합니다: " + amount);
+                throw new IllegalArgumentException(
+                        "금액은 0 이상이어야 합니다: " + amount);
             }
             this.amount = amount;
         }

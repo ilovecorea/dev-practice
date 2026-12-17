@@ -28,6 +28,7 @@ public class VisibilityDemo {
         stopVolatile = true;
         plain.join(2000);
         marked.join(2000);
-        System.out.println("plain 살아 있음 = " + plain.isAlive() + ", volatile 살아 있음 = " + marked.isAlive());
+        System.out.println("plain 살아 있음 = " + plain.isAlive()
+                + ", volatile 살아 있음 = " + marked.isAlive());
     }
 }

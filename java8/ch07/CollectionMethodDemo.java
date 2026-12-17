@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-// Java 8 에서 Map, List, Collection 에 추가된 default 메서드: 키별 목록과 값 일괄 변경
+// Java 8 에서 Map, List, Collection 에 추가된 default 메서드:
+// 키별 목록과 값 일괄 변경
 public class CollectionMethodDemo {
     public static void main(String[] args) {
         // 1. computeIfAbsent: 키가 없으면 값을 만들어 넣고 그 값을 반환한다.
@@ -33,7 +34,8 @@ public class CollectionMethodDemo {
         System.out.println("forEach            " + sb.toString().trim());
 
         // 4. List: removeIf, replaceAll, sort
-        List<String> names = new ArrayList<>(Arrays.asList("lee", "kim", "", "park"));
+        List<String> names =
+                new ArrayList<>(Arrays.asList("lee", "kim", "", "park"));
         names.removeIf(String::isEmpty);
         System.out.println("List.removeIf      " + names);
         names.replaceAll(String::toUpperCase);

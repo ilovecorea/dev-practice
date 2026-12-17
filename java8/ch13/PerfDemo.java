@@ -38,7 +38,8 @@ public class PerfDemo {
             }
             sb.toString();
         });
-        System.out.println("문자열 +=: " + concat + "ms, StringBuilder: " + builder + "ms");
+        System.out.println("문자열 +=: " + concat + "ms, StringBuilder: "
+                + builder + "ms");
 
         // 2. 출력하지 않을 로그의 메시지를 만든다
         built = 0;
@@ -64,7 +65,8 @@ public class PerfDemo {
                 ACCOUNT.matcher("110-001").matches();
             }
         });
-        System.out.println("String.matches: " + matches + "ms, 미리 컴파일한 Pattern: " + compiled + "ms");
+        System.out.println("String.matches: " + matches
+                + "ms, 미리 컴파일한 Pattern: " + compiled + "ms");
 
         // 4. Long 객체로 합계를 더한다
         long boxed = time(() -> {
@@ -79,6 +81,7 @@ public class PerfDemo {
                 sum += i;
             }
         });
-        System.out.println("Long 합계: " + boxed + "ms, long 합계: " + primitive + "ms");
+        System.out.println("Long 합계: " + boxed + "ms, long 합계: "
+                + primitive + "ms");
     }
 }

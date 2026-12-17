@@ -13,10 +13,15 @@ public class CalendarConvertDemo {
         Calendar cal = Calendar.getInstance();
         cal.clear();
         cal.set(2024, Calendar.FEBRUARY, 28, 16, 30, 0);
-        System.out.println("Calendar 의 월: " + cal.get(Calendar.MONTH) + " (0부터 시작)");
-        System.out.println("Calendar → LocalDate: " + cal.toInstant().atZone(seoul).toLocalDate());
+        System.out.println("Calendar 의 월: "
+                + cal.get(Calendar.MONTH) + " (0부터 시작)");
+        System.out.println("Calendar → LocalDate: "
+                + cal.toInstant().atZone(seoul).toLocalDate());
 
-        GregorianCalendar gc = GregorianCalendar.from(LocalDateTime.of(2024, 2, 28, 8, 30).atZone(seoul));
-        System.out.println("java.time → Calendar: " + gc.get(Calendar.YEAR) + "-" + (gc.get(Calendar.MONTH) + 1) + "-" + gc.get(Calendar.DAY_OF_MONTH));
+        GregorianCalendar gc = GregorianCalendar.from(
+                LocalDateTime.of(2024, 2, 28, 8, 30).atZone(seoul));
+        System.out.println("java.time → Calendar: " + gc.get(Calendar.YEAR)
+                + "-" + (gc.get(Calendar.MONTH) + 1)
+                + "-" + gc.get(Calendar.DAY_OF_MONTH));
     }
 }

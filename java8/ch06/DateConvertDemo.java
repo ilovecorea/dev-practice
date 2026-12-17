@@ -20,7 +20,8 @@ public class DateConvertDemo {
         System.out.println("Date → Instant: " + instant);
         System.out.println("Date → LocalDateTime: " + ldt);
         System.out.println("Date → LocalDate: " + ld);
-        System.out.println("같은 Date, 뉴욕 날짜: " + instant.atZone(ZoneId.of("America/New_York")).toLocalDate());
+        System.out.println("같은 Date, 뉴욕 날짜: "
+                + instant.atZone(ZoneId.of("America/New_York")).toLocalDate());
 
         Date fromLdt = Date.from(ldt.atZone(seoul).toInstant());
         Date fromLd = Date.from(ld.atStartOfDay(seoul).toInstant());

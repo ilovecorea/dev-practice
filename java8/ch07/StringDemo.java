@@ -42,8 +42,10 @@ public class StringDemo {
         String ideographic = "　";   // 전각 공백(U+3000)
 
         System.out.println("isBlank(\"  \"): " + isBlank("  "));
-        System.out.println("isBlank(전각 공백): " + isBlank(ideographic) + ", 유니코드 검사 " + isBlankUnicode(ideographic));
-        System.out.println("trim(전각 공백 포함): [" + (ideographic + "kim" + ideographic).trim() + "]");
+        System.out.println("isBlank(전각 공백): " + isBlank(ideographic)
+                + ", 유니코드 검사 " + isBlankUnicode(ideographic));
+        System.out.println("trim(전각 공백 포함): ["
+                + (ideographic + "kim" + ideographic).trim() + "]");
 
         System.out.println("repeat: " + repeat("-", 10));
         System.out.println("leftPad: " + leftPad("1234", 10, '0'));

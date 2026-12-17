@@ -46,8 +46,10 @@ public class DefensiveCopyDemo {
         date.setTime(86_400_000L);
         lines.add("출금 10000");
 
-        System.out.println("Statement     시각: " + s.getIssuedAt().getTime() + ", 줄 수: " + s.getLines().size());
-        System.out.println("SafeStatement 시각: " + safe.getIssuedAt().getTime() + ", 줄 수: " + safe.getLines().size());
+        System.out.println("Statement     시각: " + s.getIssuedAt().getTime()
+                + ", 줄 수: " + s.getLines().size());
+        System.out.println("SafeStatement 시각: " + safe.getIssuedAt().getTime()
+                + ", 줄 수: " + safe.getLines().size());
 
         // 접근자로 받은 값을 바꾼다.
         s.getIssuedAt().setTime(1L);
@@ -58,7 +60,8 @@ public class DefensiveCopyDemo {
         try {
             safe.getLines().add("이체 5000");
         } catch (UnsupportedOperationException e) {
-            System.out.println("SafeStatement 줄 추가: UnsupportedOperationException");
+            System.out.println(
+                    "SafeStatement 줄 추가: UnsupportedOperationException");
         }
     }
 }

@@ -57,7 +57,8 @@ public class ExerciseAnswer {
 
         @Override
         public boolean equals(Object o) {
-            return o instanceof OtpCode && Arrays.equals(digits, ((OtpCode) o).digits);
+            return o instanceof OtpCode
+                    && Arrays.equals(digits, ((OtpCode) o).digits);
         }
 
         @Override
@@ -92,7 +93,8 @@ public class ExerciseAnswer {
         Map<AccountKey, String> grades = new HashMap<>();
         grades.put(new AccountKey("110-001", "001"), "GOLD");
         grades.put(new AccountKey("110-001", "001"), "GOLD");
-        System.out.println("1. size=" + grades.size() + ", get=" + grades.get(new AccountKey("110-001", "001")));
+        System.out.println("1. size=" + grades.size()
+                + ", get=" + grades.get(new AccountKey("110-001", "001")));
 
         List<String> lines = new ArrayList<>();
         lines.add("입금 30000");
@@ -109,9 +111,11 @@ public class ExerciseAnswer {
 
         OtpCode x = new OtpCode(new int[] {1, 2, 3, 4});
         OtpCode y = new OtpCode(new int[] {1, 2, 3, 4});
-        System.out.println("3. equals=" + x.equals(y) + ", 해시 코드 같음=" + (x.hashCode() == y.hashCode()));
+        System.out.println("3. equals=" + x.equals(y)
+                + ", 해시 코드 같음=" + (x.hashCode() == y.hashCode()));
 
-        System.out.println("4. " + new Customer("kim", "01012345678") + ", " + new Customer("lee", null));
+        System.out.println("4. " + new Customer("kim", "01012345678")
+                + ", " + new Customer("lee", null));
 
         String[] amounts = {"1000", "1000.0", "1000.00"};
         Set<BigDecimal> raw = new HashSet<>();
@@ -120,6 +124,7 @@ public class ExerciseAnswer {
             raw.add(new BigDecimal(s));
             scaled.add(new BigDecimal(s).setScale(2));
         }
-        System.out.println("5. 그대로=" + raw.size() + ", 자릿수 맞춤=" + scaled.size());
+        System.out.println("5. 그대로=" + raw.size()
+                + ", 자릿수 맞춤=" + scaled.size());
     }
 }

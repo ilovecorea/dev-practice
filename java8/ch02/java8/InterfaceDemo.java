@@ -14,7 +14,8 @@ public class InterfaceDemo {
         }
     }
 
-    // 인터페이스에 private 메서드를 둘 수 없으므로, 보조 메서드를 다른 클래스로 옮긴다.
+    // 인터페이스에 private 메서드를 둘 수 없으므로,
+    // 보조 메서드를 다른 클래스로 옮긴다.
     static final class FeeMath {
         private FeeMath() {}
 
@@ -27,7 +28,8 @@ public class InterfaceDemo {
         FeePolicy policy = amount -> amount / 1000;
         System.out.println("수수료 = " + policy.feeWithTax(1_234_000L));
 
-        BufferedReader reader = new BufferedReader(new StringReader("110-001\n110-002"));
+        BufferedReader reader =
+                new BufferedReader(new StringReader("110-001\n110-002"));
         // try 의 괄호 안에서 변수를 새로 선언해야 한다.
         try (BufferedReader r = reader) {
             System.out.println("첫 줄 = " + r.readLine());

@@ -2,7 +2,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-// Arrays.asList 의 리스트는 원소를 바꿀 수 있다. unmodifiableList 로 감싸면 바꿀 수 없다.
+// Arrays.asList 의 리스트는 원소를 바꿀 수 있다.
+// unmodifiableList 로 감싸면 바꿀 수 없다.
 public class AsListDemo {
     public static void main(String[] args) {
         List<String> codes = Arrays.asList("D", "W");
@@ -18,7 +19,8 @@ public class AsListDemo {
         try {
             fixed.set(0, "X");
         } catch (UnsupportedOperationException e) {
-            System.out.println("감싼 리스트, set = " + e.getClass().getSimpleName());
+            System.out.println("감싼 리스트, set = "
+                    + e.getClass().getSimpleName());
         }
         System.out.println("감싼 리스트 = " + fixed);
     }

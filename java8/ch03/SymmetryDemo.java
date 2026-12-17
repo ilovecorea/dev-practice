@@ -1,4 +1,5 @@
-// 하위 클래스가 필드를 추가하고 equals 를 재정의하면 a.equals(b) 와 b.equals(a) 가 달라진다.
+// 하위 클래스가 필드를 추가하고 equals 를 재정의하면
+// a.equals(b) 와 b.equals(a) 가 달라진다.
 public class SymmetryDemo {
 
     static class Account {
@@ -30,10 +31,12 @@ public class SymmetryDemo {
             this.grade = grade;
         }
 
-        // 상위 클래스의 필드(no)는 super.equals 로, 추가한 필드(grade)만 직접 비교한다.
+        // 상위 클래스의 필드(no)는 super.equals 로,
+        // 추가한 필드(grade)만 직접 비교한다.
         @Override
         public boolean equals(Object o) {
-            return super.equals(o) && o instanceof VipAccount && grade.equals(((VipAccount) o).grade);
+            return super.equals(o) && o instanceof VipAccount
+                    && grade.equals(((VipAccount) o).grade);
         }
 
         @Override
@@ -43,7 +46,8 @@ public class SymmetryDemo {
         }
     }
 
-    // 상대가 LooseVipAccount 가 아니면 등급을 빼고 비교한다. 대칭성은 지키지만 추이성이 깨진다.
+    // 상대가 LooseVipAccount 가 아니면 등급을 빼고 비교한다.
+    // 대칭성은 지키지만 추이성이 깨진다.
     static class LooseVipAccount extends Account {
         final String grade;
 

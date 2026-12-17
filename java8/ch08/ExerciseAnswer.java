@@ -53,11 +53,14 @@ public class ExerciseAnswer {
             System.out.println("2. " + count.sum());
 
             // 3. 두 계좌를 동시에 조회하고 thenCombine 으로 더한다.
-            CompletableFuture<Long> a = CompletableFuture.supplyAsync(() -> balanceOf("110-003"), pool);
-            CompletableFuture<Long> b = CompletableFuture.supplyAsync(() -> balanceOf("110-005"), pool);
+            CompletableFuture<Long> a =
+                    CompletableFuture.supplyAsync(() -> balanceOf("110-003"), pool);
+            CompletableFuture<Long> b =
+                    CompletableFuture.supplyAsync(() -> balanceOf("110-005"), pool);
             System.out.println("3. " + a.thenCombine(b, Long::sum).join());
 
-            // 4. 없는 계좌의 잔액은 exceptionally 로 0 으로 대신하고 세 계좌를 더한다.
+            // 4. 없는 계좌의 잔액은 exceptionally 로 0 으로 대신하고
+            //    세 계좌를 더한다.
             long sum = 0;
             for (String no : new String[] {"110-001", "999-999", "110-002"}) {
                 sum += CompletableFuture.supplyAsync(() -> balanceOf(no), pool)
@@ -71,7 +74,8 @@ public class ExerciseAnswer {
         }
 
         // 5. 기본 1개, 최대 2개, 대기열 1칸인 풀에 끝나지 않는 작업 4건을 맡긴다.
-        ThreadPoolExecutor small = new ThreadPoolExecutor(1, 2, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(1));
+        ThreadPoolExecutor small = new ThreadPoolExecutor(
+                1, 2, 30, TimeUnit.SECONDS, new ArrayBlockingQueue<>(1));
         CountDownLatch release = new CountDownLatch(1);
         for (int i = 1; i <= 4; i++) {
             try {

@@ -4,7 +4,8 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-// 같은 동작을 익명 클래스, 람다, 줄인 람다, 메서드 참조로 쓰고 결과가 같은지 출력한다.
+// 같은 동작을 익명 클래스, 람다, 줄인 람다, 메서드 참조로 쓰고
+// 결과가 같은지 출력한다.
 public class MethodRefStepDemo {
 
     // 조건에 맞는 거래만 고른다. 5편의 filter 와 같은 일을 한다.
@@ -62,13 +63,17 @@ public class MethodRefStepDemo {
         Comparator<Tx> c1 = (a, b) -> Long.compare(a.getAmount(), b.getAmount());
         Comparator<Tx> c2 = Comparator.comparingLong(tx -> tx.getAmount());
         Comparator<Tx> c3 = Comparator.comparingLong(Tx::getAmount);
-        System.out.println("  람다                       " + map(sorted(txs, c1), Tx::getAmount));
-        System.out.println("  comparingLong(람다)        " + map(sorted(txs, c2), Tx::getAmount));
-        System.out.println("  comparingLong(메서드 참조) " + map(sorted(txs, c3), Tx::getAmount));
+        System.out.println("  람다                       "
+                + map(sorted(txs, c1), Tx::getAmount));
+        System.out.println("  comparingLong(람다)        "
+                + map(sorted(txs, c2), Tx::getAmount));
+        System.out.println("  comparingLong(메서드 참조) "
+                + map(sorted(txs, c3), Tx::getAmount));
 
         System.out.println("4. p4.test(tx) 는 tx.isDeposit() 을 호출한다");
         for (Tx tx : txs.subList(0, 3)) {
-            System.out.println("  " + tx + "  p4.test=" + p4.test(tx) + "  isDeposit=" + tx.isDeposit());
+            System.out.println("  " + tx + "  p4.test=" + p4.test(tx)
+                    + "  isDeposit=" + tx.isDeposit());
         }
     }
 }

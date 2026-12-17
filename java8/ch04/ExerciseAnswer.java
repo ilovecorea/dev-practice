@@ -22,10 +22,14 @@ public class ExerciseAnswer {
         List<Tx> txs = Tx.sample();
 
         // 1. 람다 세 개를 메서드 참조로 바꾼다.
-        Function<String, Long> parse = Long::parseLong;          // s -> Long.parseLong(s)
-        Function<Tx, Long> amount = Tx::getAmount;               // tx -> tx.getAmount()
-        Supplier<List<Tx>> newList = ArrayList::new;             // () -> new ArrayList<Tx>()
-        System.out.println("1. " + parse.apply("500") + " " + amount.apply(txs.get(0)) + " " + newList.get());
+        // s -> Long.parseLong(s)
+        Function<String, Long> parse = Long::parseLong;
+        // tx -> tx.getAmount()
+        Function<Tx, Long> amount = Tx::getAmount;
+        // () -> new ArrayList<Tx>()
+        Supplier<List<Tx>> newList = ArrayList::new;
+        System.out.println("1. " + parse.apply("500") + " "
+                + amount.apply(txs.get(0)) + " " + newList.get());
 
         // 2. 입금이면서 3만 원 이상인 거래의 건수
         Predicate<Tx> isDeposit = Tx::isDeposit;

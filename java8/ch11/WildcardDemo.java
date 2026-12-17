@@ -3,13 +3,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-// 와일드카드: 읽기만 하는 매개변수는 ? extends, 넣기만 하는 매개변수는 ? super 로 받는다.
+// 와일드카드: 읽기만 하는 매개변수는 ? extends,
+// 넣기만 하는 매개변수는 ? super 로 받는다.
 public class WildcardDemo {
 
     static class Tx {
         final BigDecimal amount;
         Tx(String amount) { this.amount = new BigDecimal(amount); }
-        @Override public String toString() { return getClass().getSimpleName() + "(" + amount + ")"; }
+        @Override public String toString() {
+            return getClass().getSimpleName() + "(" + amount + ")";
+        }
     }
 
     static class Deposit extends Tx {
@@ -20,7 +23,8 @@ public class WildcardDemo {
         Withdrawal(String amount) { super(amount); }
     }
 
-    // List<Deposit>, List<Withdrawal>, List<Tx> 를 모두 받아 금액을 더한다(읽기만 한다).
+    // List<Deposit>, List<Withdrawal>, List<Tx> 를 모두 받아
+    // 금액을 더한다(읽기만 한다).
     static BigDecimal total(List<? extends Tx> txs) {
         BigDecimal sum = BigDecimal.ZERO;
         for (Tx tx : txs) {
@@ -35,7 +39,8 @@ public class WildcardDemo {
     }
 
     public static void main(String[] args) {
-        List<Deposit> deposits = new ArrayList<>(Arrays.asList(new Deposit("30000"), new Deposit("5000")));
+        List<Deposit> deposits = new ArrayList<>(
+                Arrays.asList(new Deposit("30000"), new Deposit("5000")));
         List<Withdrawal> withdrawals = Arrays.asList(new Withdrawal("2000"));
         System.out.println("입금 합계 = " + total(deposits));
         System.out.println("출금 합계 = " + total(withdrawals));

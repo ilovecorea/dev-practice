@@ -2,7 +2,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-// hashCode 에 쓰는 필드를 바꿀 수 있으면, Map 에 넣은 뒤 값을 바꿨을 때 그 키를 찾지 못한다.
+// hashCode 에 쓰는 필드를 바꿀 수 있으면,
+// Map 에 넣은 뒤 값을 바꿨을 때 그 키를 찾지 못한다.
 public class MutableKeyDemo {
 
     static final class Customer {
@@ -35,7 +36,8 @@ public class MutableKeyDemo {
 
         key.setName("lee");
         System.out.println("바꾼 뒤 get(key): " + grades.get(key));
-        System.out.println("바꾼 뒤 get(새 kim 객체): " + grades.get(new Customer("kim")));
+        System.out.println("바꾼 뒤 get(새 kim 객체): "
+                + grades.get(new Customer("kim")));
         System.out.println("size(): " + grades.size());
     }
 }

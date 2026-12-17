@@ -22,7 +22,8 @@ public class MapMergeDemo {
         Map<String, Long> sum = new TreeMap<>();
         for (int i = 0; i < accounts.length; i++) {
             sum.merge(accounts[i], amounts[i], Long::sum);
-            System.out.println("merge " + accounts[i] + " " + amounts[i] + "  " + sum);
+            System.out.println("merge " + accounts[i] + " " + amounts[i]
+                    + "  " + sum);
         }
 
         // getOrDefault: 키가 없으면 기본값

@@ -32,12 +32,14 @@ public class StreamCopyDemo {
 
         try (InputStream in = new ByteArrayInputStream(data)) {
             byte[] read = readAllBytes(in);
-            System.out.println("readAllBytes  " + read.length + "바이트, " + new String(read, StandardCharsets.UTF_8));
+            System.out.println("readAllBytes  " + read.length + "바이트, "
+                    + new String(read, StandardCharsets.UTF_8));
         }
 
         ByteArrayOutputStream target = new ByteArrayOutputStream();
         try (InputStream in = new ByteArrayInputStream(data)) {
-            System.out.println("transferTo    " + copy(in, target) + "바이트 복사, 대상 " + target.size() + "바이트");
+            System.out.println("transferTo    " + copy(in, target)
+                    + "바이트 복사, 대상 " + target.size() + "바이트");
         }
     }
 }

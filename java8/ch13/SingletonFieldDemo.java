@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-// 하나만 만들어 여러 요청이 함께 쓰는 서비스 객체에 계산 중인 값을 필드로 두면, 다른 요청의 값과 섞인다.
+// 하나만 만들어 여러 요청이 함께 쓰는 서비스 객체에 계산 중인 값을 필드로 두면,
+// 다른 요청의 값과 섞인다.
 public class SingletonFieldDemo {
 
     static class FeeService {
@@ -15,7 +16,8 @@ public class SingletonFieldDemo {
             total = 0;
             for (long fee : fees) {
                 total += fee;
-                Thread.yield();                   // 다른 스레드가 끼어들 틈을 만든다
+                // 다른 스레드가 끼어들 틈을 만든다
+                Thread.yield();
             }
             return total;
         }
@@ -23,7 +25,8 @@ public class SingletonFieldDemo {
 
     static class SafeFeeService {
         long sum(long[] fees) {
-            long total = 0;                       // 지역 변수는 스레드마다 따로 있다
+            // 지역 변수는 스레드마다 따로 있다
+            long total = 0;
             for (long fee : fees) {
                 total += fee;
                 Thread.yield();
@@ -50,7 +53,9 @@ public class SingletonFieldDemo {
         for (Future<Long> f : b) if (f.get() != 10000) wrongB++;
         pool.shutdown();
         pool.awaitTermination(5, TimeUnit.SECONDS);
-        System.out.println("필드에 둔 서비스: 8건 가운데 틀린 결과 " + wrongA + "건");
-        System.out.println("지역 변수 서비스: 8건 가운데 틀린 결과 " + wrongB + "건");
+        System.out.println("필드에 둔 서비스: 8건 가운데 틀린 결과 "
+                + wrongA + "건");
+        System.out.println("지역 변수 서비스: 8건 가운데 틀린 결과 "
+                + wrongB + "건");
     }
 }

@@ -13,7 +13,8 @@ public class SuppressedDemo {
         try {
             throw new IllegalArgumentException("조회 실패");
         } finally {
-            c.close();                             // 여기서 던진 예외가 조회 실패 예외를 덮는다
+            // 여기서 던진 예외가 조회 실패 예외를 덮는다
+            c.close();
         }
     }
 
@@ -27,12 +28,14 @@ public class SuppressedDemo {
         try {
             finallyClose();
         } catch (Exception e) {
-            System.out.println("finally: " + e + ", suppressed " + e.getSuppressed().length + "개");
+            System.out.println("finally: " + e + ", suppressed "
+                    + e.getSuppressed().length + "개");
         }
         try {
             tryWithResources();
         } catch (Exception e) {
-            System.out.println("try-with-resources: " + e + ", suppressed = " + e.getSuppressed()[0]);
+            System.out.println("try-with-resources: " + e + ", suppressed = "
+                    + e.getSuppressed()[0]);
         }
     }
 }

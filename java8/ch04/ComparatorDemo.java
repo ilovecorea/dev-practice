@@ -38,19 +38,25 @@ public class ComparatorDemo {
         System.out.println("원본                       " + accounts);
 
         // 1. 잔액 오름차순
-        Comparator<Account> byBalance = Comparator.comparingLong(Account::getBalance);
-        System.out.println("1. 잔액                    " + sorted(accounts, byBalance));
+        Comparator<Account> byBalance =
+                Comparator.comparingLong(Account::getBalance);
+        System.out.println("1. 잔액                    "
+                + sorted(accounts, byBalance));
 
         // 2. 잔액 내림차순, 잔액이 같으면 이름순: 잔액 기준에만 reversed 를 붙인다.
-        Comparator<Account> right = byBalance.reversed().thenComparing(Account::getOwner);
+        Comparator<Account> right = byBalance.reversed()
+                .thenComparing(Account::getOwner);
         System.out.println("2. 잔액 역순, 이름순       " + sorted(accounts, right));
 
         // 3. reversed 를 맨 끝에 붙이면 이름 순서까지 뒤집힌다.
-        Comparator<Account> wrong = byBalance.thenComparing(Account::getOwner).reversed();
+        Comparator<Account> wrong = byBalance.thenComparing(Account::getOwner)
+                .reversed();
         System.out.println("3. 끝에 reversed           " + sorted(accounts, wrong));
 
         // 4. null 이 섞인 값은 nullsFirst 나 nullsLast 로 감싸 정렬한다.
         List<String> names = Arrays.asList("lee", null, "kim");
-        System.out.println("4. nullsLast               " + sorted(names, Comparator.nullsLast(Comparator.<String>naturalOrder())));
+        System.out.println("4. nullsLast               "
+                + sorted(names,
+                        Comparator.nullsLast(Comparator.<String>naturalOrder())));
     }
 }

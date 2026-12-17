@@ -7,7 +7,8 @@ import java.util.Set;
 // 반사성과 null-아님 규약을 어긴 클래스와 고친 클래스(Fixed 로 시작)를 비교한다.
 public class ReflexiveNullDemo {
 
-    // 반사성 위반: NaN == NaN 은 항상 false 라서 rate.equals(rate) 도 false 가 된다.
+    // 반사성 위반: NaN == NaN 은 항상 false 라서
+    // rate.equals(rate) 도 false 가 된다.
     static final class Rate {
         final double value;
 
@@ -30,7 +31,8 @@ public class ReflexiveNullDemo {
 
         @Override
         public boolean equals(Object o) {
-            return o instanceof FixedRate && Double.compare(value, ((FixedRate) o).value) == 0;
+            return o instanceof FixedRate
+                    && Double.compare(value, ((FixedRate) o).value) == 0;
         }
 
         @Override
@@ -77,19 +79,23 @@ public class ReflexiveNullDemo {
         Set<Rate> rateSet = new HashSet<>();
         rateSet.add(rate);
         System.out.println("[반사성] rate.equals(rate): " + rate.equals(rate));
-        System.out.println("[반사성] list.contains: " + rates.contains(rate) + ", list.remove: " + rates.remove(rate));
+        System.out.println("[반사성] list.contains: " + rates.contains(rate)
+                + ", list.remove: " + rates.remove(rate));
         System.out.println("[반사성] set.contains: " + rateSet.contains(rate));
         FixedRate fixedRate = new FixedRate(Double.NaN);
         List<FixedRate> fixedRates = new ArrayList<>();
         fixedRates.add(fixedRate);
-        System.out.println("[반사성 고침] list.contains: " + fixedRates.contains(fixedRate));
+        System.out.println("[반사성 고침] list.contains: "
+                + fixedRates.contains(fixedRate));
 
         Branch branch = new Branch("001");
         try {
             System.out.println("[null-아님] " + Objects.equals(branch, null));
         } catch (NullPointerException e) {
-            System.out.println("[null-아님] Objects.equals(branch, null): NullPointerException");
+            System.out.println("[null-아님] Objects.equals(branch, null): "
+                    + "NullPointerException");
         }
-        System.out.println("[null-아님 고침] Objects.equals(branch, null): " + Objects.equals(new FixedBranch("001"), null));
+        System.out.println("[null-아님 고침] Objects.equals(branch, null): "
+                + Objects.equals(new FixedBranch("001"), null));
     }
 }

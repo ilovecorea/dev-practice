@@ -22,7 +22,8 @@ public class EnumUseDemo {
 
     public static void main(String[] args) {
         // DB에서 읽은 거래 4건: 코드 값, 금액
-        String[][] rows = { {"01", "30000"}, {"02", "10000"}, {"03", "5000"}, {"01", "2000"} };
+        String[][] rows = {
+                {"01", "30000"}, {"02", "10000"}, {"03", "5000"}, {"01", "2000"} };
 
         BigDecimal balance = BigDecimal.ZERO;
         Map<TxType, Integer> counts = new EnumMap<>(TxType.class);
@@ -31,11 +32,13 @@ public class EnumUseDemo {
             BigDecimal signed = type.signed(new BigDecimal(row[1]));
             balance = balance.add(signed);
             counts.merge(type, 1, Integer::sum);
-            System.out.println(row[0] + " " + type + " " + describe(type) + " " + signed + " -> 잔액 " + balance);
+            System.out.println(row[0] + " " + type + " " + describe(type)
+                    + " " + signed + " -> 잔액 " + balance);
         }
         System.out.println("EnumMap  " + counts);
 
         Set<TxType> outgoing = EnumSet.of(TxType.TRANSFER_OUT, TxType.WITHDRAWAL);
-        System.out.println("EnumSet  " + outgoing + ", 03 포함 = " + outgoing.contains(TxType.fromCode("03")));
+        System.out.println("EnumSet  " + outgoing + ", 03 포함 = "
+                + outgoing.contains(TxType.fromCode("03")));
     }
 }

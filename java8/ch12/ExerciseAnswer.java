@@ -25,13 +25,16 @@ public class ExerciseAnswer {
         System.out.println("3. " + (long) dailyLimit * days);
 
         // 4. 0.1 과 0.2 를 BigDecimal 로 더한다
-        System.out.println("4. " + BigDecimal.valueOf(0.1).add(BigDecimal.valueOf(0.2)));
+        System.out.println("4. "
+                + BigDecimal.valueOf(0.1).add(BigDecimal.valueOf(0.2)));
 
-        // 5. 숫자가 아닌 금액을 BizException 으로 바꿔 던지고 원인 예외의 클래스를 출력한다
+        // 5. 숫자가 아닌 금액을 BizException 으로 바꿔 던지고
+        //    원인 예외의 클래스를 출력한다
         try {
             parseAmount("5만원");
         } catch (BizException e) {
-            System.out.println("5. " + e.getCode() + " " + e.getCause().getClass().getSimpleName());
+            System.out.println("5. " + e.getCode() + " "
+                    + e.getCause().getClass().getSimpleName());
         }
     }
 }

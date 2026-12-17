@@ -24,13 +24,16 @@ public class TransitiveConsistentDemo {
         public String toString() { return String.valueOf(won); }
     }
 
-    // 고침: equals 는 값이 정확히 같을 때만 true 이고, 오차 비교는 별도 메서드로 한다.
+    // 고침: equals 는 값이 정확히 같을 때만 true 이고,
+    // 오차 비교는 별도 메서드로 한다.
     static final class FixedAmount {
         final long won;
 
         FixedAmount(long won) { this.won = won; }
 
-        boolean isCloseTo(FixedAmount other) { return Math.abs(won - other.won) <= 1; }
+        boolean isCloseTo(FixedAmount other) {
+            return Math.abs(won - other.won) <= 1;
+        }
 
         @Override
         public boolean equals(Object o) {
@@ -107,24 +110,33 @@ public class TransitiveConsistentDemo {
 
     public static void main(String[] args) {
         Amount a = new Amount(100), b = new Amount(101), c = new Amount(102);
-        System.out.println("[추이성] a=b: " + a.equals(b) + ", b=c: " + b.equals(c) + ", a=c: " + a.equals(c));
-        System.out.println("[추이성] a, b, c 순서: " + distinct(Arrays.asList(a, b, c)));
-        System.out.println("[추이성] b, a, c 순서: " + distinct(Arrays.asList(b, a, c)));
-        FixedAmount fa = new FixedAmount(100), fb = new FixedAmount(101), fc = new FixedAmount(102);
-        System.out.println("[추이성 고침] a, b, c 순서: " + distinct(Arrays.asList(fa, fb, fc)));
-        System.out.println("[추이성 고침] b, a, c 순서: " + distinct(Arrays.asList(fb, fa, fc)));
+        System.out.println("[추이성] a=b: " + a.equals(b) + ", b=c: " + b.equals(c)
+                + ", a=c: " + a.equals(c));
+        System.out.println("[추이성] a, b, c 순서: "
+                + distinct(Arrays.asList(a, b, c)));
+        System.out.println("[추이성] b, a, c 순서: "
+                + distinct(Arrays.asList(b, a, c)));
+        FixedAmount fa = new FixedAmount(100), fb = new FixedAmount(101),
+                fc = new FixedAmount(102);
+        System.out.println("[추이성 고침] a, b, c 순서: "
+                + distinct(Arrays.asList(fa, fb, fc)));
+        System.out.println("[추이성 고침] b, a, c 순서: "
+                + distinct(Arrays.asList(fb, fa, fc)));
         System.out.println("[추이성 고침] a.isCloseTo(b): " + fa.isCloseTo(fb));
 
         Coupon coupon = new Coupon("WELCOME", "2026-12-31");
         List<Coupon> coupons = new ArrayList<>();
         coupons.add(coupon);
-        System.out.println("[일관성] 기준일 " + today + ": " + coupons.contains(new Coupon("WELCOME", "2026-12-31")));
+        System.out.println("[일관성] 기준일 " + today + ": "
+                + coupons.contains(new Coupon("WELCOME", "2026-12-31")));
         today = "2027-01-01";
-        System.out.println("[일관성] 기준일 " + today + ": " + coupons.contains(new Coupon("WELCOME", "2026-12-31")));
+        System.out.println("[일관성] 기준일 " + today + ": "
+                + coupons.contains(new Coupon("WELCOME", "2026-12-31")));
         List<FixedCoupon> fixedCoupons = new ArrayList<>();
         fixedCoupons.add(new FixedCoupon("WELCOME", "2026-12-31"));
         FixedCoupon target = new FixedCoupon("WELCOME", "2026-12-31");
-        System.out.println("[일관성 고침] 기준일 " + today + ": " + fixedCoupons.contains(target)
+        System.out.println("[일관성 고침] 기준일 " + today + ": "
+                + fixedCoupons.contains(target)
                 + ", 유효: " + target.isValid(today));
     }
 }

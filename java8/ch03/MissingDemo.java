@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-// equals, hashCode, toString 을 작성하지 않은 클래스는 Object 의 메서드를 그대로 쓴다.
+// equals, hashCode, toString 을 작성하지 않은 클래스는
+// Object 의 메서드를 그대로 쓴다.
 public class MissingDemo {
 
     static final class Account {
@@ -39,6 +40,7 @@ public class MissingDemo {
         System.out.println("balances.get(b): " + balances.get(b));
 
         String text = a.toString();
-        System.out.println("toString 형식: " + text.replaceAll("@[0-9a-f]+$", "@<해시 코드 16진수>"));
+        System.out.println("toString 형식: "
+                + text.replaceAll("@[0-9a-f]+$", "@<해시 코드 16진수>"));
     }
 }

@@ -13,7 +13,8 @@ import java.util.stream.Collectors;
 public class ApiDemo {
     public static void main(String[] args) throws Exception {
         // List.of → Arrays.asList 를 unmodifiableList 로 감싼다.
-        List<String> codes = Collections.unmodifiableList(Arrays.asList("D", "W", "T"));
+        List<String> codes =
+                Collections.unmodifiableList(Arrays.asList("D", "W", "T"));
         // Map.of → HashMap 에 넣고 unmodifiableMap 으로 감싼다.
         Map<String, String> map = new HashMap<>();
         map.put("D", "입금");
@@ -38,7 +39,9 @@ public class ApiDemo {
         System.out.println("isEmpty = " + !owner.isPresent());
 
         // Stream.toList → collect(Collectors.toList())
-        List<Integer> lengths = codes.stream().map(String::length).collect(Collectors.toList());
+        List<Integer> lengths = codes.stream()
+                .map(String::length)
+                .collect(Collectors.toList());
         System.out.println("lengths = " + lengths);
 
         Path file = Files.createTempFile("api", ".txt");

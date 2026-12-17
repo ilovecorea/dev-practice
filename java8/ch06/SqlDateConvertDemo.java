@@ -15,12 +15,14 @@ public class SqlDateConvertDemo {
         System.out.println("sql.Date → LocalDate: " + sqlDate.toLocalDate());
         System.out.println("Timestamp → LDT: " + ts.toLocalDateTime());
 
-        // java.sql.Date 는 java.util.Date 의 하위 클래스지만 toInstant 를 지원하지 않는다.
+        // java.sql.Date 는 java.util.Date 의 하위 클래스지만
+        // toInstant 를 지원하지 않는다.
         java.util.Date asUtilDate = sqlDate;
         try {
             asUtilDate.toInstant();
         } catch (UnsupportedOperationException e) {
-            System.out.println("sql.Date.toInstant(): UnsupportedOperationException");
+            System.out.println("sql.Date.toInstant(): "
+                    + "UnsupportedOperationException");
         }
     }
 }

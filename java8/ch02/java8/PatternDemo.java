@@ -1,10 +1,12 @@
 import java.util.Arrays;
 import java.util.List;
 
-// Java 8: instanceof 로 확인한 뒤 형 변환하고, 하위 타입은 if 문으로 하나씩 확인한다.
+// Java 8: instanceof 로 확인한 뒤 형 변환하고,
+// 하위 타입은 if 문으로 하나씩 확인한다.
 public class PatternDemo {
 
-    // sealed 가 없으므로, 다른 패키지에서 구현하지 못하게 package-private 으로 둔다.
+    // sealed 가 없으므로, 다른 패키지에서 구현하지 못하게
+    // package-private 으로 둔다.
     interface Tx {}
 
     static final class Deposit implements Tx {
@@ -23,7 +25,11 @@ public class PatternDemo {
         final String from;
         final String to;
         final long amount;
-        Transfer(String from, String to, long amount) { this.from = from; this.to = to; this.amount = amount; }
+        Transfer(String from, String to, long amount) {
+            this.from = from;
+            this.to = to;
+            this.amount = amount;
+        }
     }
 
     static String describe(Tx tx) {
@@ -40,7 +46,8 @@ public class PatternDemo {
             return t.from + " → " + t.to + " 이체 " + t.amount;
         }
         // 컴파일러가 빠진 타입을 알려 주지 않으므로, 모르는 타입은 예외로 드러낸다.
-        throw new IllegalStateException("처리하지 않은 거래 타입: " + tx.getClass().getName());
+        throw new IllegalStateException(
+                "처리하지 않은 거래 타입: " + tx.getClass().getName());
     }
 
     static long delta(Object tx) {

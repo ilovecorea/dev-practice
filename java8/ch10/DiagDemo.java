@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-// 진단 도구로 볼 상태를 일부러 만든다: 교착 상태, CPU를 쓰는 스레드, 쉬는 풀, 계속 남는 객체.
+// 진단할 상태를 만든다: 교착 상태, CPU를 쓰는 스레드, 쉬는 풀, 남는 객체.
 public class DiagDemo {
 
     static class Account {

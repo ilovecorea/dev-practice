@@ -1,6 +1,7 @@
 import java.util.function.DoubleFunction;
 
-// 네 가지 방식으로 만든 equals, hashCode 가 같은 값, NaN, 0.0 과 -0.0 을 어떻게 비교하는지 보고,
+// 네 가지 방식으로 만든 equals, hashCode 가 같은 값, NaN, 0.0 과 -0.0 을
+// 어떻게 비교하는지 보고,
 // equals 를 백만 번 호출한 시간을 잰다.
 public class ToolsDemo {
 
@@ -21,7 +22,8 @@ public class ToolsDemo {
         }
         long ms = (System.nanoTime() - start) / 1_000_000;
 
-        System.out.printf("%-10s 같은 값: %-5s 해시 같음: %-5s NaN끼리: %-5s 0.0과 -0.0: %-5s 백만 번: %dms%n",
+        System.out.printf("%-10s 같은 값: %-5s 해시 같음: %-5s NaN끼리: %-5s"
+                + " 0.0과 -0.0: %-5s 백만 번: %dms%n",
                 name, same, hash, nan, zero, ms);
     }
 

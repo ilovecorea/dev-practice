@@ -3,10 +3,12 @@ public class OrdinalDemo {
 
     enum StatusV1 { NORMAL, DORMANT, CLOSED }
 
-    enum StatusV2 { NORMAL, SUSPENDED, DORMANT, CLOSED }   // 다음 배포에서 SUSPENDED 를 추가했다
+    // 다음 배포에서 SUSPENDED 를 추가했다
+    enum StatusV2 { NORMAL, SUSPENDED, DORMANT, CLOSED }
 
     public static void main(String[] args) {
-        int saved = StatusV1.DORMANT.ordinal();            // DB에 숫자로 저장했다고 하자
+        // DB에 숫자로 저장했다고 하자
+        int saved = StatusV1.DORMANT.ordinal();
         System.out.println("저장한 값 = " + saved + " (" + StatusV1.DORMANT + ")");
         System.out.println("다음 배포에서 읽은 값 = " + StatusV2.values()[saved]);
     }

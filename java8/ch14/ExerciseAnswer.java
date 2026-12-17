@@ -7,7 +7,8 @@ import java.util.Set;
 public class ExerciseAnswer {
 
     // 2. 정렬 열은 ? 로 넣을 수 없으므로, 허용한 열 이름일 때만 SQL에 넣는다.
-    static final Set<String> SORTABLE = new HashSet<>(Arrays.asList("account_no", "owner", "balance"));
+    static final Set<String> SORTABLE = new HashSet<>(
+            Arrays.asList("account_no", "owner", "balance"));
 
     static String orderBy(String column) {
         if (!SORTABLE.contains(column)) {

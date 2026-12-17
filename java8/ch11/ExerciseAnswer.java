@@ -23,20 +23,25 @@ public class ExerciseAnswer {
     }
 
     public static void main(String[] args) throws Exception {
-        System.out.println("1. " + lastOrDefault(Arrays.asList("110-001", "110-002"), "없음")
+        System.out.println("1. "
+                + lastOrDefault(Arrays.asList("110-001", "110-002"), "없음")
                 + ", " + lastOrDefault(Arrays.asList(), -1));
 
-        System.out.println("2. " + sum(Arrays.asList(10, 20, 30)) + ", " + sum(Arrays.asList(1000L, 2000L)));
+        System.out.println("2. " + sum(Arrays.asList(10, 20, 30))
+                + ", " + sum(Arrays.asList(1000L, 2000L)));
 
         // 3. 코드 값 04 를 상수로 바꿔 이름과 부호를 붙인 금액을 출력한다.
         TxType type = TxType.fromCode("04");
-        System.out.println("3. " + type.label() + " " + type.signed(new BigDecimal("5000")));
+        System.out.println("3. " + type.label() + " "
+                + type.signed(new BigDecimal("5000")));
 
         // 4. 거래 구분별 금액 합계
-        String[][] rows = { {"01", "30000"}, {"02", "10000"}, {"03", "5000"}, {"01", "2000"} };
+        String[][] rows = {
+                {"01", "30000"}, {"02", "10000"}, {"03", "5000"}, {"01", "2000"} };
         Map<TxType, BigDecimal> totals = new EnumMap<>(TxType.class);
         for (String[] row : rows) {
-            totals.merge(TxType.fromCode(row[0]), new BigDecimal(row[1]), BigDecimal::add);
+            totals.merge(TxType.fromCode(row[0]), new BigDecimal(row[1]),
+                    BigDecimal::add);
         }
         System.out.println("4. " + totals);
 

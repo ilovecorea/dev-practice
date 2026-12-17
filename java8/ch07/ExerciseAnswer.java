@@ -29,23 +29,28 @@ public class ExerciseAnswer {
         Map<String, List<Long>> amounts = new TreeMap<>();
         for (String line : lines) {
             String[] f = line.split(",");
-            amounts.computeIfAbsent(f[0], k -> new ArrayList<>()).add(Long.parseLong(f[2]));
+            amounts.computeIfAbsent(f[0], k -> new ArrayList<>())
+                    .add(Long.parseLong(f[2]));
         }
         System.out.println("2. " + amounts);
 
         // 3. 끝에 빈 칸이 둘 있는 줄의 칸 수
         String withEmpty = "110-001,D,30000,,";
-        System.out.println("3. " + withEmpty.split(",").length + " " + withEmpty.split(",", -1).length);
+        System.out.println("3. " + withEmpty.split(",").length + " "
+                + withEmpty.split(",", -1).length);
 
         // 4. 금액을 10자리로 채우고 | 로 잇는다.
         String[] f = lines.get(0).split(",");
-        System.out.println("4. " + String.join("|", f[0], f[1], String.format("%010d", Long.parseLong(f[2]))));
+        System.out.println("4. " + String.join("|", f[0], f[1],
+                String.format("%010d", Long.parseLong(f[2]))));
 
         // 5. 파일에 쓰고 Files.lines 로 입금 건수를 센다.
         Path file = Files.createTempFile("ch07", ".txt");
         Files.write(file, lines, StandardCharsets.UTF_8);
         try (Stream<String> stream = Files.lines(file, StandardCharsets.UTF_8)) {
-            System.out.println("5. " + stream.filter(line -> line.split(",")[1].equals("D")).count());
+            System.out.println("5. " + stream
+                    .filter(line -> line.split(",")[1].equals("D"))
+                    .count());
         }
         Files.delete(file);
     }

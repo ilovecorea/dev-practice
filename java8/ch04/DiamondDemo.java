@@ -21,7 +21,8 @@ public class DiamondDemo {
         owners = new ArrayList<>(Arrays.asList("park", "kim"));
         System.out.println("대입: " + owners);
 
-        // 3. 메서드 인자: 매개변수 타입 List<String> 을 보고 채운다. Java 8부터 추론할 수 있다.
+        // 3. 메서드 인자: 매개변수 타입 List<String> 을 보고 채운다.
+        //    Java 8부터 추론할 수 있다.
         System.out.println("인자: " + count(new ArrayList<>()));
 
         // 4. 반환문

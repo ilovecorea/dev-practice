@@ -17,7 +17,8 @@ public class ExerciseAnswer {
     }
 
     public static void main(String[] args) {
-        List<String> versions = Arrays.asList("1.8.0_92", "1.8.0_514", "1.8.0_202", "1.8.0_191");
+        List<String> versions = Arrays.asList(
+                "1.8.0_92", "1.8.0_514", "1.8.0_202", "1.8.0_191");
 
         List<String> byText = new ArrayList<>(versions);
         Collections.sort(byText);

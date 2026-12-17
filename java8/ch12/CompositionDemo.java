@@ -2,7 +2,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// 상속한 클래스는 부모의 내부 구현에 따라 동작이 바뀌고, 감싼 클래스는 바뀌지 않는다.
+// 상속한 클래스는 부모의 내부 구현에 따라 동작이 바뀌고,
+// 감싼 클래스는 바뀌지 않는다.
 public class CompositionDemo {
 
     // HashMap 을 상속해 put 을 기록한다.
@@ -45,10 +46,12 @@ public class CompositionDemo {
 
         LoggingMap inherited = new LoggingMap();
         inherited.putAll(input);
-        System.out.println("상속: 크기 " + inherited.size() + ", 기록 " + inherited.logged);
+        System.out.println("상속: 크기 " + inherited.size()
+                + ", 기록 " + inherited.logged);
 
         LimitTable composed = new LimitTable();
         composed.putAll(input);
-        System.out.println("컴포지션: 크기 " + composed.size() + ", 기록 " + composed.logged);
+        System.out.println("컴포지션: 크기 " + composed.size()
+                + ", 기록 " + composed.logged);
     }
 }

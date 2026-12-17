@@ -17,7 +17,8 @@ public class AnnotationDemo {
             }
         }
         // getDeclaredFields 의 순서는 보장되지 않으므로 order 로 정렬한다.
-        fields.sort(Comparator.comparingInt(f -> f.getAnnotation(FixedLength.class).order()));
+        fields.sort(Comparator.comparingInt(
+                f -> f.getAnnotation(FixedLength.class).order()));
 
         StringBuilder sb = new StringBuilder();
         for (Field f : fields) {
@@ -26,7 +27,8 @@ public class AnnotationDemo {
             String value = String.valueOf(f.get(message));
             int bytes = value.getBytes(EUC_KR).length;
             if (bytes > length) {
-                throw new IllegalArgumentException(f.getName() + " 길이 초과: " + bytes + " > " + length);
+                throw new IllegalArgumentException(
+                        f.getName() + " 길이 초과: " + bytes + " > " + length);
             }
             sb.append(value);
             for (int i = bytes; i < length; i++) {
@@ -39,7 +41,8 @@ public class AnnotationDemo {
     public static void main(String[] args) throws Exception {
         TransferRequest req = new TransferRequest();
         String text = toFixed(req);
-        System.out.println("[" + text + "] " + text.getBytes(EUC_KR).length + "바이트");
+        System.out.println("[" + text + "] "
+                + text.getBytes(EUC_KR).length + "바이트");
 
         req.amount = "1234567890123";
         try {

@@ -6,7 +6,8 @@ public class SwitchDemo {
             case "D" -> "입금";
             case "W" -> "출금";
             case "T", "R" -> "이체";
-            default -> throw new IllegalArgumentException("모르는 거래 코드: " + code);
+            default -> throw new IllegalArgumentException(
+                    "모르는 거래 코드: " + code);
         };
     }
 
@@ -22,7 +23,8 @@ public class SwitchDemo {
 
     public static void main(String[] args) {
         for (String code : new String[] {"D", "W", "T", "R"}) {
-            System.out.println(code + " = " + label(code) + ", 수수료 " + fee(code, 1_500_000L));
+            System.out.println(code + " = " + label(code)
+                    + ", 수수료 " + fee(code, 1_500_000L));
         }
     }
 }

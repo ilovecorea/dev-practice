@@ -33,7 +33,8 @@ public class AnonymousToLambda {
         Collections.sort(owners, (a, b) -> Integer.compare(a.length(), b.length()));
         System.out.println("줄인 람다: " + owners);
 
-        // 4. 메서드 참조: 길이를 꺼내는 람다 s -> s.length() 를 String::length 로 줄인다.
+        // 4. 메서드 참조: 길이를 꺼내는 람다 s -> s.length() 를
+        //    String::length 로 줄인다.
         owners = new ArrayList<>(original);
         owners.sort(Comparator.comparingInt(String::length));
         System.out.println("메서드 참조: " + owners);

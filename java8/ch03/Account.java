@@ -1,6 +1,7 @@
 import java.util.Objects;
 
-// record 없이 작성한 데이터 클래스. 필드는 모두 final 이고, 값이 같으면 같은 객체로 본다.
+// record 없이 작성한 데이터 클래스.
+// 필드는 모두 final 이고, 값이 같으면 같은 객체로 본다.
 public final class Account {
     private final String no;
     private final String owner;
@@ -10,7 +11,8 @@ public final class Account {
         this.no = Objects.requireNonNull(no, "no");
         this.owner = Objects.requireNonNull(owner, "owner");
         if (balance < 0) {
-            throw new IllegalArgumentException("잔액은 0 이상이어야 합니다: " + balance);
+            throw new IllegalArgumentException(
+                    "잔액은 0 이상이어야 합니다: " + balance);
         }
         this.balance = balance;
     }
@@ -45,6 +47,7 @@ public final class Account {
 
     @Override
     public String toString() {
-        return "Account{no=" + no + ", owner=" + owner + ", balance=" + balance + "}";
+        return "Account{no=" + no + ", owner=" + owner
+                + ", balance=" + balance + "}";
     }
 }

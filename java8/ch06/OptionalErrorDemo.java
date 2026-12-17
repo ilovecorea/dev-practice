@@ -8,7 +8,8 @@ public class OptionalErrorDemo {
 
         // 값이 없으면 지정한 예외를 던진다.
         try {
-            missing.orElseThrow(() -> new IllegalArgumentException("없는 계좌: 999-999"));
+            missing.orElseThrow(
+                    () -> new IllegalArgumentException("없는 계좌: 999-999"));
         } catch (IllegalArgumentException e) {
             System.out.println("orElseThrow: " + e.getMessage());
         }
@@ -25,6 +26,7 @@ public class OptionalErrorDemo {
         } catch (NullPointerException e) {
             System.out.println("Optional.of(null): NullPointerException");
         }
-        System.out.println("Optional.ofNullable(null): " + Optional.ofNullable(owner));
+        System.out.println("Optional.ofNullable(null): "
+                + Optional.ofNullable(owner));
     }
 }

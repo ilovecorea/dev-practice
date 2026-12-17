@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-// 짧게 쓰고 버리는 객체와 오래 남는 객체를 함께 만들어 Young GC 와 Full GC 를 일으킨다.
+// 금방 버리는 객체와 오래 남는 객체를 함께 만들어 Young GC와 Full GC를 일으킨다.
 public class GcDemo {
     public static void main(String[] args) {
         List<byte[]> kept = new ArrayList<>();

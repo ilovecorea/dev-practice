@@ -1,10 +1,12 @@
-// Java 16의 record: 필드, 생성자, 접근 메서드, equals, hashCode, toString 을 컴파일러가 만든다.
+// Java 16의 record: 필드, 생성자, 접근 메서드, equals, hashCode, toString 을
+// 컴파일러가 만든다.
 public class RecordDemo {
 
     record Account(String no, String owner, long balance) {
         Account {
             if (balance < 0) {
-                throw new IllegalArgumentException("잔액은 0 이상이어야 합니다: " + balance);
+                throw new IllegalArgumentException(
+                        "잔액은 0 이상이어야 합니다: " + balance);
             }
         }
     }

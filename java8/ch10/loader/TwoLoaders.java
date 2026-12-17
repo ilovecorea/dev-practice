@@ -3,12 +3,12 @@ import java.lang.reflect.Method;
 import java.net.URL;
 import java.net.URLClassLoader;
 
-// 같은 Counter 클래스를 서로 다른 클래스 로더 두 개로 읽는다. WAS에 배포한 웹 애플리케이션 두 개와 같은 상황이다.
+// 같은 Counter 를 클래스 로더 두 개로 읽는다(WAS에 배포한 웹 앱 두 개와 같다).
 public class TwoLoaders {
 
     public static void main(String[] args) throws Exception {
         URL[] path = { new File(args[0]).toURI().toURL() };
-        // 부모를 확장 클래스 로더로 두어, 앱 클래스 로더가 Counter 를 먼저 찾지 못하게 한다.
+        // 부모를 확장 클래스 로더로 두어 앱 클래스 로더가 Counter 를 못 찾게 한다.
         ClassLoader ext = ClassLoader.getSystemClassLoader().getParent();
         URLClassLoader loaderA = new URLClassLoader(path, ext);
         URLClassLoader loaderB = new URLClassLoader(path, ext);

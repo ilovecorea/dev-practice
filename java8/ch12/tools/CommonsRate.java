@@ -20,7 +20,10 @@ public final class CommonsRate {
             return false;
         }
         CommonsRate other = (CommonsRate) o;
-        return new EqualsBuilder().append(code, other.code).append(rate, other.rate).isEquals();
+        return new EqualsBuilder()
+                .append(code, other.code)
+                .append(rate, other.rate)
+                .isEquals();
     }
 
     @Override

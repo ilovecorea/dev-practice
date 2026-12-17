@@ -10,7 +10,8 @@ public class RecordDemo {
 
         Account(String no, String owner, long balance) {
             if (balance < 0) {
-                throw new IllegalArgumentException("잔액은 0 이상이어야 합니다: " + balance);
+                throw new IllegalArgumentException(
+                        "잔액은 0 이상이어야 합니다: " + balance);
             }
             this.no = no;
             this.owner = owner;
@@ -42,7 +43,8 @@ public class RecordDemo {
 
         @Override
         public String toString() {
-            return "Account[no=" + no + ", owner=" + owner + ", balance=" + balance + "]";
+            return "Account[no=" + no + ", owner=" + owner
+                    + ", balance=" + balance + "]";
         }
     }
 

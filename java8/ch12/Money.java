@@ -15,7 +15,8 @@ public final class Money {
     // 원 단위 정수 금액. 0이면 새 객체를 만들지 않고 ZERO 를 돌려준다.
     public static Money won(long amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("금액은 0 이상이어야 합니다: " + amount);
+            throw new IllegalArgumentException(
+                    "금액은 0 이상이어야 합니다: " + amount);
         }
         return amount == 0 ? ZERO : new Money(BigDecimal.valueOf(amount));
     }

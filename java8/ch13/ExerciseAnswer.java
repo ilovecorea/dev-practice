@@ -62,7 +62,8 @@ public class ExerciseAnswer {
     }
 
     public static void main(String[] args) throws Exception {
-        // 1. 서비스 객체 하나를 스레드 8개가 함께 호출한다. 합계는 늘 10000 이어야 한다.
+        // 1. 서비스 객체 하나를 스레드 8개가 함께 호출한다.
+        //    합계는 늘 10000 이어야 한다.
         ExecutorService pool = Executors.newFixedThreadPool(8);
         InterestService service = new InterestService();
         long[] amounts = new long[1000];

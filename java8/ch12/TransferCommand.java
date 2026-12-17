@@ -1,4 +1,5 @@
-// 이체 요청 값. 필수 값은 빌더의 생성자로, 선택 값은 메서드로 받고 build 에서 한 번에 검사한다.
+// 이체 요청 값. 필수 값은 빌더의 생성자로, 선택 값은 메서드로 받고
+// build 에서 한 번에 검사한다.
 public final class TransferCommand {
 
     private final String fromAccount;
@@ -15,13 +16,15 @@ public final class TransferCommand {
         this.notifySms = b.notifySms;
     }
 
-    public static Builder builder(String fromAccount, String toAccount, Money amount) {
+    public static Builder builder(String fromAccount, String toAccount,
+            Money amount) {
         return new Builder(fromAccount, toAccount, amount);
     }
 
     @Override
     public String toString() {
-        return fromAccount + " -> " + toAccount + " " + amount + " 메모=" + memo + " 문자=" + notifySms;
+        return fromAccount + " -> " + toAccount + " " + amount
+                + " 메모=" + memo + " 문자=" + notifySms;
     }
 
     public static final class Builder {
@@ -49,10 +52,12 @@ public final class TransferCommand {
 
         public TransferCommand build() {
             if (fromAccount.equals(toAccount)) {
-                throw new IllegalStateException("출금 계좌와 입금 계좌가 같습니다: " + fromAccount);
+                throw new IllegalStateException(
+                        "출금 계좌와 입금 계좌가 같습니다: " + fromAccount);
             }
             if (memo.length() > 20) {
-                throw new IllegalStateException("메모는 20자 이하입니다: " + memo.length());
+                throw new IllegalStateException(
+                        "메모는 20자 이하입니다: " + memo.length());
             }
             return new TransferCommand(this);
         }

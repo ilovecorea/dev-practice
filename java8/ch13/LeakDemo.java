@@ -5,7 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-// 닫지 않은 파일은 GC 뒤 finalize 가 close 를 호출할 때까지 열린 채 남아, 파일 디스크립터가 바닥나면 IOException 이 발생한다.
+// 닫지 않은 파일은 GC 뒤 finalize 가 close 를 호출할 때까지 열린 채 남아,
+// 파일 디스크립터가 바닥나면 IOException 이 발생한다.
 public class LeakDemo {
 
     static String firstLineLeak(Path p) throws IOException {
@@ -15,7 +16,8 @@ public class LeakDemo {
 
     static String firstLine(Path p) throws IOException {
         try (BufferedReader r = new BufferedReader(new FileReader(p.toFile()))) {
-            return r.readLine();                   // 블록을 나갈 때 close 가 호출된다
+            // 블록을 나갈 때 close 가 호출된다
+            return r.readLine();
         }
     }
 
@@ -33,9 +35,11 @@ public class LeakDemo {
                     firstLine(p);
                 }
             }
-            System.out.println((leak ? "닫지 않음" : "try-with-resources") + ": " + i + "번 모두 읽음");
+            System.out.println((leak ? "닫지 않음" : "try-with-resources")
+                    + ": " + i + "번 모두 읽음");
         } catch (IOException e) {
-            System.out.println((leak ? "닫지 않음" : "try-with-resources") + ": " + i + "번째에서 " + e);
+            System.out.println((leak ? "닫지 않음" : "try-with-resources")
+                    + ": " + i + "번째에서 " + e);
         }
     }
 }
