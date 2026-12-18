@@ -1,0 +1,21 @@
+// 계정계, MCI, 채널계 앱을 한 JVM에서 실행하고 정보계 배치를 함께 돌려 1~9편의 시나리오를 확인하는 통합 테스트.
+// Oracle은 Testcontainers로 띄우므로 Docker가 필요하다.
+dependencies {
+    testImplementation project(':core-app')
+    testImplementation project(':mci-app')
+    testImplementation project(':channel-app')
+    testImplementation project(':info-batch')
+    testImplementation 'org.springframework.boot:spring-boot'
+    testImplementation 'org.springframework:spring-jdbc'
+    testImplementation 'tools.jackson.core:jackson-databind'
+    testImplementation 'com.oracle.database.jdbc:ojdbc17'
+    testImplementation 'org.assertj:assertj-core'
+    testImplementation 'org.testcontainers:testcontainers-oracle-free:2.0.5'
+}
+
+tasks.named('test', Test) {
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}

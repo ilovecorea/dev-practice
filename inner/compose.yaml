@@ -1,0 +1,19 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.26.4.0
+    container_name: inner-oracle
+    ports:
+      - "1571:1521"
+    environment:
+      TZ: Asia/Seoul
+    secrets:
+      - oracle_pwd
+    volumes:
+      - inner-oradata:/opt/oracle/oradata
+
+secrets:
+  oracle_pwd:
+    file: ./oracle_pwd.txt
+
+volumes:
+  inner-oradata:

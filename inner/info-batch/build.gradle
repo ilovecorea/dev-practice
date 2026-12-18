@@ -1,0 +1,21 @@
+// 정보계 연계 배치. Spring 없이 JDBC만 쓴다. 실행: java -jar info-batch/build/libs/info-batch-0.1.0.jar <작업> [인자]
+dependencies {
+    implementation 'com.oracle.database.jdbc:ojdbc17'
+}
+
+def libDir = layout.buildDirectory.dir('libs/lib')
+
+tasks.register('copyLibs', Copy) {
+    from configurations.runtimeClasspath
+    into libDir
+}
+
+tasks.named('jar', Jar) {
+    dependsOn 'copyLibs'
+    manifest {
+        attributes(
+            'Main-Class': 'com.example.inner.info.Main',
+            'Class-Path': configurations.runtimeClasspath.collect { 'lib/' + it.name }.join(' ')
+        )
+    }
+}

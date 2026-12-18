@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- build.gradle, settings.gradle 과 같은 구성을 Maven 으로 적은 집계 pom 이다. 두 도구 가운데 하나만 골라 쓴다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 모듈 pom 은 이 pom 을 부모로 삼아 Spring Boot 4.2.0 의 의존성 관리와 플러그인 설정을 물려받는다. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example.inner</groupId>
+    <artifactId>inner-practice</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <java.version>25</java.version>
+    </properties>
+
+    <!-- 실행 jar 는 -exec 를 붙여 따로 만든다. 일반 jar 를 남겨 두어야 integration-test 가 앱 클래스를 의존성으로 쓸 수 있다. -->
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <classifier>exec</classifier>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <modules>
+        <module>core-app</module>
+        <module>mci-app</module>
+        <module>channel-app</module>
+        <module>info-batch</module>
+        <module>integration-test</module>
+    </modules>
+</project>

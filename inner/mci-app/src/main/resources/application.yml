@@ -1,0 +1,21 @@
+server:
+  port: 18080
+spring:
+  application:
+    name: mci-app
+inner:
+  mci:
+    # 받아 주는 채널: 영업점, 인터넷뱅킹, 모바일뱅킹, 콜센터
+    channels: [BR, IB, MB, CC]
+    # 거래 코드 앞 세 글자로 보낼 시스템을 정한다.
+    routes:
+      BAL: core
+      HIS: core
+      TRF: core
+      LON: loan
+    systems:
+      core: http://localhost:18081/tx
+      loan: http://localhost:18082/tx
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{0} - %msg%n"

@@ -1,0 +1,12 @@
+server:
+  port: 18090
+spring:
+  application:
+    name: channel-app
+inner:
+  # 이 앱이 붙이는 채널 구분 코드(인터넷뱅킹)
+  channel: IB
+  mci-url: http://localhost:18080/mci
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{0} - %msg%n"

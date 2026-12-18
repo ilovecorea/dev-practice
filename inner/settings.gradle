@@ -1,0 +1,4 @@
+rootProject.name = 'inner-practice'
+
+// 계정계(core-app), 채널 연계(mci-app), 채널계(channel-app), 정보계 배치(info-batch), 통합 테스트
+include 'core-app', 'mci-app', 'channel-app', 'info-batch', 'integration-test'

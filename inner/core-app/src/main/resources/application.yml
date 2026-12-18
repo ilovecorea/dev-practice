@@ -1,0 +1,16 @@
+server:
+  port: 18081
+spring:
+  application:
+    name: core-app
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1571/FREEPDB1
+    username: core
+    password: core123
+  cache:
+    cache-names: balance
+    caffeine:
+      spec: expireAfterWrite=30s
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level [%thread] %logger{0} - %msg%n"
