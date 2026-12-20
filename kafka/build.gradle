@@ -1,0 +1,36 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.example'
+version = '0.1.0'
+
+// JDK 8로 컴파일하고 실행한다. Gradle 8은 JDK 8에서 실행된다.
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.kafka:kafka-clients:3.9.2'
+    implementation 'ch.qos.logback:logback-classic:1.2.13'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.14.5'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.14.5'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'com.example.kafka.ch01.Main'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

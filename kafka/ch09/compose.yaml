@@ -1,0 +1,41 @@
+# 브로커 2대. kafka9-1 은 컨트롤러를 겸하고, kafka9-2 는 디스크가 64MB뿐이다.
+name: kafka9
+x-env: &env
+  CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+  KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka9-1:9093
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+  KAFKA_LOG_DIRS: /var/lib/kafka/data
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 2
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 2
+  # 보관 정책을 10초마다 확인한다(기본값은 5분). 실습에서 결과를 빨리 보려고 줄였다
+  KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 10000
+  # JMX. 인증이 없으므로 내 컴퓨터에서만 접속하게 연다(아래 ports 의 127.0.0.1)
+  KAFKA_JMX_HOSTNAME: localhost
+
+services:
+  kafka9-1:
+    image: apache/kafka:3.9.2
+    container_name: kafka9-1
+    ports: ["49092:9092", "127.0.0.1:49099:49099"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:19092,HOST://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka9-1:19092,HOST://localhost:49092
+      KAFKA_JMX_PORT: 49099
+  kafka9-2:
+    image: apache/kafka:3.9.2
+    container_name: kafka9-2
+    ports: ["49093:9092", "127.0.0.1:49098:49098"]
+    tmpfs: ["/var/lib/kafka/data:size=64m,mode=1777"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 2
+      KAFKA_PROCESS_ROLES: broker
+      KAFKA_LISTENERS: INTERNAL://:19092,HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka9-2:19092,HOST://localhost:49093
+      KAFKA_JMX_PORT: 49098

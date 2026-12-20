@@ -1,0 +1,47 @@
+# 브로커 3대 실습 클러스터. 세 대 모두 브로커와 컨트롤러를 겸한다.
+name: kafka7
+x-kafka: &kafka
+  image: apache/kafka:3.9.2
+x-env: &env
+  CLUSTER_ID: 4L6g3nShT-eMCtK--X86sw
+  KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+  KAFKA_PROCESS_ROLES: broker,controller
+  KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka7-1:9093,2@kafka7-2:9093,3@kafka7-3:9093
+  KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+  KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+  KAFKA_LISTENERS: INTERNAL://:19092,HOST://:9092,CONTROLLER://:9093
+  KAFKA_LOG_DIRS: /var/lib/kafka/data
+  # 새 토픽과 내부 토픽의 기본 복제 수
+  KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
+  KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
+  # 리더를 자동으로 되돌리지 않게 해 두고 명령으로 되돌린다(기본값은 true)
+  KAFKA_AUTO_LEADER_REBALANCE_ENABLE: "false"
+
+services:
+  kafka7-1:
+    <<: *kafka
+    container_name: kafka7-1
+    ports: ["29092:9092"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 1
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka7-1:19092,HOST://localhost:29092
+  kafka7-2:
+    <<: *kafka
+    container_name: kafka7-2
+    ports: ["29093:9092"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka7-2:19092,HOST://localhost:29093
+  kafka7-3:
+    <<: *kafka
+    container_name: kafka7-3
+    ports: ["29094:9092"]
+    environment:
+      <<: *env
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka7-3:19092,HOST://localhost:29094

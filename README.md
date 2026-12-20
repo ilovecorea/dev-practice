@@ -39,6 +39,8 @@
 | 31 | [`shell/`](shell/) | 셸 스크립트 실습 | Docker. 실습은 `Dockerfile` 로 만든 Rocky Linux 9 컨테이너(bash, ksh93, dash, ShellCheck)에서 진행한다. CI는 이미지 빌드와 스크립트 문법만 확인한다 |
 | 32 | [`python/`](python/) | 파이썬 실습 | Docker. 실습은 `Dockerfile` 로 만든 Rocky Linux 9 컨테이너(Python 3.9)에서 표준 라이브러리만으로 진행한다. 9편은 Oracle Database Free가 필요하다. CI는 이미지 빌드와 파이썬 문법, 10편 테스트만 확인한다 |
 | 33 | [`inner/`](inner/) | 채널계·정보계 연계 실습 | JDK 25, Docker(Oracle Database Free). 통합 테스트는 Testcontainers로 Oracle을 띄운다 |
+| 34 | [`camel/`](camel/) | Apache Camel 실습 | JDK 8. Kafka 예제 `ch07` 을 실행할 때만 Docker가 필요하다 |
+| 35 | [`kafka/`](kafka/) | Kafka 실습 | JDK 8, Docker(Kafka 3.9.2). 테스트는 브로커 없이 실행한다 |
 
 ## 사용 방법
 

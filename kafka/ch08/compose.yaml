@@ -1,0 +1,11 @@
+name: kafka8
+services:
+  kafka8:
+    image: apache/kafka:3.9.2
+    container_name: kafka8
+    ports: ["39092:39092"]
+    env_file: work/passwords.env
+    environment:
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+    volumes: [".:/practice:ro"]
+    command: ["bash", "/practice/start.sh"]
