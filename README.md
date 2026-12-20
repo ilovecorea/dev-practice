@@ -41,6 +41,7 @@
 | 33 | [`inner/`](inner/) | 채널계·정보계 연계 실습 | JDK 25, Docker(Oracle Database Free). 통합 테스트는 Testcontainers로 Oracle을 띄운다 |
 | 34 | [`camel/`](camel/) | Apache Camel 실습 | JDK 8. Kafka 예제 `ch07` 을 실행할 때만 Docker가 필요하다 |
 | 35 | [`kafka/`](kafka/) | Kafka 실습 | JDK 8, Docker(Kafka 3.9.2). 테스트는 브로커 없이 실행한다 |
+| 36 | [`netty/`](netty/) | Netty 실습 | JDK 8. 7편의 인증서를 만들 때 OpenSSL이 필요하다 |
 
 ## 사용 방법
 
