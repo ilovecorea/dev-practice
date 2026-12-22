@@ -1,5 +1,11 @@
+명령 -
+SELECT c.customer_name, a.account_no FROM customer c, account a WHERE a.customer_id(+) = c.customer_id(+)
+오류 보고 -
 SQL 오류: ORA-01468: outer-join된 테이블은 1개만 지정할 수 있습니다
-Help: https://docs.oracle.com/error-help/db/ora-01468/
 
+명령 -
+SELECT c.customer_name, a.account_no, t.txn_id
+  FROM customer c JOIN account a ON a.customer_id = c.customer_id, txn t
+ WHERE t.account_no(+) = a.account_no
+오류 보고 -
 SQL 오류: ORA-25156: 이전 방식의 포괄 조인(+)은 ANSI 조인과 함께 사용할 수 없음
-Help: https://docs.oracle.com/error-help/db/ora-25156/

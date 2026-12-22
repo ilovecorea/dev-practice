@@ -1,4 +1,10 @@
-DROP TABLE IF EXISTS daily_balance PURGE;
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE daily_balance PURGE';
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE != -942 THEN RAISE; END IF;
+END;
+/
 UPDATE account SET balance = balance + 1 WHERE account_no = '110-01-000010';
 CREATE TABLE daily_balance (
   base_date   DATE,

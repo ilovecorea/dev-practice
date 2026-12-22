@@ -4,5 +4,9 @@ CHECKING             1           550010
 SAVING               4          5120000
 TERM                 2          5000000
 
-...
-SQL 오류: ORA-00979: "STATUS"은(는) GROUP BY 절에 나타나거나 집계 함수에서 사용되어야 합니다.
+명령 -
+SELECT product_code, status, COUNT(*) AS cnt
+  FROM account
+ GROUP BY product_code
+오류 보고 -
+SQL 오류: ORA-00979: GROUP BY 표현식이 아닙니다.

@@ -18,7 +18,7 @@ step+ bank/Bank_123 deposit2.sql -
 step bank/Bank_123 merge.sql 18-merge
 step bank/Bank_123 merge_dup.sql 19-merge_dup
 step bank/Bank_123 delete.sql 20-delete
-step bank/Bank_123 insert19.sql 21-insert19
+step bank/Bank_123 insert26.sql 21-insert26
 step bank/Bank_123 update_join.sql 22-update_join
 step bank/Bank_123 returning.sql 23-returning
 step bank/Bank_123 seed.sql -

@@ -1,0 +1,12 @@
+   TXN_ID ACCOUNT_NO          AMOUNT
+_________ ________________ _________
+        1 110-01-000001       100000
+
+USERNAME     PRIVILEGE           SCHEMA
+____________ ___________________ _________
+BANK_READ    SELECT ANY TABLE    BANK
+
+명령 -
+UPDATE bank.txn SET amount = 0
+오류 보고 -
+SQL 오류: ORA-41900: UPDATE 권한이 "BANK"."TXN"에 누락되었습니다.

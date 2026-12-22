@@ -6,8 +6,6 @@ VALUES ('110-01-000010', 'WITHDRAW', -50000, 250000, TIMESTAMP '2026-12-10 11:00
 오류 보고 -
 ORA-02290: 체크 제약조건(BANK.TXN_AMOUNT_CK)이 위배되었습니다
 Rollback
-
-
    BALANCE
 __________
     300000

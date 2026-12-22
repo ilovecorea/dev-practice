@@ -1,10 +1,8 @@
 User BANK이(가) 변경되었습니다.
-
 접속 실패
   USER          = bank
-  URL           = jdbc:oracle:thin:@//localhost:1522/FREEPDB1
-  오류 메시지 = ORA-28000: The account is locked; login denied.
-
+  URL           = jdbc:oracle:thin:@//localhost:1522/ORCLPDB1
+  오류 메시지 = ORA-28000: The account is locked.
    COUNT(*)
 ___________
           1

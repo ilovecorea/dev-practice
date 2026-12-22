@@ -1,8 +1,8 @@
-   RESULT TODAY         
-_________ _____________ 
-        2 2026-12-09    
+명령 -
+SELECT 1 + 1 AS result, TO_CHAR(SYSDATE, 'YYYY-MM-DD') AS today
+오류 보고 -
+SQL 오류: ORA-00923: FROM 키워드가 필요한 위치에 없습니다.
 
-
-   RESULT TODAY         
-_________ _____________ 
-        2 2026-12-09    
+   RESULT TODAY
+_________ _____________
+        2 2026-12-22

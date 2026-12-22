@@ -1,8 +1,9 @@
-   CUSTOMER_ID CUSTOMER_NAME    ACCOUNT_NO       
-______________ ________________ ________________ 
-             1 김하나              110-01-000001    
-             1 김하나              110-01-000003    
+   CUSTOMER_ID CUSTOMER_NAME    ACCOUNT_NO
+______________ ________________ ________________
+             1 김하나              110-01-000001
+             1 김하나              110-01-000003
 
-
-SQL 오류: ORA-00918: CUSTOMER_ID: 모호하게 지정된 열 -  및 에 표시됩니다.
-Help: https://docs.oracle.com/error-help/db/ora-00918/
+명령 -
+SELECT customer_id, customer_name, account_no FROM customer c JOIN account a ON a.customer_id = c.customer_id WHERE c.customer_id = 1
+오류 보고 -
+SQL 오류: ORA-00918: 열의 정의가 애매합니다

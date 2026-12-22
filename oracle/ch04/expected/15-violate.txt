@@ -1,8 +1,35 @@
+명령 -
+INSERT INTO customer (customer_id, customer_name) VALUES (10, '박세나')
+오류 보고 -
 SQL 오류: ORA-32795: generated always ID 열에 삽입할 수 없습니다.
-ORA-00001: 고유한 제약 조건(BANK.ACCOUNT_PK)이 테이블 BANK.ACCOUNT 열(ACCOUNT_NO)에서 위반되었습니다.
-ORA-03301: (ORA-00001 세부정보) 열 값(ACCOUNT_NO:'110-01-000001')이 있는 행이 존재합니다.
+
+명령 -
+INSERT INTO account (account_no, customer_id, product_code) VALUES ('110-01-000001', 1, 'SAVING')
+오류 보고 -
+ORA-00001: 무결성 제약 조건(BANK.ACCOUNT_PK)에 위배됩니다
+
+명령 -
+INSERT INTO account (account_no, product_code) VALUES ('110-01-000003', 'SAVING')
+오류 보고 -
 ORA-01400: NULL을 ("BANK"."ACCOUNT"."CUSTOMER_ID") 안에 삽입할 수 없습니다
+
+명령 -
+INSERT INTO account (account_no, customer_id, product_code) VALUES ('110-01-000003', 99, 'SAVING')
+오류 보고 -
 ORA-02291: 무결성 제약조건(BANK.ACCOUNT_CUSTOMER_FK)이 위배되었습니다- 부모 키가 없습니다
+
+명령 -
+UPDATE account SET balance = -1000 WHERE account_no = '110-01-000001'
+오류 보고 -
 ORA-02290: 체크 제약조건(BANK.ACCOUNT_BALANCE_CK)이 위배되었습니다
+
+명령 -
+UPDATE account SET status = 'STOP' WHERE account_no = '110-01-000001'
+오류 보고 -
 ORA-02290: 체크 제약조건(BANK.ACCOUNT_STATUS_CK)이 위배되었습니다
+
+명령 -
+INSERT INTO txn (account_no, txn_type, amount, balance_after)
+  VALUES ('110-01-000001', 'DEPOSIT', 0, 500000)
+오류 보고 -
 ORA-02290: 체크 제약조건(BANK.TXN_AMOUNT_CK)이 위배되었습니다

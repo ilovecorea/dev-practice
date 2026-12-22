@@ -2,4 +2,4 @@ User BANK이(가) 생성되었습니다.
 
 USERNAME    ACCOUNT_STATUS    DEFAULT_TABLESPACE    EXPIRY_DATE
 ___________ _________________ _____________________ ______________
-BANK        OPEN              USERS                 27/06/07
+BANK        OPEN              USERS                 27/06/20

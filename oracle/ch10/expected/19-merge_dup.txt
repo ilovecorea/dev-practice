@@ -7,6 +7,5 @@ USING (SELECT DATE '2026-12-10' AS base_date, account_no, balance_after AS balan
  WHEN MATCHED THEN
    UPDATE SET d.balance = s.balance
 오류 보고 -
-SQL 오류: ORA-30926: 작업에서 동일한 행(rowid: 'AAAR8/AAAAAAAM+AAB')을 두 번 업데이트하려고 시도했습니다.
-
+SQL 오류: ORA-30926: 원본 테이블의 고정 행 집합을 가져올 수 없습니다
 롤백 완료.

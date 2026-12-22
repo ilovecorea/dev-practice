@@ -4,5 +4,4 @@ UPDATE account
  WHERE status = 'ACTIVE'
 오류 보고 -
 SQL 오류: ORA-01407: NULL로 ("BANK"."ACCOUNT"."INTEREST_RATE")을 업데이트할 수 없습니다
-
 롤백 완료.

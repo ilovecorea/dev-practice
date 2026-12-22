@@ -1,2 +1,4 @@
-SQL 오류: ORA-02000: 누락된 ON or USING 키워드
-Help: https://docs.oracle.com/error-help/db/ora-02000/
+명령 -
+SELECT c.customer_name, a.account_no FROM customer c JOIN account a WHERE a.customer_id = c.customer_id
+오류 보고 -
+SQL 오류: ORA-00905: 누락된 키워드

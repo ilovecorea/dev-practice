@@ -1,16 +1,14 @@
-   TXN_ID MEMO    NVL_MEMO    HAS_MEMO    COAL       
-_________ _______ ___________ ___________ __________ 
-        8 급여      급여          있음          급여         
-       10         (메모 없음)     없음          DEPOSIT    
-       17         (메모 없음)     없음          DEPOSIT    
+   TXN_ID MEMO    NVL_MEMO    HAS_MEMO    COAL
+_________ _______ ___________ ___________ __________
+        8 급여      급여          있음          급여
+       10         (메모 없음)     없음          DEPOSIT
+       17         (메모 없음)     없음          DEPOSIT
 
+   PLUS_NULL    NVL_PLUS
+____________ ___________
+                      10
 
-   PLUS_NULL    NVL_PLUS 
-____________ ___________ 
-                      10 
-
-
-ACCOUNT_NO       STATUS     CLOSED        
-________________ __________ _____________ 
-110-01-000004    DORMANT    해지 전          
-110-01-000005    CLOSED     2026-01-20    
+ACCOUNT_NO       STATUS     CLOSED
+________________ __________ _____________
+110-01-000004    DORMANT    해지 전
+110-01-000005    CLOSED     2026-01-20

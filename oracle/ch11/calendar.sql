@@ -1,12 +1,25 @@
-DROP TABLE IF EXISTS business_calendar PURGE;
-DROP TABLE IF EXISTS holiday PURGE;
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE business_calendar PURGE';
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE != -942 THEN RAISE; END IF;
+END;
+/
+BEGIN
+  EXECUTE IMMEDIATE 'DROP TABLE holiday PURGE';
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE != -942 THEN RAISE; END IF;
+END;
+/
 CREATE TABLE holiday (
   holiday_date  DATE CONSTRAINT holiday_pk PRIMARY KEY,
   holiday_name  VARCHAR2(30 CHAR) NOT NULL
 );
 INSERT INTO holiday (holiday_date, holiday_name)
-VALUES (DATE '2026-12-25', '기독탄신일'),
-       (DATE '2027-01-01', '1월 1일');
+SELECT DATE '2026-12-25', '기독탄신일' FROM dual
+UNION ALL
+SELECT DATE '2027-01-01', '1월 1일' FROM dual;
 CREATE TABLE business_calendar AS
 SELECT d.cal_date,
        d.cal_date - TRUNC(d.cal_date, 'IW') + 1 AS day_no,

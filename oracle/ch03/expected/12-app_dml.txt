@@ -9,7 +9,7 @@ ________________ __________
 명령 -
 DELETE FROM bank.account
 오류 보고 -
-SQL 오류: ORA-41900: DELETE 권한이 "BANK"."ACCOUNT"에 누락되었습니다.
+SQL 오류: ORA-01031: 권한이 불충분합니다
 
 OWNER    TABLE_NAME    PRIVILEGE
 ________ _____________ _____________________

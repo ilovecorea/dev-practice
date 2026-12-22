@@ -1,5 +1,9 @@
+Profile APP_PROFILE이(가) 생성되었습니다.
+
+User BANK_APP이(가) 변경되었습니다.
+
 USERNAME     PROFILE        ACCOUNT_STATUS    EXPIRY_DATE
 ____________ ______________ _________________ ______________
-BANK         DEFAULT        OPEN              27/06/07
+BANK         DEFAULT        OPEN              27/06/20
 BANK_APP     APP_PROFILE    OPEN
-BANK_READ    DEFAULT        OPEN              27/06/07
+BANK_READ    DEFAULT        OPEN              27/06/20

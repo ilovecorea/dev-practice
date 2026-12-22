@@ -1,11 +1,11 @@
-CREATE TABLE IF NOT EXISTS customer (
+CREATE TABLE customer (
   customer_id   NUMBER GENERATED ALWAYS AS IDENTITY,
   customer_name VARCHAR2(50 CHAR) NOT NULL,
   birth_date    DATE,
   created_at    TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
   CONSTRAINT customer_pk PRIMARY KEY (customer_id)
 );
-CREATE TABLE IF NOT EXISTS account (
+CREATE TABLE account (
   account_no    VARCHAR2(20 BYTE),
   customer_id   NUMBER NOT NULL,
   product_code  VARCHAR2(10 BYTE) NOT NULL,
@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS account (
   CONSTRAINT account_balance_ck CHECK (balance >= 0),
   CONSTRAINT account_status_ck CHECK (status IN ('ACTIVE', 'DORMANT', 'CLOSED'))
 );
-CREATE TABLE IF NOT EXISTS txn (
+CREATE TABLE txn (
   txn_id        NUMBER GENERATED ALWAYS AS IDENTITY,
   account_no    VARCHAR2(20 BYTE) NOT NULL,
   txn_type      VARCHAR2(10 BYTE) NOT NULL,

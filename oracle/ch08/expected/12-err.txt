@@ -1,5 +1,14 @@
+명령 -
+SELECT account_no FROM account WHERE (customer_id, status) = (SELECT customer_id FROM customer WHERE customer_id = 1)
+오류 보고 -
 SQL 오류: ORA-00947: 값의 수가 충분하지 않습니다
-...
+
+명령 -
+SELECT account_no FROM account WHERE customer_id IN (SELECT customer_id FROM customer ORDER BY customer_id)
+오류 보고 -
 SQL 오류: ORA-00907: 누락된 우괄호
-...
+
+명령 -
+SELECT account_no, (SELECT txn_id FROM txn t WHERE t.account_no = a.account_no) AS txn_id FROM account a
+오류 보고 -
 SQL 오류: ORA-01427: 단일 행 하위 질의에 2개 이상의 행이 리턴되었습니다.

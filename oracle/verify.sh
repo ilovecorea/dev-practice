@@ -9,7 +9,7 @@ PORT=${ORACLE_PORT:-1522}
 CHAPTERS=("$@")
 [ ${#CHAPTERS[@]} -eq 0 ] && CHAPTERS=(03 04 05 06 07 08 09 10 11)
 
-run() { echo exit | sqlcl -S "$1@//localhost:$PORT/FREEPDB1" @"$2"; }
+run() { echo exit | sqlcl -S "$1@//localhost:$PORT/ORCLPDB1" @"$2"; }
 
 # 글에 실을 때와 같은 규칙으로 출력을 정리한다.
 # 글자 색 코드와 줄 끝 공백을 지우고, 실행 위치가 들어간 줄(파일 @ …)과 오류 도움말 링크 줄을 빼고,
@@ -29,7 +29,7 @@ contains_in_order() {
        END { if (i < n) { print "  글에는 있지만 실행 결과에 없는 줄: " want[i+1]; exit 1 } }' "$1" "$2"
 }
 
-same=0; diffcnt=0; varies=0
+same=0; diffcnt=0; varies=0; only26=0
 for ch in "${CHAPTERS[@]}"; do
   dir="$HERE/ch$ch"
   [ -f "$dir/steps.txt" ] || { echo "ch$ch: steps.txt 없음"; continue; }
@@ -45,6 +45,9 @@ for ch in "${CHAPTERS[@]}"; do
     case "$line" in
       step*)
         set -- $line
+        if grep -q "^ch$ch $4 " "$HERE/only26ai.txt"; then
+          echo "ch$ch $4 26ai 전용(실행 안 함)"; only26=$((only26+1)); continue
+        fi
         run "$2" "$3" 2>&1 | normalize >> acc.txt
         [ "$1" = "step+" ] && continue
         if grep -q "^ch$ch $4 " "$HERE/varies.txt"; then
@@ -65,4 +68,4 @@ for ch in "${CHAPTERS[@]}"; do
   popd > /dev/null
   rm -rf "$work"
 done
-echo "같음 $same건, 다름 $diffcnt건, 비교 생략 $varies건"
+echo "같음 $same건, 다름 $diffcnt건, 비교 생략 $varies건, 26ai 전용 $only26건"

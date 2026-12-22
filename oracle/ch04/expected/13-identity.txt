@@ -1,4 +1,4 @@
 TABLE_NAME    COLUMN_NAME    GENERATION_TYPE    SEQUENCE_NAME
 _____________ ______________ __________________ ________________
-CUSTOMER      CUSTOMER_ID    ALWAYS             ISEQ$$_73473
-TXN           TXN_ID         ALWAYS             ISEQ$$_73478
+CUSTOMER      CUSTOMER_ID    ALWAYS             ISEQ$$_74271
+TXN           TXN_ID         ALWAYS             ISEQ$$_74276

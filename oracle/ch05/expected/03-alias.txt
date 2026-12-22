@@ -1,7 +1,9 @@
+명령 -
+SELECT account_no, balance AS bal FROM account WHERE bal >= 1000000
+오류 보고 -
 SQL 오류: ORA-00904: "BAL": 부적합한 식별자
-Help: https://docs.oracle.com/error-help/db/ora-00904/
 
-ACCOUNT_NO       PRODUCT_CODE           BAL 
-________________ _______________ __________ 
-110-01-000003    TERM               5000000 
-110-01-000001    SAVING             4580000 
+ACCOUNT_NO       PRODUCT_CODE           BAL
+________________ _______________ __________
+110-01-000003    TERM               5000000
+110-01-000001    SAVING             4580000

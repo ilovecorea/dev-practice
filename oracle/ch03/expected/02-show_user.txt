@@ -1,4 +1,4 @@
 접속 실패
   USER          = bank
-  URL           = jdbc:oracle:thin:@//localhost:1522/FREEPDB1
-  오류 메시지 = ORA-01045: Login denied. User BANK does not have CREATE SESSION privilege.
+  URL           = jdbc:oracle:thin:@//localhost:1522/ORCLPDB1
+  오류 메시지 = ORA-01045: user BANK lacks CREATE SESSION privilege; logon denied

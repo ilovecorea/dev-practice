@@ -5,5 +5,10 @@ ________________ ______ __________
 110-01-000006         2    2200000
 110-01-000007         2     135000
 
-...
+명령 -
+SELECT account_no, COUNT(*) AS cnt
+  FROM txn
+ WHERE COUNT(*) >= 2
+ GROUP BY account_no
+오류 보고 -
 SQL 오류: ORA-00934: 그룹 함수는 허가되지 않습니다

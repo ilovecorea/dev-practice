@@ -15,7 +15,6 @@ TERM                            2      1
 
 12개 행이 선택되었습니다.
 
-
 PRODUCT_CODE    STATUS        CNT
 _______________ __________ ______
 CHECKING                        1

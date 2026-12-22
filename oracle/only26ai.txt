@@ -1,0 +1,15 @@
+# 26ai에서만 실행되는 단계. 글의 "버전별 차이" 절에서 26ai 문법을 보여 주는 단계로, 출력은 26ai Free(23.26.4.0)에서 실행한 결과다.
+# 실습 기준인 19c에서는 실행하지 않으므로 verify.sh는 이 단계를 건너뛴다.
+ch03 24-read_txn26 스키마 권한(GRANT … ON SCHEMA)
+ch04 17-bool BOOLEAN 타입
+ch04 18-drop DROP TABLE IF EXISTS
+ch06 15-jto JOIN TO ONE
+ch07 14-v26 GROUP BY 별칭과 위치 번호, GROUP BY ALL
+ch07 16-filter 집계 함수의 FILTER 절
+ch08 11-v26 FROM 절의 VALUES, 중첩 WITH
+ch09 09-qualify QUALIFY 절
+ch09 10-window WINDOW 절, GROUPS, EXCLUDE
+ch10 21-insert26 여러 행 VALUES
+ch10 22-update_join UPDATE와 DELETE의 조인
+ch10 23-returning RETURNING의 OLD와 NEW
+ch11 20-calfn 달력 함수

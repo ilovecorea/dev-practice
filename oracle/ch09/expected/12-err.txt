@@ -1,5 +1,14 @@
+명령 -
+SELECT txn_id, amount FROM txn WHERE ROW_NUMBER() OVER (ORDER BY amount DESC) <= 3
+오류 보고 -
 SQL 오류: ORA-30483: 윈도우 함수를 여기에 사용할 수 없습니다
-...
+
+명령 -
+SELECT txn_id, ROW_NUMBER() OVER () AS rn FROM txn
+오류 보고 -
 SQL 오류: ORA-30485: 윈도우 지정에 ORDER BY 표현식이 없습니다
-...
-SQL 오류: ORA-00979: "AMOUNT"은(는) GROUP BY 절에 나타나거나 집계 함수에서 사용되어야 합니다.
+
+명령 -
+SELECT account_no, SUM(amount) OVER (PARTITION BY account_no) AS total FROM txn GROUP BY account_no
+오류 보고 -
+SQL 오류: ORA-00979: GROUP BY 표현식이 아닙니다.

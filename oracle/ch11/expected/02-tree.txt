@@ -1,4 +1,4 @@
-Table PRODUCT_GROUP이(가) 삭제되었습니다.
+PL/SQL 프로시저가 성공적으로 완료되었습니다.
 
 Table PRODUCT_GROUP이(가) 생성되었습니다.
 

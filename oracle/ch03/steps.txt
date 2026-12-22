@@ -20,6 +20,10 @@ step bank_app/App_123 app_role.sql 14-app_role
 step system/Oracle_123 create_read.sql -
 step bank/Bank_123 create_txn.sql -
 step bank_read/Read_123 read_txn.sql 17-read_txn
+echo "GRANT SELECT ON txn TO bank_read;" > grant_read.sql
+step bank/Bank_123 grant_read.sql -
+echo "SELECT * FROM bank.txn;" > read_txn2.sql
+step bank_read/Read_123 read_txn2.sql 17b-read_txn2
 echo "SELECT * FROM bank.txn;" > app_txn.sql
 step bank_app/App_123 app_txn.sql 18-app_txn
 step system/Oracle_123 q01.sql 19-q01
@@ -33,3 +37,4 @@ echo "ALTER USER bank ACCOUNT UNLOCK;" > unlock_bank.sql
 step system/Oracle_123 unlock_bank.sql -
 printf 'DROP TABLE txn PURGE;\nDROP TABLE account PURGE;\n' > drop_test.sql
 step bank/Bank_123 drop_test.sql 25-drop_test
+step bank_read/Read_123 read_txn26.sql 24-read_txn26

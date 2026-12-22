@@ -3,12 +3,15 @@ ________________ _______________ __________
 110-01-000001    SAVING             4580000
 110-01-000003    TERM               5000000
 
-
    AVG_ACTIVE
 _____________
       2128002
 
-...
+명령 -
+SELECT account_no, balance
+  FROM account
+ WHERE customer_id = (SELECT customer_id FROM customer WHERE birth_date < DATE '1990-01-01')
+오류 보고 -
 SQL 오류: ORA-01427: 단일 행 하위 질의에 2개 이상의 행이 리턴되었습니다.
 
 선택된 행 없음
