@@ -1,6 +1,6 @@
 # Oracle 실습 심화 12편: JDBC 예제
 
-Java 25와 Oracle JDBC 드라이버(`ojdbc17` 23.26.4.0.0)로 1편에서 만든 `oracle-adv` 컨테이너에 접속하는 예제입니다.
+Java 25와 Oracle JDBC 드라이버(`ojdbc17` 23.26.4.0.0)로 1편에서 만든 Oracle Database 19c `oracle-adv` 컨테이너(PDB `ORCLPDB1`)에 접속하는 예제입니다.
 
 ## 준비물
 

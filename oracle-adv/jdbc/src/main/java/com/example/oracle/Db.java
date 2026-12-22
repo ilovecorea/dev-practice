@@ -9,7 +9,7 @@ import java.sql.SQLException;
 /** 실습 계정으로 접속하고, 세션 통계를 읽는 도우미. */
 final class Db {
     // 1편에서 만든 컨테이너의 PDB에 서비스 이름으로 접속한다. 호스트 포트 1523이 컨테이너의 1521로 이어진다.
-    static final String URL = "jdbc:oracle:thin:@//localhost:1523/FREEPDB1";
+    static final String URL = "jdbc:oracle:thin:@//localhost:1523/ORCLPDB1";
     static final String USER = "bank";
     static final String PASSWORD = "Bank_123";
 

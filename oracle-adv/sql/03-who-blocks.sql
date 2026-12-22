@@ -1,5 +1,5 @@
 -- 잠금을 기다리는 세션과, 그 세션을 막고 있는 세션을 찾는다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 set linesize 200 pagesize 100
 col username for a8
 col event for a32

@@ -15,7 +15,7 @@
   </properties>
 
   <dependencies>
-    <!-- Java 17 이상용 Oracle JDBC 드라이버. 버전 번호는 데이터베이스 릴리스(23.26.4)와 맞춘다. -->
+    <!-- Java 17 이상용 Oracle JDBC 드라이버. JDK 25는 23.x 드라이버만 지원하고, 23.x 드라이버는 19c 데이터베이스에도 접속한다. -->
     <dependency>
       <groupId>com.oracle.database.jdbc</groupId>
       <artifactId>ojdbc17</artifactId>

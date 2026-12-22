@@ -1,5 +1,5 @@
 -- 원본 스키마(bank)와 이행한 스키마(bank_new)를 객체, 건수, 금액, 행 해시, 행 차이, ID 열 다음 값, 권한으로 비교한다. sysdba로 실행한다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 set linesize 200
 col owner format a9
 col object_type format a12

@@ -1,5 +1,5 @@
 -- 외래 키 실습에서 세션 B를 막고 있는 세션과, 두 세션의 TX 잠금과 TM 잠금을 테이블 이름과 함께 본다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 set linesize 200 pagesize 100
 col event for a30
 col object_name for a10

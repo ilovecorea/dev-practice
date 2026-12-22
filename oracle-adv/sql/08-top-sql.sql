@@ -1,5 +1,5 @@
 -- 공유 풀의 SQL 가운데 실행 시간 합계가 큰 순서로 다섯 개를 본다(SYS로 실행).
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 set linesize 200 pagesize 100
 col sql_text format a45
 select sql_id, executions execs,

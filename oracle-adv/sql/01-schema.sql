@@ -1,20 +1,20 @@
--- FREEPDB1에 실습 계정 bank 와 고객, 계좌, 거래 테이블을 만든다.
-alter session set container = FREEPDB1;
-create user if not exists bank identified by "Bank_123" default tablespace users quota unlimited on users;
+-- ORCLPDB1에 실습 계정 bank 와 고객, 계좌, 거래 테이블을 만든다.
+alter session set container = ORCLPDB1;
+create user bank identified by "Bank_123" default tablespace users quota unlimited on users;
 grant create session, create table, create sequence, create procedure to bank;
 grant select on v_$mystat to bank;
 grant select on v_$statname to bank;
 grant select on v_$process to bank;
 grant select on v_$session to bank;
 
-create table if not exists bank.customer (
+create table bank.customer (
   customer_id   number generated always as identity,
   customer_name varchar2(50 char) not null,
   birth_date    date,
   created_at    timestamp default systimestamp not null,
   constraint customer_pk primary key (customer_id)
 );
-create table if not exists bank.account (
+create table bank.account (
   account_no    varchar2(20 byte),
   customer_id   number not null,
   product_code  varchar2(10 byte) not null,
@@ -28,7 +28,7 @@ create table if not exists bank.account (
   constraint account_balance_ck check (balance >= 0),
   constraint account_status_ck check (status in ('ACTIVE', 'DORMANT', 'CLOSED'))
 );
-create table if not exists bank.txn (
+create table bank.txn (
   txn_id        number generated always as identity,
   account_no    varchar2(20 byte) not null,
   txn_type      varchar2(10 byte) not null,

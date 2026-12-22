@@ -3,7 +3,7 @@ set timing on
 declare
   v_sum number;
 begin
-  for i in 1 .. 3000 loop
+  for i in 1 .. 15000 loop
     execute immediate
       'select /* slow-sql */ sum(amount) from txn where account_no = :1'
       into v_sum using '110-' || lpad(mod(i, 1000) + 1, 6, '0');

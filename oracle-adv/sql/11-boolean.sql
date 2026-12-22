@@ -1,4 +1,4 @@
--- BOOLEAN을 돌려주는 PL/SQL 함수를 만들고, SQL 문에서 바로 부를 수 있는지 본다.
+-- BOOLEAN을 반환하는 PL/SQL 함수를 만들고, SQL 문의 SELECT 목록과 WHERE 절에서 호출할 수 있는지 본다.
 create or replace function is_active(p_account_no varchar2) return boolean is
   v_status account.status%type;
 begin

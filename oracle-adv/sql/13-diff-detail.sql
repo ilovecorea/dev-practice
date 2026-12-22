@@ -1,5 +1,5 @@
 -- 원본과 대상에서 값이 다른 행을 찾아, 어느 쪽에만 있는 행인지 함께 출력한다. sysdba로 실행한다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 set linesize 200
 col side format a8
 col account_no format a12

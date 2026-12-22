@@ -2,7 +2,7 @@
 set linesize 200
 col username for a8
 col kill_command for a60
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 select s.sid, s.serial#, s.username, s.status,
        'alter system kill session ''' || s.sid || ',' || s.serial# || ''' immediate;' kill_command
   from v$session s
