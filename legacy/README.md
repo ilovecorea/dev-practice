@@ -5,7 +5,8 @@ Java 8, Spring 4.3, iBATIS 2.3으로 만든 작은 수신 업무 레거시 프�
 ## 준비물
 
 - JDK 8(레거시 프로젝트 실행용)과 JDK 25
-- Docker(Docker Compose 포함). 실습 DB로 Oracle Database Free를 띄웁니다.
+- Docker(Docker Compose 포함). 실습 DB로 Oracle Database 19c Enterprise Edition(19.19.0.0.0)을 띄웁니다.
+- 19c 이미지 `oracle/database:19.3.0-ee`. 이 이미지는 공개 레지스트리에 없으므로, [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install)의 방법으로 설치 파일을 받아 직접 빌드합니다. 설치 파일의 라이선스(Oracle Technology Network License Agreement)는 개발, 시험, 시제품 제작, 시연 용도의 사용만 허용하고 제3자 배포를 금지하므로, 빌드한 이미지는 실습하는 컴퓨터에서만 씁니다.
 - Maven과 Gradle은 설치하지 않아도 됩니다. Maven Wrapper(`mvnw`)는 Maven 3.10.2를, Gradle Wrapper(`gradlew`)는 Gradle 9.9.3을 내려받습니다.
 
 명령의 `$(/usr/libexec/java_home -v 25)` 는 macOS에서 JDK 경로를 찾는 명령입니다. 다른 운영체제에서는 JDK 설치 경로로 바꿉니다.
@@ -18,14 +19,16 @@ Java 8, Spring 4.3, iBATIS 2.3으로 만든 작은 수신 업무 레거시 프�
 
 ## 실습 DB
 
-DB가 준비되면 로그에 `DATABASE IS READY TO USE!` 가 나옵니다. 이 줄이 나온 뒤 사용자, 테이블, 데이터를 만듭니다.
+처음 시작하면 시작 스크립트가 CDB `ORCLCDB` 와 PDB `ORCLPDB1` 을 만드느라 실습 환경에서 약 8분이 걸렸습니다. DB가 준비되면 로그에 `DATABASE IS READY TO USE!` 가 나옵니다. 이 줄이 나온 뒤 사용자, 테이블, 데이터를 만듭니다. `compose.yaml` 은 다른 실습 DB와 함께 실행해도 메모리가 부족하지 않도록 SGA를 2048MB, PGA를 512MB로 지정하고, 컨테이너 안의 SQL*Plus가 한글을 UTF-8로 주고받도록 `NLS_LANG` 을 지정합니다.
+
+1521 포트를 다른 프로그램이 쓰고 있으면 `ORACLE_PORT=1601 docker compose up -d` 처럼 Mac 쪽 포트를 바꿔 시작합니다. 이때 애플리케이션은 `-Ddb.url=jdbc:oracle:thin:@//localhost:1601/ORCLPDB1` 로 접속 주소를 넘겨 실행합니다. `docker exec` 명령은 컨테이너 안의 1521 포트로 접속하므로 바꾸지 않습니다.
 
 ```bash
 docker compose up -d
 docker compose logs oracle | grep READY
 docker exec -i legacy-oracle sqlplus -s / as sysdba < db/01_create_user.sql
-docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/FREEPDB1 < db/02_schema.sql
-docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/FREEPDB1 < db/03_data.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/ORCLPDB1 < db/02_schema.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 legacy-oracle sqlplus -s legacy/legacy123@//localhost:1521/ORCLPDB1 < db/03_data.sql
 ```
 
 ## 단계별 폴더
