@@ -88,7 +88,7 @@ public class ClosingDemo {
     private static DataSource pooledDataSource() throws Exception {
         PoolDataSource pool = PoolDataSourceFactory.getPoolDataSource();
         pool.setConnectionFactoryClassName("oracle.jdbc.pool.OracleDataSource");
-        pool.setURL(System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1"));
+        pool.setURL(System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1"));
         pool.setUser(System.getenv().getOrDefault("DB_USER", "deposit"));
         pool.setPassword(System.getenv().getOrDefault("DB_PASSWORD", "deposit123"));
         pool.setInitialPoolSize(2);

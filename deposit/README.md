@@ -1,10 +1,11 @@
 # deposit: 코어뱅킹 수신 업무 실습
 
-작은 수신 계정계(계좌 개설, 입출금과 취소, 이자 계산과 결산, 정기예금과 정기적금, 이자 과세, 계좌 제한, 일마감)를 Java 25와 Oracle Database Free로 만드는 실습 코드입니다.
+작은 수신 계정계(계좌 개설, 입출금과 취소, 이자 계산과 결산, 정기예금과 정기적금, 이자 과세, 계좌 제한, 일마감)를 Java 25와 Oracle Database 19c Enterprise Edition(19.19.0.0.0)으로 만드는 실습 코드입니다.
 
 ## 준비물
 
-- Docker(Oracle Database Free 컨테이너 실행)
+- Docker(Oracle Database 19c 컨테이너 실행)
+- 직접 빌드한 19c 이미지 `oracle/database:19.3.0-ee`(빌드 방법은 [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install). 라이선스 조건상 이미지는 배포하지 않습니다)
 - JDK 25
 - `openssl`(암호화 키 생성)
 
@@ -14,19 +15,20 @@
 # 1. Oracle 관리자 비밀번호 파일(원하는 값으로 바꿉니다)
 (umask 077; printf '%s' 'Secret_456' > oracle_pwd.txt)
 
-# 2. 데이터베이스 시작
+# 2. 데이터베이스 시작(처음 실행하면 데이터베이스를 만드느라 약 7분 걸립니다)
 docker compose up -d
+until docker logs deposit-oracle 2>&1 | grep -q 'DATABASE IS READY TO USE!'; do sleep 5; done
 
 # 3. 실습 사용자 만들기와 편별 테이블 만들기(db/ 폴더의 파일 번호 순서대로)
 docker exec -i deposit-oracle sqlplus -s / as sysdba < db/01_create_user.sql
-docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 deposit-oracle sqlplus -s deposit/deposit123@//localhost:1521/FREEPDB1 < db/02_create_account_tables.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 deposit-oracle sqlplus -s deposit/deposit123@//localhost:1521/ORCLPDB1 < db/02_create_account_tables.sql
 
 # 4. 주민등록번호 암호화 키 파일(처음 한 번)과 환경 변수
 (umask 077; printf 'RN_ENC_KEY=%s\nRN_MAC_KEY=%s\n' "$(openssl rand -base64 32)" "$(openssl rand -base64 32)" > keys.env)
 set -a; source ./keys.env; set +a
 ```
 
-접속 정보는 환경 변수 `DB_URL`, `DB_USER`, `DB_PASSWORD` 로 바꿀 수 있습니다. 기본값은 `jdbc:oracle:thin:@//localhost:1521/FREEPDB1`, `deposit`, `deposit123` 입니다.
+접속 정보는 환경 변수 `DB_URL`, `DB_USER`, `DB_PASSWORD` 로 바꿀 수 있습니다. 기본값은 `jdbc:oracle:thin:@//localhost:1521/ORCLPDB1`, `deposit`, `deposit123` 입니다.
 
 ## 빌드
 

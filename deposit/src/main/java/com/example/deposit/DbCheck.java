@@ -8,7 +8,7 @@ import java.sql.Statement;
 public class DbCheck {
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "deposit");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "deposit123");
 
