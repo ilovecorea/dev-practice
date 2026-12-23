@@ -49,9 +49,11 @@ final class LogMinerCdc {
             List<String[]> changes = new ArrayList<>();
             try (PreparedStatement ps = cdc.prepareStatement("""
                     SELECT scn, operation, sql_redo FROM v$logmnr_contents
-                     WHERE src_con_name = 'FREEPDB1' AND seg_owner = 'CORE' AND table_name = 'TX_HIST'
-                       AND operation IN ('INSERT', 'UPDATE', 'DELETE')""");
-                 ResultSet rs = ps.executeQuery()) {
+                     WHERE src_con_name = ? AND seg_owner = 'CORE' AND table_name = 'TX_HIST'
+                       AND operation IN ('INSERT', 'UPDATE', 'DELETE')""")) {
+                // 원장 테이블이 있는 PDB 이름(19c 는 ORCLPDB1). CDB 에서 읽으므로 다른 PDB 의 변경을 거른다.
+                ps.setString(1, Db.pdb());
+                ResultSet rs = ps.executeQuery();
                 while (rs.next()) {
                     String op = rs.getString(2);
                     Matcher m = ("INSERT".equals(op) ? INSERT_KEY : KEY).matcher(rs.getString(3));

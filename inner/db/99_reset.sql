@@ -1,5 +1,5 @@
 -- 실습 데이터를 처음 상태로 되돌린다. sysdba 로 실행한다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 delete from info.dw_tx;
 delete from info.dw_account;
 delete from info.load_log;

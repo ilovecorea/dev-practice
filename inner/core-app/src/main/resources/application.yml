@@ -4,7 +4,7 @@ spring:
   application:
     name: core-app
   datasource:
-    url: jdbc:oracle:thin:@localhost:1571/FREEPDB1
+    url: jdbc:oracle:thin:@localhost:1571/ORCLPDB1
     username: core
     password: core123
   cache:

@@ -1,6 +1,6 @@
 -- 실습 사용자를 만든다. sysdba 로 CDB 에 접속해 실행한다.
 -- core: 계정계 원장, info: 정보계, replica: 조회 전용 DB 역할, c##cdc: 로그 기반 변경 데이터 캡처(7편)
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 
 create user core identified by core123 quota unlimited on users;
 grant create session, create table, create sequence, create view, create procedure to core;

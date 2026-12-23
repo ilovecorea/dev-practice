@@ -1,5 +1,5 @@
 -- 9편 실습에서 바꾼 컬럼 길이를 처음대로 되돌린다. sysdba 로 실행한다.
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 delete from info.dw_account where acct_no = '11000000000006';
 delete from core.account where acct_no = '11000000000006';
 commit;

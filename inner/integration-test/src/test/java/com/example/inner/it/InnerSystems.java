@@ -28,7 +28,14 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * 통합 테스트가 함께 쓰는 실행 환경. 처음 쓸 때 한 번만 시작한다.
- * Oracle 컨테이너를 ARCHIVELOG 모드로 바꾼 뒤 db 폴더의 SQL을 README와 같은 순서로 실행하고,
+ * DB 는 두 방식 가운데 하나로 준비한다.
+ * <ul>
+ * <li>환경 변수 ORACLE_URL 이 있으면 이미 떠 있는 로컬 Oracle 19c 컨테이너(기본 inner-oracle, ORACLE_CONTAINER 로 바꾼다)에 접속한다.
+ *     실습 사용자를 지우고 db 폴더의 SQL 로 다시 만든다. 예: ORACLE_URL=jdbc:oracle:thin:@localhost:1571/ORCLPDB1</li>
+ * <li>없으면 Testcontainers 로 Oracle AI Database 26ai Free 컨테이너를 띄우고 ARCHIVELOG 모드로 바꾼다.
+ *     19c 이미지는 직접 빌드해야 해서 공개 저장소의 CI 는 이 방식으로 실행한다.</li>
+ * </ul>
+ * 어느 방식이든 db 폴더의 SQL을 README와 같은 순서로 실행하고,
  * 계정계 앱 세 벌(기본, 조회 전용 DB, 캐시), MCI 앱, 채널계 앱을 같은 JVM에서 서로 다른 포트로 실행한다.
  * 계정계 앱의 시각은 2026-12-17 10:00 으로 고정한다.
  */
@@ -37,9 +44,17 @@ final class InnerSystems {
     record Response(int status, JsonNode body) {
     }
 
-    static final OracleContainer ORACLE =
-            new OracleContainer("gvenzl/oracle-free:23.26.4-slim-faststart")
-                    .withStartupTimeout(Duration.ofMinutes(3));
+    /** 로컬 19c 에 접속할 JDBC 주소. 없으면 Testcontainers 를 쓴다. */
+    private static final String LOCAL_URL = System.getenv("ORACLE_URL");
+    private static final String LOCAL_CONTAINER = System.getenv().getOrDefault("ORACLE_CONTAINER", "inner-oracle");
+
+    static final OracleContainer ORACLE = LOCAL_URL == null
+            ? new OracleContainer("gvenzl/oracle-free:23.26.4-slim-faststart").withStartupTimeout(Duration.ofMinutes(3))
+            : null;
+
+    private static final String JDBC_URL;
+    /** 원장 테이블이 있는 PDB 의 서비스 이름. 19c 는 ORCLPDB1, 26ai Free 는 FREEPDB1. */
+    private static final String PDB;
 
     static final String CORE;
     static final String CORE_REPLICA;
@@ -51,13 +66,29 @@ final class InnerSystems {
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
     static {
-        ORACLE.start();
+        if (ORACLE == null) {
+            JDBC_URL = LOCAL_URL;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("@(?://)?([^/]+)/(.+)$").matcher(LOCAL_URL);
+            if (!m.find()) {
+                throw new IllegalStateException("ORACLE_URL 은 jdbc:oracle:thin:@호스트:포트/서비스 꼴이어야 합니다: " + LOCAL_URL);
+            }
+            PDB = m.group(2).toUpperCase();
+            System.setProperty("inner.db.host", m.group(1));
+            System.setProperty("inner.db.pdb", PDB);
+            System.setProperty("inner.db.cdb", System.getenv().getOrDefault("ORACLE_CDB", "ORCLCDB"));
+        } else {
+            ORACLE.start();
+            JDBC_URL = ORACLE.getJdbcUrl();
+            PDB = "FREEPDB1";
+            System.setProperty("inner.db.host", ORACLE.getHost() + ":" + ORACLE.getOraclePort());
+            System.setProperty("inner.db.pdb", PDB);
+            System.setProperty("inner.db.cdb", "FREE");
+        }
         try {
             prepareDb();
         } catch (Exception e) {
             throw new IllegalStateException("DB 준비 실패", e);
         }
-        System.setProperty("inner.db.host", ORACLE.getHost() + ":" + ORACLE.getOraclePort());
         int core = freePort();
         int replica = freePort();
         int cache = freePort();
@@ -69,7 +100,7 @@ final class InnerSystems {
         MCI = "http://localhost:" + mci;
         CHANNEL = "http://localhost:" + channel;
         // 앱마다 jar 에 같은 경로의 application.yml 이 들어 있어, 한 JVM에서는 설정 파일을 읽지 않게 하고 값을 인자로 넘긴다.
-        String db = "--spring.datasource.url=" + ORACLE.getJdbcUrl();
+        String db = "--spring.datasource.url=" + JDBC_URL;
         startCore(core, db);
         startCore(replica, db, "--inner.read.source=replica");
         startCore(cache, db, "--inner.read.cache=true", "--inner.read.evict-on-write=false");
@@ -110,9 +141,16 @@ final class InnerSystems {
 
     /** README 의 DB 준비 단계를 컨테이너 안의 sqlplus 로 그대로 실행한다. */
     private static void prepareDb() throws Exception {
-        exec("sqlplus -s / as sysdba <<'EOF'\nshutdown immediate\nstartup mount\nalter database archivelog;\nalter database open;\n"
-                + "alter pluggable database all open;\nEOF");
-        ORACLE.copyFileToContainer(MountableFile.forHostPath("../db"), "/tmp/db");
+        if (ORACLE == null) {
+            // 로컬 19c 는 compose 의 ENABLE_ARCHIVELOG 로 이미 ARCHIVELOG 모드다. 앞선 실행이 남긴 사용자를 지우고 처음부터 만든다.
+            exec("sqlplus -s / as sysdba < /tmp/db/00_drop_users.sql", true);
+        } else {
+            exec("sqlplus -s / as sysdba <<'EOF'\nshutdown immediate\nstartup mount\nalter database archivelog;\nalter database open;\n"
+                    + "alter pluggable database all open;\nEOF");
+            ORACLE.copyFileToContainer(MountableFile.forHostPath("../db"), "/tmp/db-src");
+            // db 폴더의 SQL 은 19c 의 PDB 이름(ORCLPDB1)으로 적혀 있다. 26ai Free 에서는 FREEPDB1 로 바꿔 /tmp/db 에 둔다.
+            exec("mkdir -p /tmp/db && for f in /tmp/db-src/*.sql; do sed 's/ORCLPDB1/FREEPDB1/g' \"$f\" > /tmp/db/${f##*/}; done");
+        }
         exec("sqlplus -s / as sysdba < /tmp/db/01_create_users.sql");
         sql("core/core123", "02_core.sql", "03_core_data.sql");
         sql("info/info123", "04_info.sql");
@@ -120,20 +158,60 @@ final class InnerSystems {
         sql("replica/replica123", "06_replica.sql");
         // 테스트에서는 조회 전용 DB 를 손으로 새로 고친다. 20초마다 도는 작업은 멈춘다.
         // 작업은 만들자마자 한 번 실행된다. 실행 중에 멈추면 ORA-27478 이 나므로 force 로 멈춘다.
-        exec("echo \"exec dbms_scheduler.disable('REFRESH_REPLICA', force => true)\" | sqlplus -s replica/replica123@localhost:1521/FREEPDB1");
+        exec("echo \"exec dbms_scheduler.disable('REFRESH_REPLICA', force => true)\" | sqlplus -s replica/replica123@localhost:1521/" + PDB);
     }
 
     static void sql(String user, String... files) throws Exception {
         for (String f : files) {
-            exec("NLS_LANG=AMERICAN_AMERICA.AL32UTF8 sqlplus -s " + user + "@localhost:1521/FREEPDB1 < /tmp/db/" + f);
+            exec("NLS_LANG=AMERICAN_AMERICA.AL32UTF8 sqlplus -s " + user + "@localhost:1521/" + PDB + " < /tmp/db/" + f);
         }
     }
 
     private static void exec(String script) throws IOException, InterruptedException {
-        Container.ExecResult r = ORACLE.execInContainer("bash", "-c", script);
-        String out = r.getStdout() + r.getStderr();
-        if (r.getExitCode() != 0 || out.contains("ORA-") || out.contains("SP2-")) {
+        exec(script, false);
+    }
+
+    /**
+     * 컨테이너 안에서 bash 스크립트를 실행한다. 로컬 19c 방식이면 docker exec 로 실행하고,
+     * 처음 부를 때 db 폴더를 컨테이너의 /tmp/db 로 복사한다. allowOra 가 true 이면 ORA- 메시지가 있어도 실패로 보지 않는다.
+     */
+    private static void exec(String script, boolean allowOra) throws IOException, InterruptedException {
+        int code;
+        String out;
+        if (ORACLE == null) {
+            copyDbToLocal();
+            Process p = new ProcessBuilder("docker", "exec", "-i", LOCAL_CONTAINER, "bash", "-c", script)
+                    .redirectErrorStream(true).start();
+            p.getOutputStream().close();
+            out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            code = p.waitFor();
+        } else {
+            Container.ExecResult r = ORACLE.execInContainer("bash", "-c", script);
+            out = r.getStdout() + r.getStderr();
+            code = r.getExitCode();
+        }
+        if (code != 0 || (!allowOra && out.contains("ORA-")) || out.contains("SP2-")) {
             throw new IllegalStateException("실행 실패: " + script + "\n" + out);
+        }
+    }
+
+    private static boolean dbCopied;
+
+    private static void copyDbToLocal() throws IOException, InterruptedException {
+        if (dbCopied) {
+            return;
+        }
+        dbCopied = true;
+        run("docker", "exec", "-u", "0", LOCAL_CONTAINER, "rm", "-rf", "/tmp/db");
+        run("docker", "cp", "../db", LOCAL_CONTAINER + ":/tmp/db");
+        run("docker", "exec", "-u", "0", LOCAL_CONTAINER, "chmod", "-R", "a+rX", "/tmp/db");
+    }
+
+    private static void run(String... cmd) throws IOException, InterruptedException {
+        Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+        String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        if (p.waitFor() != 0) {
+            throw new IllegalStateException("실행 실패: " + String.join(" ", cmd) + "\n" + out);
         }
     }
 
@@ -143,7 +221,7 @@ final class InnerSystems {
     static JdbcClient db(String user, String password) {
         return CLIENTS.computeIfAbsent(user, u -> {
             try {
-                Connection c = DriverManager.getConnection(ORACLE.getJdbcUrl(), u, password);
+                Connection c = DriverManager.getConnection(JDBC_URL, u, password);
                 return JdbcClient.create(new SingleConnectionDataSource(c, true));
             } catch (SQLException e) {
                 throw new IllegalStateException(e);
@@ -152,7 +230,7 @@ final class InnerSystems {
     }
 
     static Connection connect(String user, String password) throws SQLException {
-        return DriverManager.getConnection(ORACLE.getJdbcUrl(), user, password);
+        return DriverManager.getConnection(JDBC_URL, user, password);
     }
 
     static Response post(String url, Object body, String... headers) {

@@ -1,4 +1,5 @@
--- 9편. 원장 account 테이블의 컬럼 정의가 account_mv 와 달라지면 새로 고칠 때 ORA-32435 가 난다.
+-- 9편. 원장 account 의 컬럼을 늘린 뒤 account_mv 의 컬럼 길이를 넘는 값이 들어오면,
+-- 새로 고칠 때 ORA-12008 과 ORA-12899 가 발생한다. 26ai 에서는 컬럼 정의만 달라도 ORA-32435 가 발생한다.
 -- 바뀐 원장 컬럼에 맞춰 구체화된 뷰를 지우고 다시 만든다. replica 사용자로 실행한다.
 drop materialized view account_mv;
 create materialized view account_mv
