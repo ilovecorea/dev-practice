@@ -17,7 +17,8 @@
 ## 준비물
 
 - JDK 25
-- Docker(Oracle AI Database 26ai Free 이미지를 받습니다)
+- Docker
+- Oracle Database 19c Enterprise Edition 이미지 `oracle/database:19.3.0-ee`. 설치 파일을 받아 직접 빌드한 이미지를 씁니다. 빌드 방법은 [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install)에 있습니다. 설치 파일의 라이선스(Oracle Technology Network License Agreement)에 따라 이 이미지는 개발, 시험, 시제품 제작, 시연에만 쓰고 다른 사람에게 배포하지 않습니다.
 
 ## DB 준비
 
@@ -31,7 +32,7 @@
 docker compose up -d
 ```
 
-로그에 `READY` 가 나오면 준비가 끝난 것입니다.
+처음 시작하면 빈 볼륨에 데이터베이스(CDB `ORCLCDB`, PDB `ORCLPDB1`)를 만드느라 약 7분 걸립니다. 다른 실습 DB와 함께 실행할 수 있게 `compose.yaml` 에서 SGA를 2048MB, PGA를 512MB로 지정했습니다. 로그에 `DATABASE IS READY TO USE!` 가 나오면 준비가 끝난 것입니다.
 
 ```bash
 docker compose logs oracle | grep READY
@@ -45,10 +46,12 @@ docker exec -i rule-oracle sqlplus -s / as sysdba < db/01_create_user.sql
 
 나머지 SQL 파일은 번호 순서대로 `rulebook` 계정으로 실행합니다. 이름에 `query` 가 들어간 파일은 결과를 조회하는 SQL이므로 건너뛰어도 됩니다. 이름에 `reset` 이나 `drop` 이 들어간 파일은 그 편의 테이블, 데이터, 계정을 지웁니다. 그래서 그 편을 처음부터 다시 실습할 때만 실행합니다.
 
+`compose.yaml` 의 `NLS_LANG` 은 컨테이너 안의 SQL*Plus가 SQL 파일의 한글을 UTF-8로 보내게 합니다. 빼면 한글이 깨진 채로 저장됩니다.
+
 `19`, `22`, `23` 번은 `01` 번처럼 `/ as sysdba` 로 실행합니다. 파일마다 맨 위 주석에 쓰는 편과 실행 계정이 적혀 있습니다.
 
 ```bash
-docker exec -i rule-oracle sqlplus -s rulebook/rulebook123@localhost:1521/FREEPDB1 < db/02_reg_tables.sql
+docker exec -i rule-oracle sqlplus -s rulebook/rulebook123@localhost:1521/ORCLPDB1 < db/02_reg_tables.sql
 ```
 
 `rulebook123` 은 `db/01_create_user.sql` 에서 정한 실습용 비밀번호입니다.
@@ -76,7 +79,7 @@ Gradle과 Maven 설정이 함께 들어 있습니다. 둘 가운데 하나만 �
 
 | 순번 | 이름 | 뜻 | 기본값 |
 | --- | --- | --- | --- |
-| 1 | `DB_URL` | JDBC 주소 | `jdbc:oracle:thin:@//localhost:1521/FREEPDB1` |
+| 1 | `DB_URL` | JDBC 주소 | `jdbc:oracle:thin:@//localhost:1521/ORCLPDB1` |
 | 2 | `DB_USER` | DB 사용자 | `rulebook` |
 | 3 | `DB_PASSWORD` | DB 비밀번호 | `rulebook123` |
 | 4 | `RN_ENC_KEY` | 실명번호를 암호화하는 키(2편, 3편) | 없음 |

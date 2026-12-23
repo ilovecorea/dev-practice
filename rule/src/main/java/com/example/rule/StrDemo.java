@@ -16,7 +16,7 @@ import java.time.LocalDate;
  *
  * <p>실행: {@code ./gradlew -q str}. 먼저 4편의 {@code db/12_ctr.sql}, {@code db/13_ctr_data.sql} 과 5편의 {@code db/17_str.sql}, {@code db/18_str_data.sql} 을 실행해 둔다. 다시 실행하려면 {@code db/21_reset_str.sql} 로 지운 뒤 17번부터 다시 실행한다.
  *
- * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
+ * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
  */
 public class StrDemo {
 
@@ -33,7 +33,7 @@ public class StrDemo {
             """;
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "rulebook");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "rulebook123");
         LocalDate baseDate = LocalDate.of(2026, 12, 9);

@@ -18,7 +18,7 @@ import java.util.Map;
  *
  * <p>실행: {@code ./gradlew -q cdd}. 먼저 2편의 {@code db/04_realname.sql}, {@code db/05_realname_data.sql} 과 3편의 {@code db/08_cdd.sql}, {@code db/09_cdd_data.sql} 을 실행해 둔다. 다시 실행하려면 {@code db/11_reset_cdd.sql} 로 이 프로그램에서 만든 데이터를 지운다.
  *
- * <p>환경 변수: {@code RN_ENC_KEY}, {@code RN_HASH_KEY}(둘 다 필수. 실습에서는 {@code openssl rand -base64 32} 로 만든다), {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}). DB 계정은 rulebook으로 고정한다.
+ * <p>환경 변수: {@code RN_ENC_KEY}, {@code RN_HASH_KEY}(둘 다 필수. 실습에서는 {@code openssl rand -base64 32} 로 만든다), {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}). DB 계정은 rulebook으로 고정한다.
  */
 public class CddDemo {
 
@@ -26,7 +26,7 @@ public class CddDemo {
     private static final LocalDate BASE_DATE = LocalDate.of(2026, 12, 9);
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String encKey = System.getenv("RN_ENC_KEY");
         String hashKey = System.getenv("RN_HASH_KEY");
         if (encKey == null || hashKey == null) {

@@ -15,7 +15,7 @@ import java.sql.SQLException;
  *
  * <p>실행: {@code ./gradlew -q dormant}. 먼저 {@code db/32_protection.sql}, {@code db/33_protection_data.sql} 을 실행해 둔다. 다시 실행하려면 {@code db/35_reset_protection.sql} 로 지운 뒤 32번부터 다시 실행한다.
  *
- * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
+ * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
  */
 public class DormantDemo {
 
@@ -46,7 +46,7 @@ public class DormantDemo {
             """;
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "rulebook");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "rulebook123");
 

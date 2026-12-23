@@ -13,12 +13,12 @@ import java.time.LocalDate;
  *
  * <p>실행: {@code ./gradlew -q run}. 먼저 {@code db/01_create_user.sql} 부터 {@code db/03_reg_data.sql} 까지 실행해 둔다.
  *
- * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
+ * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
  */
 public class CtrThresholdCheck {
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "rulebook");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "rulebook123");
 

@@ -17,7 +17,7 @@ import java.time.LocalDate;
  *
  * <p>실행: {@code ./gradlew -q ctr}(거래일 2026-12-08). 다른 거래일은 {@code ./gradlew -q ctr -PtxDate=2026-12-04} 처럼 넘긴다. 먼저 1편의 {@code db/02_reg_tables.sql}, {@code db/03_reg_data.sql} 과 4편의 {@code db/12_ctr.sql}, {@code db/13_ctr_data.sql} 을 실행해 둔다.
  *
- * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
+ * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
  */
 public class CtrBatch {
 
@@ -41,7 +41,7 @@ public class CtrBatch {
             """;
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "rulebook");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "rulebook123");
         LocalDate txDate = args.length > 0 ? LocalDate.parse(args[0]) : LocalDate.of(2026, 12, 8);

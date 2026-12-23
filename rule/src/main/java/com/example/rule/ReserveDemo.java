@@ -15,7 +15,7 @@ import java.time.LocalDate;
  *
  * <p>실행: {@code ./gradlew -q reserve}. 먼저 {@code db/36_savings_bank.sql}, {@code db/37_savings_bank_data.sql} 을 실행해 둔다.
  *
- * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/FREEPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
+ * <p>환경 변수: {@code DB_URL}(기본값 {@code jdbc:oracle:thin:@//localhost:1521/ORCLPDB1}), {@code DB_USER}(기본값 rulebook), {@code DB_PASSWORD}(기본값은 실습용 비밀번호).
  */
 public class ReserveDemo {
 
@@ -37,7 +37,7 @@ public class ReserveDemo {
             """;
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1521/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "rulebook");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "rulebook123");
         try (Connection conn = DriverManager.getConnection(url, user, password)) {
