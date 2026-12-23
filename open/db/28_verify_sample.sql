@@ -1,9 +1,9 @@
 -- 업무 검증용 표본: 계좌를 무작위로 뽑아 이전 시스템과 새 시스템의 값을 나란히 보여 준다. TOBE로 접속해 실행한다.
--- SEED를 고정하면 같은 데이터에서 매번 같은 계좌가 뽑힌다.
+-- SEED를 고정하면 같은 DB에서는 매번 같은 계좌가 뽑힌다.
 SET LINESIZE 150 PAGESIZE 100 TAB OFF
 COLUMN acct_no   FORMAT A14
-COLUMN asis_nm   FORMAT A8
-COLUMN tobe_nm   FORMAT A8
+COLUMN asis_nm   FORMAT A10
+COLUMN tobe_nm   FORMAT A10
 COLUMN asis_prd  FORMAT A4
 COLUMN tobe_prd  FORMAT A9
 COLUMN asis_st   FORMAT A3

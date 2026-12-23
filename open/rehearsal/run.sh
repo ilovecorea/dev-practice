@@ -21,7 +21,7 @@ step() {
     echo "UPDATE rehearsal_log SET ended_at = SYSTIMESTAMP WHERE run_tag = '$RUN' AND step_no = $no;"
     echo "COMMIT;"
     echo "EXIT"
-  } | docker exec -i open-oracle sqlplus -s tobe/tobe123@FREEPDB1 > "rehearsal/logs/$RUN-$no.log" 2>&1
+  } | docker exec -i open-oracle sqlplus -s tobe/tobe123@ORCLPDB1 > "rehearsal/logs/$RUN-$no.log" 2>&1
   if [ $? -ne 0 ]; then
     echo "실패 (rehearsal/logs/$RUN-$no.log)"
     exit 1
@@ -29,7 +29,7 @@ step() {
   echo "완료"
 }
 
-docker exec -i open-oracle sqlplus -s tobe/tobe123@FREEPDB1 > /dev/null <<SQL
+docker exec -i open-oracle sqlplus -s tobe/tobe123@ORCLPDB1 > /dev/null <<SQL
 DELETE FROM rehearsal_log WHERE run_tag = '$RUN';
 COMMIT;
 SQL

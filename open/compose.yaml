@@ -1,20 +1,25 @@
 services:
   oracle:
-    image: container-registry.oracle.com/database/free:23.26.4.0
+    image: oracle/database:19.3.0-ee
     container_name: open-oracle
     ports:
-      - "1521:1521"
+      - "${ORACLE_PORT:-1521}:1521"
     environment:
       TZ: Asia/Seoul
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_CHARACTERSET: AL32UTF8
       NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+      INIT_SGA_SIZE: "2048"
+      INIT_PGA_SIZE: "512"
     secrets:
       - oracle_pwd
     volumes:
-      - open-oradata:/opt/oracle/oradata
+      - open-oradata-19c:/opt/oracle/oradata
 
 secrets:
   oracle_pwd:
     file: ./oracle_pwd.txt
 
 volumes:
-  open-oradata:
+  open-oradata-19c:

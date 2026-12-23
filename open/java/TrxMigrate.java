@@ -11,7 +11,7 @@ public class TrxMigrate {
     public static void main(String[] args) throws SQLException {
         int batchSize = Integer.parseInt(args[0]);
         long limit = args.length > 1 ? Long.parseLong(args[1]) : Long.MAX_VALUE;
-        String url = "jdbc:oracle:thin:@localhost:1521/FREEPDB1";
+        String url = "jdbc:oracle:thin:@localhost:1521/ORCLPDB1";
         String select = "SELECT account_no, seq, transacted_at, type, amount, balance_after, cancelled FROM v_trx_src";
         String insert = "INSERT INTO account_transaction (account_no, seq, transacted_at, type, amount, balance_after, cancelled)"
                 + " VALUES (?, ?, ?, ?, ?, ?, ?)";

@@ -1,5 +1,5 @@
--- FREEPDB1에 이전 시스템 스키마 ASIS와 새 시스템 스키마 TOBE를 만든다. SYS로 접속해 실행한다.
-ALTER SESSION SET CONTAINER = FREEPDB1;
+-- ORCLPDB1에 이전 시스템 스키마 ASIS와 새 시스템 스키마 TOBE를 만든다. SYS로 접속해 실행한다.
+ALTER SESSION SET CONTAINER = ORCLPDB1;
 
 CREATE USER asis IDENTIFIED BY "asis123"
   DEFAULT TABLESPACE users

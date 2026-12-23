@@ -17,9 +17,11 @@ CREATE OR REPLACE PROCEDURE p_daily_recon (p_day IN DATE) IS
   v_start  NUMBER; v_now    NUMBER;
   v_acct   NUMBER; v_diff   NUMBER;
   PROCEDURE put (p_no NUMBER, p_item VARCHAR2, p_v1 NUMBER, p_v2 NUMBER, p_ok BOOLEAN) IS
+    -- 19c의 SQL 문에는 BOOLEAN 값을 쓸 수 없으므로, 결과를 PL/SQL 변수에 먼저 담는다.
+    v_result VARCHAR2(4) := CASE WHEN p_ok THEN 'PASS' ELSE 'FAIL' END;
   BEGIN
     INSERT INTO recon_result (base_date, check_no, check_item, val1, val2, result)
-    VALUES (p_day, p_no, p_item, p_v1, p_v2, CASE WHEN p_ok THEN 'PASS' ELSE 'FAIL' END);
+    VALUES (p_day, p_no, p_item, p_v1, p_v2, v_result);
   END;
 BEGIN
   DELETE FROM recon_result WHERE base_date = p_day;
@@ -54,7 +56,7 @@ BEGIN
     job_name        => 'DAILY_RECON_JOB',
     job_type        => 'PLSQL_BLOCK',
     job_action      => 'BEGIN p_daily_recon(TRUNC(SYSDATE)); END;',
-    -- 시간대를 지정하지 않으면 스케줄러의 기본 시간대(이 이미지는 PST8PDT)로 실행된다.
+    -- 시간대를 지정하지 않으면 스케줄러의 기본 시간대(19c 실습 컨테이너의 PDB는 Etc/GMT)로 실행된다.
     start_date      => TO_TIMESTAMP_TZ(TO_CHAR(SYSDATE, 'YYYY-MM-DD') || ' 20:00:00 Asia/Seoul',
                                        'YYYY-MM-DD HH24:MI:SS TZR'),
     repeat_interval => 'FREQ=DAILY;BYHOUR=20;BYMINUTE=0;BYSECOND=0',

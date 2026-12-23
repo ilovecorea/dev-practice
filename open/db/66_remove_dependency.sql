@@ -52,9 +52,11 @@ CREATE OR REPLACE PROCEDURE p_daily_recon (p_day IN DATE) IS
   v_start  NUMBER; v_now    NUMBER;
   v_acct   NUMBER; v_diff   NUMBER;
   PROCEDURE put (p_no NUMBER, p_item VARCHAR2, p_v1 NUMBER, p_v2 NUMBER, p_ok BOOLEAN) IS
+    -- 19c의 SQL 문에는 BOOLEAN 값을 쓸 수 없으므로, 결과를 PL/SQL 변수에 먼저 담는다.
+    v_result VARCHAR2(4) := CASE WHEN p_ok THEN 'PASS' ELSE 'FAIL' END;
   BEGIN
     INSERT INTO recon_result (base_date, check_no, check_item, val1, val2, result)
-    VALUES (p_day, p_no, p_item, p_v1, p_v2, CASE WHEN p_ok THEN 'PASS' ELSE 'FAIL' END);
+    VALUES (p_day, p_no, p_item, p_v1, p_v2, v_result);
   END;
 BEGIN
   DELETE FROM recon_result WHERE base_date = p_day;
