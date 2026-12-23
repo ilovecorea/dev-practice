@@ -41,7 +41,7 @@ public class BusinessDay {
                 .orElseThrow(() -> new IllegalStateException("영업일 달력에 다음 영업일이 없습니다: " + date));
     }
 
-    /** 채널의 거래 시간 규칙을 검사한다. 거래할 수 없으면 오류 코드를, 거래할 수 있으면 빈 값을 돌려준다. */
+    /** 채널의 거래 시간 규칙을 검사한다. 거래할 수 없으면 오류를, 거래할 수 있으면 빈 값을 돌려준다. */
     public Optional<BizException> checkTime(String channel, LocalDateTime now) {
         record Rule(String openHm, String closeHm, String holidayOpen) {
         }

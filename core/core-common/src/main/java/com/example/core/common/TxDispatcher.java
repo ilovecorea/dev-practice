@@ -1,11 +1,13 @@
 package com.example.core.common;
 
+import java.sql.SQLException;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Optional;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -167,12 +169,16 @@ public class TxDispatcher {
         return response;
     }
 
-    /** 시스템 오류를 예외 종류로 나눈다. Spring이 Oracle 오류 번호를 바꿔 준 예외 종류를 쓴다. */
+    /** 잠금 대기 시간 초과의 Oracle 오류 번호. 19c는 ORA-30006, 26ai는 ORA-00054를 돌려준다. */
+    private static final Set<Integer> LOCK_TIMEOUT_CODES = Set.of(54, 30006);
+
+    /** 시스템 오류를 예외 종류와 Oracle 오류 번호로 나눈다. */
     private static ErrorCode systemErrorCode(RuntimeException e) {
         if (e instanceof QueryTimeoutException) {
             return ErrorCode.S002;
         }
-        if (e instanceof PessimisticLockingFailureException) {
+        if (e instanceof PessimisticLockingFailureException
+                || e.getCause() instanceof SQLException sql && LOCK_TIMEOUT_CODES.contains(sql.getErrorCode())) {
             return ErrorCode.S003;
         }
         return ErrorCode.S001;

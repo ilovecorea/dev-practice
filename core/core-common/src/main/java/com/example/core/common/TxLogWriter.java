@@ -23,7 +23,7 @@ public class TxLogWriter {
         this.newTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    /** 지금 트랜잭션 안에서 기록한다. 거래가 롤백되면 로그도 함께 롤백된다. */
+    /** 진행 중인 트랜잭션 안에서 기록한다. 거래가 롤백되면 로그도 함께 롤백된다. */
     public void writeInCurrentTx(TxContext tx, Map<String, Object> body, TxResponse res, long elapsedMs) {
         insert(tx, body, res, elapsedMs);
     }

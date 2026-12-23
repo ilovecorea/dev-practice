@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** 현재 시각. core.now 를 주면 그 시각에 고정한다(실습과 시험용). */
+/** 현재 시각. core.now 를 주면 그 시각에 고정한다(실습과 테스트용). */
 @Configuration
 public class ClockConfig {
 
