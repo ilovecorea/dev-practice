@@ -1,12 +1,13 @@
 # Java 서비스 트러블슈팅 실습
 
-장애를 일부러 일으키는 Spring Boot 4.2 앱과, 장애를 재현하고 스레드 덤프, 힙 덤프, GC 로그, 패킷, Pinpoint 기록을 모으는 스크립트다. 앱은 Docker로 띄우고, 대외 기관 역할을 하는 가격 서버(`price-server/`)와 Oracle Database Free를 함께 띄운다.
+장애를 일부러 일으키는 Spring Boot 4.2 앱과, 장애를 재현하고 스레드 덤프, 힙 덤프, GC 로그, 패킷, Pinpoint 기록을 모으는 스크립트다. 앱은 Docker로 띄우고, 대외 기관 역할을 하는 가격 서버(`price-server/`)와 Oracle Database 19c를 함께 띄운다.
 
 이 앱은 실습용이다. 장애를 일으키는 API(`/fault/*`)가 열려 있으므로 운영 환경에 그대로 쓰지 않는다.
 
 ## 준비물
 
 - JDK 25. 빌드 도구는 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받는다.
+- 8편 이후의 Oracle 실습에는 직접 빌드한 Oracle Database 19c 이미지 `oracle/database:19.3.0-ee` 가 필요하다. 이 이미지는 배포할 수 없으므로 [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install)의 방법으로 각자 빌드한다.
 - Docker와 Docker Compose
 - `curl`, `python3`
 
@@ -35,7 +36,16 @@ mkdir -p build/libs && cp target/trouble-practice-0.1.0.jar build/libs/
 | 4 | Pinpoint 서버 | `cd pinpoint && docker compose up -d` |
 
 - 앱은 `localhost:8090`, 가격 서버는 `localhost:9090`, Oracle은 `localhost:1531`, Pinpoint 웹은 `localhost:18088` 에서 열린다.
-- Oracle의 실습 테이블은 처음 한 번 만든다: `docker exec -i trouble-oracle sqlplus -s bank/bank@FREEPDB1 < db/setup.sql`, 같은 방법으로 `db/apm.sql`
+- Oracle 컨테이너를 처음 띄우면 데이터베이스(SID `ORCLCDB`, PDB `ORCLPDB1`)를 만드느라 7분 안팎이 걸린다. `docker logs trouble-oracle` 에 `DATABASE IS READY TO USE!` 가 나오면 준비가 끝난 것이다. 메모리는 SGA 2048MB, PGA 512MB로 정했고, 컨테이너는 4GB로 제한했다.
+- 준비가 끝나면 실습 사용자와 테이블을 한 번 만든다. `setup.sql` 은 거래 내역 1,200만 건을 넣으며 1분 안팎이 걸린다.
+
+  ```bash
+  docker exec -i trouble-oracle sqlplus -s / as sysdba < db/user.sql
+  docker exec -i trouble-oracle sqlplus -s bank/bank@ORCLPDB1 < db/setup.sql
+  docker exec -i trouble-oracle sqlplus -s bank/bank@ORCLPDB1 < db/apm.sql
+  ```
+
+- `SYS`, `SYSTEM` 의 비밀번호는 `compose.yaml` 의 `ORACLE_PWD` 값(`oracle`)이다. 실습용 값이므로 다른 곳에 쓰지 않는다.
 - Pinpoint를 쓰려면 Pinpoint 서버를 먼저 띄우고, 웹에서 서비스 `trouble-practice` 를 만든 뒤 3번으로 앱을 띄운다.
 
 ## 폴더

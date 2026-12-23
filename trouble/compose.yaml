@@ -30,16 +30,24 @@ services:
     ports:
       - "9090:9090"
   oracle:
-    image: gvenzl/oracle-free:23.26.4-slim-faststart
+    image: oracle/database:19.3.0-ee
     container_name: trouble-oracle
     profiles: ["oracle"]
     environment:
       TZ: Asia/Seoul
-      ORACLE_PASSWORD: oracle
-      APP_USER: bank
-      APP_USER_PASSWORD: bank
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_PWD: oracle
+      ORACLE_CHARACTERSET: AL32UTF8
+      NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+      INIT_SGA_SIZE: "2048"
+      INIT_PGA_SIZE: "512"
     ports:
       - "1531:1521"
     volumes:
+      - trouble-oradata-19c:/opt/oracle/oradata
       - ./db:/db
-    mem_limit: 2g
+    mem_limit: 4g
+
+volumes:
+  trouble-oradata-19c:

@@ -25,7 +25,7 @@ slowsql)  # 8편: 일자별 거래 합계 20건을 동시에 보낸 뒤, 고친 
   done ;;
 lock)  # 8편: SQL*Plus 세션이 110-1 행을 20초 동안 잠근 사이 출금 3건을 보낸다
   (printf "UPDATE account SET balance = balance - 1000 WHERE account_no = '110-1';\n"; sleep 20; printf "ROLLBACK;\nEXIT\n") \
-    | docker exec -i trouble-oracle sqlplus -s bank/bank@FREEPDB1 > /dev/null 2>&1 &
+    | docker exec -i trouble-oracle sqlplus -s bank/bank@ORCLPDB1 > /dev/null 2>&1 &
   sleep 2
   for i in 1 2 3; do
     curl -s -m 90 -o /dev/null -w "withdraw $i %{http_code} %{time_total}\n" -X POST \

@@ -1,5 +1,5 @@
 -- BANK 사용자 세션이 무엇을 기다리는지 본다. SYSTEM으로 실행한다.
--- docker exec -i trouble-oracle sqlplus -s system/oracle@FREEPDB1 < db/sessions.sql
+-- docker exec -i trouble-oracle sqlplus -s system/oracle@ORCLPDB1 < db/sessions.sql
 SET LINESIZE 200 PAGESIZE 100
 COLUMN program FORMAT A28
 COLUMN event FORMAT A30
