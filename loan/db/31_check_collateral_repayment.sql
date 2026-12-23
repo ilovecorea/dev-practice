@@ -8,4 +8,4 @@ SELECT c.loan_no, c.account_no, c.status AS collateral, a.status AS loan, a.bala
   FROM loan_collateral c
   JOIN loan_account a ON a.loan_no = c.loan_no
   JOIN loan_schedule s ON s.loan_no = c.loan_no AND s.seq = 1
- WHERE c.loan_no = 'L2026121500011';
+ WHERE c.loan_no = 'L2026122300011';

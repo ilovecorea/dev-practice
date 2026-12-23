@@ -1,11 +1,13 @@
 package com.example.it;
 
+import java.io.File;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.SecureRandom;
@@ -30,8 +32,15 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * 통합 테스트가 함께 쓰는 실행 환경.
- * Oracle 컨테이너 하나에 수신(DEPOSIT), 여신(LOAN), 고객 원장(CUST) 사용자를 만들고,
+ * Oracle DB 하나에 수신(DEPOSIT), 여신(LOAN), 고객 원장(CUST) 사용자를 만들고,
  * 세 앱을 같은 JVM에서 서로 다른 포트로 실행한다. 처음 쓸 때 한 번만 시작한다.
+ * DB 는 두 방식 가운데 하나로 준비한다.
+ * <ul>
+ * <li>환경 변수 ORACLE_URL 이 있으면 이미 떠 있는 로컬 Oracle 19c 컨테이너(기본 loan-oracle, ORACLE_CONTAINER 로 바꾼다)에 접속한다.
+ *     실습용 DB 사용자를 지우고 db 폴더의 SQL 로 다시 만든다. 예: ORACLE_URL=jdbc:oracle:thin:@//localhost:1561/ORCLPDB1</li>
+ * <li>없으면 Testcontainers 로 Oracle AI Database 26ai Free 컨테이너를 띄운다.
+ *     19c 이미지는 직접 빌드해야 해서 공개 저장소의 CI 는 이 방식으로 실행한다.</li>
+ * </ul>
  */
 final class LoanSystems {
 
@@ -39,9 +48,15 @@ final class LoanSystems {
     record Response(int status, JsonNode body) {
     }
 
-    static final OracleContainer ORACLE =
-            new OracleContainer("gvenzl/oracle-free:23.26.4-slim-faststart")
-                    .withStartupTimeout(Duration.ofMinutes(3));
+    /** 로컬 19c 에 접속할 JDBC 주소. 없으면 Testcontainers 를 쓴다. */
+    private static final String LOCAL_URL = System.getenv("ORACLE_URL");
+    private static final String LOCAL_CONTAINER = System.getenv().getOrDefault("ORACLE_CONTAINER", "loan-oracle");
+
+    static final OracleContainer ORACLE = LOCAL_URL == null
+            ? new OracleContainer("gvenzl/oracle-free:23.26.4-slim-faststart").withStartupTimeout(Duration.ofMinutes(3))
+            : null;
+
+    private static final String JDBC_URL;
 
     static final String DEPOSIT;
     static final String LOAN;
@@ -51,10 +66,15 @@ final class LoanSystems {
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
 
     static {
-        ORACLE.start();
+        if (ORACLE == null) {
+            JDBC_URL = LOCAL_URL;
+        } else {
+            ORACLE.start();
+            JDBC_URL = ORACLE.getJdbcUrl();
+        }
         try {
             createSchema();
-        } catch (IOException | SQLException e) {
+        } catch (IOException | SQLException | InterruptedException e) {
             throw new IllegalStateException("스키마 생성 실패", e);
         }
         int depositPort = freePort();
@@ -83,7 +103,7 @@ final class LoanSystems {
                 "--spring.config.name=integration-test-none",
                 "--spring.main.banner-mode=off",
                 "--server.port=" + port,
-                "--spring.datasource.url=" + ORACLE.getJdbcUrl(),
+                "--spring.datasource.url=" + JDBC_URL,
                 "--spring.datasource.username=" + user,
                 "--spring.datasource.password=" + password,
                 "--spring.http.clients.connect-timeout=2s",
@@ -108,9 +128,18 @@ final class LoanSystems {
     }
 
     /** db 폴더의 테이블 생성 SQL을 1~7편에서 실행한 순서대로 실행한다. 확인용 조회 SQL과 데이터 적재 SQL은 뺀다. */
-    private static void createSchema() throws IOException, SQLException {
-        run("system", ORACLE.getPassword(), "01_create_user.sql", "04_create_deposit_user.sql",
-                "17_create_customer_user.sql");
+    private static void createSchema() throws IOException, SQLException, InterruptedException {
+        if (ORACLE == null) {
+            // 로컬 19c: 앞선 실행이나 실습이 남긴 사용자를 지우고, README 와 같이 컨테이너 안의 sqlplus 로 사용자를 만든다.
+            sysdba("00_drop_users.sql", true);
+            for (String f : List.of("01_create_user.sql", "04_create_deposit_user.sql", "17_create_customer_user.sql")) {
+                sysdba(f, false);
+            }
+        } else {
+            // Testcontainers: JDBC 주소가 PDB(FREEPDB1)를 가리키므로 ALTER SESSION 줄을 빼고 SYSTEM 으로 실행한다.
+            run("system", ORACLE.getPassword(), "01_create_user.sql", "04_create_deposit_user.sql",
+                    "17_create_customer_user.sql");
+        }
         run("loan", "loan123", "02_create_loan_tables.sql", "06_create_repayment_table.sql",
                 "10_create_collateral_table.sql", "14_create_setoff_tables.sql",
                 "22_create_customer_change_tables.sql", "29_create_transfer_outbox_tables.sql",
@@ -121,8 +150,24 @@ final class LoanSystems {
         run("cust", "cust123", "18_create_customer_tables.sql");
     }
 
+    /**
+     * 로컬 19c 컨테이너 안의 sqlplus 로 db 폴더의 SQL 파일을 sysdba 로 실행한다.
+     * allowOra 가 true 이면 ORA- 메시지가 있어도 실패로 보지 않는다(없는 사용자를 지울 때의 ORA-01918).
+     */
+    private static void sysdba(String file, boolean allowOra) throws IOException, InterruptedException {
+        Process p = new ProcessBuilder("docker", "exec", "-i", LOCAL_CONTAINER, "sqlplus", "-s", "/", "as", "sysdba")
+                .redirectInput(new File("../db/" + file))
+                .redirectErrorStream(true)
+                .start();
+        String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        int code = p.waitFor();
+        if (code != 0 || (!allowOra && out.contains("ORA-")) || out.contains("SP2-")) {
+            throw new IllegalStateException("실행 실패: " + file + "\n" + out);
+        }
+    }
+
     private static void run(String user, String password, String... files) throws IOException, SQLException {
-        try (Connection conn = DriverManager.getConnection(ORACLE.getJdbcUrl(), user, password);
+        try (Connection conn = DriverManager.getConnection(JDBC_URL, user, password);
              Statement st = conn.createStatement()) {
             for (String file : files) {
                 for (String sql : statements(Path.of("..", "db", file))) {
@@ -154,11 +199,11 @@ final class LoanSystems {
 
     /** 앱과 같은 사용자로 DB를 직접 조회할 때 쓴다. */
     static JdbcClient db(String user, String password) {
-        return JdbcClient.create(new SingleConnectionDataSource(ORACLE.getJdbcUrl(), user, password, true));
+        return JdbcClient.create(new SingleConnectionDataSource(JDBC_URL, user, password, true));
     }
 
     static Connection connect(String user, String password) throws SQLException {
-        return DriverManager.getConnection(ORACLE.getJdbcUrl(), user, password);
+        return DriverManager.getConnection(JDBC_URL, user, password);
     }
 
     static Response get(String url) {

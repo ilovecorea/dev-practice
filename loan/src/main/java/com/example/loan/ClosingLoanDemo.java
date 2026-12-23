@@ -9,7 +9,7 @@ import java.time.LocalDate;
 public class ClosingLoanDemo {
 
     public static void main(String[] args) throws Exception {
-        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1561/FREEPDB1");
+        String url = System.getenv().getOrDefault("DB_URL", "jdbc:oracle:thin:@//localhost:1561/ORCLPDB1");
         String user = System.getenv().getOrDefault("DB_USER", "loan");
         String password = System.getenv().getOrDefault("DB_PASSWORD", "loan123");
 

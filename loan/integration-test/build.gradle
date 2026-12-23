@@ -1,5 +1,6 @@
 // 수신, 여신, 고객 원장 앱을 한 JVM에서 실행하고 연동 시나리오를 확인하는 통합 테스트.
-// Oracle은 Testcontainers로 띄우므로 Docker가 필요하다.
+// 환경 변수 ORACLE_URL 이 있으면 로컬 Oracle 19c 컨테이너에 접속하고, 없으면 Testcontainers로 Oracle을 띄운다.
+// 어느 방식이든 Docker가 필요하다.
 plugins {
     id 'java'
 }
@@ -32,6 +33,8 @@ dependencies {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    // DB 준비 방식이 바뀌면 이전 결과를 쓰지 않고 테스트를 다시 실행한다.
+    inputs.property('oracleUrl', providers.environmentVariable('ORACLE_URL').orElse(''))
     testLogging {
         events 'passed', 'skipped', 'failed'
         exceptionFormat 'full'

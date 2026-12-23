@@ -8,7 +8,7 @@ spring:
       connect-timeout: 2s
       read-timeout: 5s
   datasource:
-    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1561/FREEPDB1}
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1561/ORCLPDB1}
     username: ${DB_USER:cust}
     password: ${DB_PASSWORD:cust123}
 deposit:
