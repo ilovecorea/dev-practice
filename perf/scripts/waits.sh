@@ -6,7 +6,7 @@ while true; do
   echo "== $(date +%T)"
   docker exec -i perf-oracle sqlplus -s / as sysdba <<'SQL'
 set lines 200 pages 0 feedback off
-alter session set container = FREEPDB1;
+alter session set container = ORCLPDB1;
 SELECT DECODE(state, 'WAITING', event, 'ON CPU') || ' ' || COUNT(*)
 FROM v$session
 WHERE username = 'PERF' AND status = 'ACTIVE'

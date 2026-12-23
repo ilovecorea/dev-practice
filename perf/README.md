@@ -1,13 +1,14 @@
 # 성능 테스트와 튜닝 실습
 
-계좌 잔액 조회, 거래 내역 조회, 이체 API를 가진 작은 Spring Boot 앱(Spring Boot 4.2, Java 25)과 Oracle Database Free를 Docker로 띄우고, nGrinder로 부하를 걸어 TPS와 응답 시간을 확인하는 실습 코드다. 자원 지표를 기록하는 스크립트, JDBC와 배치 측정 프로그램, 용량 산정과 최종 테스트 스크립트가 함께 들어 있다.
+계좌 잔액 조회, 거래 내역 조회, 이체 API를 가진 작은 Spring Boot 앱(Spring Boot 4.2, Java 25)과 Oracle Database 19c Enterprise Edition을 Docker로 띄우고, nGrinder로 부하를 걸어 TPS와 응답 시간을 확인하는 실습 코드다. 자원 지표를 기록하는 스크립트, JDBC와 배치 측정 프로그램, 용량 산정과 최종 테스트 스크립트가 함께 들어 있다.
 
 이 구성은 실습용이다. DB 사용자 비밀번호, nGrinder와 Pinpoint의 관리자 비밀번호는 공개된 값이므로 운영 환경에 그대로 쓰지 않는다.
 
 ## 준비물
 
 - JDK 25. 빌드 도구는 포함된 Wrapper(`./gradlew`, `./mvnw`)가 내려받는다.
-- Docker와 Docker Compose. Oracle은 CPU 2개, 메모리 3GB로 제한해 띄우므로 Docker에 메모리를 6GB 이상 준다.
+- Docker와 Docker Compose. Oracle은 CPU 2개, 메모리 4GB로 제한해 띄우므로 Docker에 메모리를 7GB 이상 준다.
+- Oracle Database 19c 컨테이너 이미지 `oracle/database:19.3.0-ee`. Oracle이 배포하지 않으므로 Oracle의 [docker-images](https://github.com/oracle/docker-images) 저장소로 직접 빌드한다. 빌드 방법은 [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install)에 있다. 이 이미지는 OTN 라이선스에 따라 개발, 시험, 시제품 제작, 시연 용도로만 쓴다.
 - `curl`, `python3`(테스트 결과를 읽는 스크립트에서 쓴다)
 
 ## 빌드
@@ -42,9 +43,9 @@ DB를 띄우고 실습 사용자와 계좌 10만 개를 만든다.
 
 ```bash
 docker compose up -d oracle
-docker compose ps        # perf-oracle 이 healthy 가 될 때까지 기다린다
+docker compose ps        # perf-oracle 이 healthy 가 될 때까지 기다린다(처음에는 DB를 만드느라 약 7분 걸린다)
 docker exec -i perf-oracle sqlplus -s / as sysdba < db/01_create_user.sql
-docker exec -i perf-oracle sqlplus -s perf/perf123@//localhost:1521/FREEPDB1 < db/02_schema.sql
+docker exec -i perf-oracle sqlplus -s perf/perf123@//localhost:1521/ORCLPDB1 < db/02_schema.sql
 ```
 
 앱을 띄우고 한 번씩 호출해 본다.

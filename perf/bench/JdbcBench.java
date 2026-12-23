@@ -11,7 +11,7 @@ import java.util.*;
 //   insert <배치 크기> <커밋 주기> <건수>  bench_log에 <건수>를 넣는다. 배치 크기 1은 한 건씩 실행한다
 //   literal <건수> / bind <건수>        잔액 조회 SQL을 리터럴 값 또는 바인드 변수로 <건수>번 실행한다
 public class JdbcBench {
-    static final String URL = "jdbc:oracle:thin:@//oracle:1521/FREEPDB1";
+    static final String URL = "jdbc:oracle:thin:@//oracle:1521/ORCLPDB1";
     static final String[] STATS = {"SQL*Net roundtrips to/from client", "user commits", "parse count (hard)",
             "parse count (total)", "redo size", "CPU used by this session"};
 

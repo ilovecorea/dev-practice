@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicLong;
 //                                    멈출 건수를 주면 그만큼 처리한 뒤 일부러 실패한다(재시작 실습)
 //   sql                              UPDATE 한 문장과 INSERT 한 문장으로 처리한다
 public class InterestBatch {
-    static final String URL = "jdbc:oracle:thin:@//oracle:1521/FREEPDB1";
+    static final String URL = "jdbc:oracle:thin:@//oracle:1521/ORCLPDB1";
     static final String BASE_DATE = "2026-12-31";   // 결산 기준일
     static final AtomicLong done = new AtomicLong();
 

@@ -3,16 +3,22 @@ name: perf-practice
 
 services:
   oracle:
-    image: container-registry.oracle.com/database/free:23.26.4.0
+    image: oracle/database:19.3.0-ee
     container_name: perf-oracle
     environment:
       TZ: Asia/Seoul
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_CHARACTERSET: AL32UTF8
+      NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+      INIT_SGA_SIZE: "2048"
+      INIT_PGA_SIZE: "512"
     secrets:
       - oracle_pwd
     volumes:
-      - perf-oradata:/opt/oracle/oradata
+      - perf-oradata-19c:/opt/oracle/oradata
     cpus: 2
-    mem_limit: 3g
+    mem_limit: 4g
   app:
     build: .
     container_name: perf-app
@@ -25,7 +31,7 @@ services:
       SERVER_TOMCAT_THREADS_MAX: ${TOMCAT_THREADS:-50}
       SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE: ${POOL_SIZE:-10}
       SERVER_TOMCAT_MBEANREGISTRY_ENABLED: "true"
-      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+      SPRING_DATASOURCE_URL: jdbc:oracle:thin:@//oracle:1521/ORCLPDB1
     # 9편: 앱이 쓸 CPU 수를 셸 변수로 바꿀 수 있게 한다. 예) APP_CPUS=1 docker compose up -d app
     cpus: ${APP_CPUS:-2}
     mem_limit: 1g
@@ -42,4 +48,4 @@ secrets:
     file: ./oracle_pwd.txt
 
 volumes:
-  perf-oradata:
+  perf-oradata-19c:

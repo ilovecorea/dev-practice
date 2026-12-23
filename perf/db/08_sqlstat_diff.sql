@@ -4,13 +4,14 @@ SET LINESIZE 200 PAGESIZE 100 FEEDBACK OFF
 COLUMN sql_text FORMAT A48
 COLUMN execs FORMAT 999,999,999
 WITH d AS (
-  -- 지금 있는 커서마다 저장해 둔 값을 빼고(새로 생긴 커서는 0을 빼고), SQL별로 더한다.
+  -- 지금 있는 커서마다 저장해 둔 값을 빼고(새로 생기거나 다시 적재된 커서는 0을 빼고), SQL별로 더한다.
   SELECT n.sql_id, MAX(SUBSTR(n.sql_text, 1, 48)) sql_text,
          SUM(n.executions - NVL(s.execs, 0)) execs, SUM(n.elapsed_time - NVL(s.ela_us, 0)) ela_us,
          SUM(n.cpu_time - NVL(s.cpu_us, 0)) cpu_us, SUM(n.buffer_gets - NVL(s.gets, 0)) gets,
          SUM(n.disk_reads - NVL(s.reads, 0)) reads, SUM(n.rows_processed - NVL(s.rws, 0)) rws,
          SUM(n.parse_calls - NVL(s.parses, 0)) parses
   FROM v$sql n LEFT JOIN sqlstat_snap s ON s.sql_id = n.sql_id AND s.child_address = n.child_address
+                                    AND s.loads = n.loads
   WHERE n.parsing_schema_name = 'PERF'
   GROUP BY n.sql_id)
 SELECT sql_text, execs,
