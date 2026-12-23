@@ -3,7 +3,7 @@
     <WatchedResource>WEB-INF/web.xml</WatchedResource>
     <Resource name="jdbc/infra" auth="Container" type="javax.sql.DataSource"
               driverClassName="oracle.jdbc.OracleDriver"
-              url="jdbc:oracle:thin:@//db:1521/FREEPDB1"
+              url="jdbc:oracle:thin:@//db:1521/ORCLPDB1"
               username="infra" password="infra123"
               initialSize="${db.initialSize}" maxTotal="${db.maxTotal}"
               maxIdle="${db.maxTotal}" minIdle="${db.initialSize}"

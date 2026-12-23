@@ -1,11 +1,20 @@
-# 8편 WAS 구성 실습: Tomcat, Oracle Database Free, 부하를 거는 클라이언트. was2 는 --profile two 로 띄운다
+# 8편 WAS 구성 실습: Tomcat, Oracle Database 19c, 부하를 거는 클라이언트. was2 는 --profile two 로 띄운다
 services:
   db:
-    image: container-registry.oracle.com/database/free:23.26.4.0
+    image: oracle/database:19.3.0-ee
     container_name: pool-db
-    environment: { TZ: Asia/Seoul }
+    environment:
+      TZ: Asia/Seoul
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_CHARACTERSET: AL32UTF8
+      NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+      INIT_SGA_SIZE: "2048"
+      INIT_PGA_SIZE: "512"
     secrets: [ oracle_pwd ]
-    volumes: [ "./db:/opt/oracle/scripts/startup:ro" ]
+    volumes:
+      - pool-oradata-19c:/opt/oracle/oradata
+      - ./db:/opt/oracle/scripts/setup:ro
     networks: { lab: { ipv4_address: 10.80.0.41 } }
   was:
     build: .
@@ -44,3 +53,5 @@ networks:
 secrets:
   oracle_pwd:
     file: ../oracle_pwd.txt
+volumes:
+  pool-oradata-19c:

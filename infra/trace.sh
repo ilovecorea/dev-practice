@@ -8,7 +8,7 @@ for w in was1 was2; do
   echo "[$w]"; docker compose exec "$w" grep "$rid" logs/access.log
 done
 echo "[db]"
-docker compose exec -T db sqlplus -s infra/infra123@//localhost:1521/FREEPDB1 <<SQL
+docker compose exec -T db sqlplus -s infra/infra123@//localhost:1521/ORCLPDB1 <<SQL
 set heading off feedback off
 select was || ' ' || to_char(req_at, 'HH24:MI:SS.FF3') from req_log where rid = '$rid';
 SQL

@@ -56,14 +56,20 @@ services:
         condition: service_healthy
 
   db:
-    image: container-registry.oracle.com/database/free:23.26.4.0
+    image: oracle/database:19.3.0-ee
     container_name: infra-db
     environment:
       TZ: Asia/Seoul
+      ORACLE_SID: ORCLCDB
+      ORACLE_PDB: ORCLPDB1
+      ORACLE_CHARACTERSET: AL32UTF8
+      NLS_LANG: AMERICAN_AMERICA.AL32UTF8
+      INIT_SGA_SIZE: "2048"
+      INIT_PGA_SIZE: "512"
     secrets:
       - oracle_pwd
     volumes:
-      - infra-oradata:/opt/oracle/oradata
+      - infra-oradata-19c:/opt/oracle/oradata
     networks:
       int: { ipv4_address: 10.10.3.41 }
 
@@ -86,4 +92,4 @@ secrets:
     file: ./oracle_pwd.txt
 
 volumes:
-  infra-oradata:
+  infra-oradata-19c:

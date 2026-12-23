@@ -4,7 +4,7 @@
 
     <Resource name="jdbc/infra" auth="Container" type="javax.sql.DataSource"
               driverClassName="oracle.jdbc.OracleDriver"
-              url="jdbc:oracle:thin:@//db:1521/FREEPDB1"
+              url="jdbc:oracle:thin:@//db:1521/ORCLPDB1"
               username="infra" password="infra123"
               maxTotal="10" maxIdle="10" maxWaitMillis="5000"/>
 

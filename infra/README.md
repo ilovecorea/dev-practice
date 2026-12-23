@@ -6,6 +6,7 @@ Docker Compose로 작은 서버 구성을 띄우고, 장애를 일부러 일으�
 
 - Docker(Docker Compose 포함). Java 코드도 `eclipse-temurin:25-jdk` 컨테이너 안에서 실행하므로 따로 설치하지 않아도 됩니다.
 - Lima(`raid` 폴더의 RAID 실습만. macOS는 `brew install lima`)
+- Oracle Database 19c 이미지 `oracle/database:19.3.0-ee`(루트와 `pool` 폴더만). 이 이미지는 배포할 수 없으므로, [Oracle SQL 실습 2편](https://velog.io/@ilovecorea/oracle-02-install)의 방법으로 직접 빌드합니다. 볼륨이 비어 있으면 컨테이너가 데이터베이스(CDB `ORCLCDB`, PDB `ORCLPDB1`)를 새로 만들므로 처음 실행할 때 6분 안팎이 걸립니다. 준비가 끝나면 `docker logs <컨테이너>` 에 `DATABASE IS READY TO USE!` 가 나옵니다. 노트북에서 다른 실습과 함께 띄울 수 있게 SGA는 2048MB, PGA는 512MB로 지정했습니다.
 
 비밀번호, 개인 키, 인증서 파일은 저장소에 넣지 않습니다.
 
@@ -17,11 +18,11 @@ Docker Compose로 작은 서버 구성을 띄우고, 장애를 일부러 일으�
 
 ## 실행
 
-명령은 표의 폴더에서 실행합니다. 각 폴더의 `compose.yaml` 로 실습 환경을 띄우고, 끝나면 `docker compose down -v` 로 지웁니다.
+명령은 표의 폴더에서 실행합니다. 각 폴더의 `compose.yaml` 로 실습 환경을 띄우고, 끝나면 `docker compose down -v` 로 지웁니다. 루트와 `pool` 폴더에서 `-v` 를 붙이면 Oracle 데이터베이스 볼륨도 지워지므로, 다음에 띄울 때 데이터베이스를 다시 만듭니다.
 
 | 폴더 | 내용 | 실행 |
 | --- | --- | --- |
-| `.`(루트), `db`, `was`, `web` | 웹 서버, WAS, Oracle Database Free로 만든 기본 구성 | `docker compose up -d` |
+| `.`(루트), `db`, `was`, `web` | 웹 서버, WAS, Oracle Database 19c로 만든 기본 구성 | `docker compose up -d --build` 후 `docker exec -i infra-db sqlplus -s / as sysdba < db/01_setup.sql` |
 | `mem`, `srv` | 메모리와 CPU 지표 확인 | `docker run --rm -v $PWD/mem:/app -w /app eclipse-temurin:25-jdk java Alloc.java` |
 | `raid` | 루프 장치로 만든 디스크로 RAID 구성과 디스크 장애 | Lima 가상 머신 안에서 `sudo ./raid-lab.sh` |
 | `stor` | 백업 방식별 크기와 복구 시간 비교 | 컨테이너 안에서 `./backup-lab.sh`, `./restore-lab.sh` |
