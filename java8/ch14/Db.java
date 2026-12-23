@@ -6,7 +6,7 @@ import java.sql.SQLException;
 public final class Db {
 
     static final String URL = System.getProperty("db.url",
-            "jdbc:oracle:thin:@//localhost:1581/FREEPDB1");
+            "jdbc:oracle:thin:@//localhost:1581/ORCLPDB1");
     static final String USER = System.getProperty("db.user", "bank");
     static final String PASSWORD = System.getProperty("db.password", "bank");
 

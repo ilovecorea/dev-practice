@@ -49,7 +49,7 @@ java VersionInfo
 | `ch11` | 제네릭 클래스와 메서드, 와일드카드, enum 코드 값, 어노테이션과 리플렉션. `RawTypeDemo` 는 `ClassCastException` 으로 끝나는 예제, `errors/` 는 컴파일 오류(`UncheckedWarn.java` 는 경고)를 내는 예제 | `GenericDemo`, `RawTypeDemo`, `WildcardDemo`, `EnumCodeDemo`, `EnumUseDemo`, `OrdinalDemo`, `AnnotationDemo`, `RepeatableDemo`, `ExerciseAnswer` |
 | `ch12` | 정적 팩터리 메서드와 빌더, 상속과 컴포지션, 예외의 원인 보존과 예외를 삼키는 코드, 결과가 틀리는 API. `tools/` 는 equals와 hashCode를 Objects, Lombok, Commons Lang으로 만드는 예제다(아래 "ch12/tools 실행") | `FactoryDemo`, `BuilderDemo`, `CompositionDemo`, `CauseDemo`, `SwallowDemo`, `BoxingDemo`, `NumberDemo`, `RemoveSplitDemo`, `AsListDemo`, `ExerciseAnswer` |
 | `ch13` | 가시성과 volatile, 공유 객체의 필드, 지연 초기화, ThreadLocal, 공유 HashMap, 반복 비용, 자원 누수. 스레드와 시간에 따라 결과가 달라지는 예제가 있다. `LeakDemo` 는 `bash -c "ulimit -n 256; java -cp out LeakDemo leak"` 으로 실행한다 | `VisibilityDemo`, `SingletonFieldDemo`, `LazyInitDemo`, `ThreadLocalDemo`, `SharedMapDemo`, `PerfDemo`, `LeakDemo`, `SuppressedDemo`, `ExerciseAnswer` |
-| `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh`, `ExerciseAnswer`(드라이버 없이 실행) |
+| `ch14` | JDBC 조회, SQL 삽입, NULL과 날짜, 트랜잭션, 일괄 처리와 fetchSize. Oracle Database 19c와 JDBC 드라이버가 필요하다(아래 "ch14 실행") | `ch14/run.sh`, `ExerciseAnswer`(드라이버 없이 실행) |
 
 `ch02` 는 두 폴더의 같은 이름 클래스를 각 JDK로 컴파일해 출력을 비교합니다.
 
@@ -99,7 +99,7 @@ curl -o lib/commons-lang3-3.22.0.jar \
 
 ## ch14 실행
 
-`ch14` 는 Docker로 띄운 Oracle Database Free와 JDBC 드라이버 jar가 필요합니다. 드라이버는 저장소에 넣지 않았으므로 Maven Central에서 받습니다.
+`ch14` 는 Docker로 띄운 Oracle Database 19c Enterprise Edition과 JDBC 드라이버 jar가 필요합니다. 드라이버는 저장소에 넣지 않았으므로 Maven Central에서 받습니다.
 
 ```bash
 cd ch14
@@ -107,10 +107,29 @@ mkdir -p lib
 M=https://repo1.maven.org/maven2
 curl -o lib/ojdbc8-23.26.4.0.0.jar \
   $M/com/oracle/database/jdbc/ojdbc8/23.26.4.0.0/ojdbc8-23.26.4.0.0.jar
+```
+
+19c 이미지 `oracle/database:19.3.0-ee` 는 Oracle이 공개한 [docker-images](https://github.com/oracle/docker-images/tree/main/OracleDatabase/SingleInstance) 빌드 스크립트에 설치 파일을 넣어 직접 빌드합니다. 빌드한 이미지는 라이선스 조건상 다른 사람에게 배포할 수 없습니다. SYS 비밀번호는 `oracle_pwd` 파일로 넘기고, 처음 실행하면 데이터베이스를 만드느라 약 7분 걸립니다. 메모리는 노트북에서 다른 컨테이너와 함께 실행하려고 SGA 2048MB, PGA 512MB로 줄였습니다.
+
+```bash
+read -rs 'P?Database password: ' && printf '%s' "$P" > oracle_pwd && unset P
+chmod 600 oracle_pwd
 docker run -d --name java8-oracle -p 1581:1521 \
-  -e ORACLE_PASSWORD=oracle -e APP_USER=bank -e APP_USER_PASSWORD=bank \
-  gvenzl/oracle-free:23.26.4-slim-faststart
+  -e ORACLE_SID=ORCLCDB -e ORACLE_PDB=ORCLPDB1 \
+  -e ORACLE_CHARACTERSET=AL32UTF8 -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 \
+  -e INIT_SGA_SIZE=2048 -e INIT_PGA_SIZE=512 \
+  -v ./oracle_pwd:/run/secrets/oracle_pwd:ro \
+  -v java8-oradata-19c:/opt/oracle/oradata \
+  oracle/database:19.3.0-ee
+until docker logs java8-oracle 2>&1 | grep -q 'DATABASE IS READY TO USE!'; do sleep 10; done
+docker exec -i java8-oracle sqlplus -s / as sysdba <<'EOF'
+ALTER SESSION SET CONTAINER = ORCLPDB1;
+CREATE USER bank IDENTIFIED BY bank QUOTA UNLIMITED ON users;
+GRANT CREATE SESSION, CREATE TABLE, CREATE SEQUENCE TO bank;
+EOF
 ./run.sh
 ```
 
-`run.sh` 는 `SetupDemo` 로 테이블을 다시 만든 뒤 나머지 예제를 실행합니다. 다른 드라이버로 실행하려면 `OJDBC` 에 jar 경로를 지정합니다. 접속 정보는 `-Ddb.url`, `-Ddb.user`, `-Ddb.password` 시스템 속성으로 바꿉니다.
+`oracle_pwd` 파일에는 비밀번호가 들어 있으므로 저장소에 넣지 않습니다. `read` 의 `'P?…'` 프롬프트 표기는 zsh의 문법이고, bash에서는 `read -rsp 'Database password: ' P` 로 입력받습니다.
+
+`run.sh` 는 `SetupDemo` 로 테이블을 다시 만든 뒤 나머지 예제를 실행합니다. 다른 드라이버로 실행하려면 `OJDBC` 에 jar 경로를 지정합니다. 접속 정보는 `-Ddb.url`, `-Ddb.user`, `-Ddb.password` 시스템 속성으로 바꿉니다. 기본 URL은 `jdbc:oracle:thin:@//localhost:1581/ORCLPDB1` 입니다.
