@@ -51,6 +51,8 @@ tasks.named('check') {
 
 // 테스트마다 결과를 한 줄씩 출력한다.
 tasks.withType(Test).configureEach {
+    // DB 준비 방식(ORACLE_URL)이 바뀌면 이전 결과를 쓰지 않고 테스트를 다시 실행한다.
+    inputs.property('oracleUrl', providers.environmentVariable('ORACLE_URL').orElse(''))
     testLogging {
         events 'passed', 'skipped', 'failed'
     }

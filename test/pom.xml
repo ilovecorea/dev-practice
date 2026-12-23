@@ -97,6 +97,7 @@
                 <version>3.6.1</version>
                 <configuration>
                     <groups>${it.groups}</groups>
+                    <!-- 환경 변수 ORACLE_URL 은 테스트 JVM에 그대로 넘어가므로, 지정하면 로컬 Oracle 19c에 접속한다. -->
                     <!-- 결과 파일(TEST-*.xml)에 메서드 이름 대신 표시 이름을 적는다. 요구사항 추적표가 표시 이름으로 테스트를 찾는다. -->
                     <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
                         <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>

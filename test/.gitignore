@@ -1,3 +1,4 @@
 .gradle/
 build/
 target/
+oracle_pwd.txt
