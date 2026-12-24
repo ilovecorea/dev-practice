@@ -18,7 +18,8 @@ TABLES = {
 def load_csv(con, table, path, columns):
     names = [c.split()[0].upper() for c in columns.split(",")]
     with open(path, newline="", encoding="utf-8") as f:
-        reader = csv.reader(f)
+        # 19c의 SQL*Plus는 열 이름 줄 앞에 빈 줄을 넣으므로 건너뛴다
+        reader = (row for row in csv.reader(f) if row)
         header = next(reader, None)
         if header != names:
             raise ValueError("%s: 헤더가 다릅니다: %s" % (path, header))

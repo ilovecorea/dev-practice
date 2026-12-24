@@ -41,7 +41,7 @@ with open("src_tx.csv", "w", newline="", encoding="utf-8") as f:
     w.writerows(txs)
 
 with open("load.sql", "w", encoding="utf-8") as f:
-    f.write("ALTER SESSION SET CONTAINER = FREEPDB1;\n")
+    f.write("ALTER SESSION SET CONTAINER = ORCLPDB1;\n")
     f.write("ALTER SESSION SET CURRENT_SCHEMA = lab;\n")
     f.write("SET FEEDBACK OFF\n")
     for a in accounts:
