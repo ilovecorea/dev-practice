@@ -32,7 +32,7 @@
 | 언어 | Java 25(Eclipse Temurin) | 2033년 9월 | LTS |
 | 프레임워크 | Spring Boot 4.2 | 오픈소스 2027년 12월 31일, 상용 2028년 12월 31일 | 1년에 한 번 이상 마이너 버전 업그레이드 |
 | WAS | Spring Boot 내장 Tomcat | Spring Boot를 따름 | |
-| DBMS | Oracle AI Database 26ai | 프리미어 지원 2031년 12월 | LTS |
+| DBMS | Oracle Database 19c Enterprise Edition | 프리미어 지원 2029년 12월, 연장 지원 2032년 12월 | LTS. 2029년 12월 전에 26ai로 업그레이드 |
 | DB 복제 | Oracle Data Guard | DBMS를 따름 | 최대 가용성 모드 |
 
 ## 4. 요구사항별 구현방안
