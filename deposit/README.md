@@ -41,6 +41,13 @@ set -a; source ./keys.env; set +a
 
 각 편의 데모는 그 편의 `db/NN_create_*.sql` 을 실행한 뒤에 실행합니다.
 
+이 폴더의 거래와 해지 코드에는 10편의 계좌 제한 검사와 11편의 마감 검사가 들어 있습니다. 두 검사가 읽는 테이블이 없으면 3편부터 9편까지의 입출금과 해지 데모에서 ORA-00942가 발생합니다. 3편의 `db/03_create_transaction_tables.sql` 을 실행한 뒤에 아래 두 파일도 실행합니다. 10편과 11편에서는 이 두 파일을 다시 실행하지 않습니다.
+
+```bash
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 deposit-oracle sqlplus -s deposit/deposit123@//localhost:1521/ORCLPDB1 < db/10_create_restriction.sql
+docker exec -i -e NLS_LANG=AMERICAN_AMERICA.AL32UTF8 deposit-oracle sqlplus -s deposit/deposit123@//localhost:1521/ORCLPDB1 < db/11_create_closing.sql
+```
+
 | 편 | Gradle | Maven |
 | --- | --- | --- |
 | 1편 | `./gradlew -q run` | `./mvnw -q compile exec:java` |

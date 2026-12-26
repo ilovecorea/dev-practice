@@ -5,7 +5,7 @@ ALTER TABLE account ADD (
   contract_rate NUMBER(6,3)
 );
 COMMENT ON COLUMN account.term_month IS '계약기간(개월). 입출금이 자유로운 예금은 비어 있다';
-COMMENT ON COLUMN account.contract_rate IS '가입일에 정한 약정이율(연 %). 입출금이 자유로운 예금은 비어 있다';
+COMMENT ON COLUMN account.contract_rate IS '개설일에 정한 약정이율(연 %). 입출금이 자유로운 예금은 비어 있다';
 
 ALTER TABLE txn_history DROP CONSTRAINT ck_txn_org;
 ALTER TABLE txn_history DROP CONSTRAINT ck_txn_type;
